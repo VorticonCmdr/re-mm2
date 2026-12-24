@@ -894,22 +894,29 @@ address,name,kind,confidence,evidence
 0x43590,cd_read_disc_info_retry,func,high,C; up to 500 tries
 0x435e0,cd_alloc_dos_memory,func,high,C; DPMI function 100h
 0x43630,cd_init,func,high,C; allocates driver request blocks
+0x43750,cd_is_playing,func,likely,returns the playing flag
+0x43760,cd_set_drive,func,likely,checks a drive letter against the MSCDEX drives
+0x437c0,cd_set_subunit,func,likely,"0-9, stored at 0x17f108"
 0x437e0,cd_play_track,func,high,C; track number
+0x438b0,cd_replay,func,likely,plays the last track again from its start
 0x438f0,cd_pause,func,high,C; saves the position and stops
 0x43920,cd_resume,func,high,C; plays from the saved position
 0x43950,cd_stop,func,high,C
 0x43970,cd_set_volume,func,high,C; 0 to 255
+0x439b0,cd_get_volume,func,likely,returns volume byte 2
 0x439d0,sound_unpack_spl2,func,high,4-bit delta decoder with the step table at 0x7d254
 0x43a30,dma_program_single,func,likely,C; programs a DMA channel
 0x43ab0,dma_program_auto,func,likely,C; same with auto-init
 0x43b30,dma_read_address,func,likely,C
 0x43b70,dma_mask_channel,func,likely,C
+0x43b90,dma_unmask_channel,func,likely,unused: no call or pointer found
 0x43bb0,gus_mixer_set_song_callback,func,likely,C
 0x43bc0,gus_mixer_clear_song_callback,func,likely,C
 0x43bd0,gus_mixer_set_period,func,high,C
 0x43bf0,gus_mixer_set_volume,func,high,C
 0x43c10,gus_mixer_change_voice,func,high,C
 0x43c30,gus_mixer_play,func,high,C
+0x43c50,gus_mixer_fill,func,likely,"callback, calls mixer_fill_buffer"
 0x43c70,gus_mixer_open,func,high,C; volume table and callback for software mixing on a GUS
 0x43cc0,gus_mixer_close,func,high,C
 0x43cd0,sb_mixer_set_song_callback,func,high,C; stores 0x17f4c0
@@ -918,10 +925,12 @@ address,name,kind,confidence,evidence
 0x43d10,sb_mixer_set_volume,func,high,C
 0x43d30,sb_mixer_change_voice,func,high,C
 0x43d50,sb_mixer_play,func,high,C
+0x43d70,sb_mixer_fill,func,likely,"callback, calls mixer_fill_buffer"
 0x43d90,sb_mixer_open,func,high,C; volume table and callback for software mixing on a Sound Blaster
 0x43de0,sb_mixer_close,func,high,C
 0x43de8,mix_voice_first,func,high,assembly; self-modifying resampling loop that stores
 0x43ec9,mix_voice_add,func,high,assembly; same loop but adds to the buffer
+0x44180,mixer_sample_ms,func,likely,how long a sample lasts at a period
 0x44210,mixer_set_border_colour,func,high,"debug aid, only when 0x186f7c is set"
 0x44240,mixer_clear_voice,func,high,C
 0x442a0,mixer_init,func,high,C
@@ -931,22 +940,34 @@ address,name,kind,confidence,evidence
 0x44400,mixer_start_voice,func,high,C
 0x444d0,mixer_play_sample,func,high,C; sample number to sample record
 0x44520,mixer_make_volume_table,func,high,C; 33 levels x 256
+0x445f0,mixer_init_silence,func,likely,fills the silence buffer 0x17fac4 with 0x80; no caller found
 0x44610,mixer_advance_voice,func,high,C; end of sample or loop
 0x44680,mixer_fill_buffer,func,high,C; song ticks and mixing
 0x447a0,mixer_extend_loop,func,high,C; 400h bytes of loop behind the sample
 0x447e0,sound_load_sample_mixer,func,likely,loads a sample chunk to main memory for software mixing
 0x449c0,mixer_forget_samples,func,high,C
+0x449e4,timer_irq_entry,func,likely,"assembly stub, calls timer_interrupt_tasks"
+0x44a02,timer_call_old_vector,func,likely,"assembly stub, task 0"
 0x44a10,timer_set_border_colour,func,high,debug aid
 0x44a40,timer_wait_retrace,func,high,C
 0x44a90,timer_interrupt_tasks,func,high,C; calls up to 16 timed functions
+0x44b80,timer_set_polled_time,func,likely,sets 0x17ff60; then the timer interrupt is left alone
+0x44b90,timer_poll_tasks,func,likely,runs all tasks with 0x17ff60 as elapsed time
 0x44bf0,timer_add_task,func,high,C
 0x44c30,timer_remove_task,func,high,C
 0x44c90,timer_install,func,high,C; IRQ 0 at 200 Hz
 0x44d10,timer_restore,func,high,C
 0x44d40,timer_open,func,high,C; counts users
 0x44d70,timer_close,func,high,C; counts users
+0x44db0,timer_set_rate,func,likely,interrupt rate in Hz
+0x44df0,timer_set_counted_rate,func,likely,time counted per interrupt only
+0x44e00,timer_set_retrace_sync,func,likely,every n interrupts wait for retrace or call a hook
+0x44e20,timer_reset_rate,func,likely,back to the current reload value
+0x44e38,gus_irq_entry_1,func,likely,"assembly stub, calls gus_irq_handler_1"
+0x44e55,gus_irq_entry_2,func,likely,"assembly stub, calls gus_irq_handler_2"
 0x44e80,gus_reset_memory,func,high,C
 0x44ea0,gus_clear_voices,func,high,C
+0x44ef0,gus_song_tick,func,likely,timer task; calls the song function and turns its time into timer ticks
 0x44f10,gus_start_song_timer,func,high,C
 0x44f30,gus_read_volume,func,high,C; register 89h
 0x44f70,gus_set_volume_step,func,likely,C
@@ -1017,27 +1038,34 @@ address,name,kind,confidence,evidence
 0x47140,gus_silence_all,func,high,C
 0x471a0,gus_switch_input,func,high,"line out, line in, microphone"
 0x47220,gus_read_position,func,high,registers 8Ah and 8Bh
+0x472c0,gus_stream_service,func,likely,end of voice callback of the stream; refills the half that is not playing
 0x475c0,gus_stream_set_callback,func,high,C
 0x475d0,gus_stream_open,func,high,C; one voice loops over a double buffer in GUS memory
+0x476c0,gus_address_16bit,func,likely,converts a card address for 16-bit access; no caller found
 0x476e0,beep_clear_voice,func,high,C
 0x47710,beep_play,func,high,C
 0x477c0,beep_set_volume,func,high,C
 0x47800,beep_set_period,func,high,C
 0x47840,speaker_set_frequency,func,high,C; timer channel 2
+0x47850,beep_set_divisor,func,likely,programs the PIT channel 2 divisor
 0x47870,speaker_on,func,high,C; port 61h
 0x47880,beep_step,func,high,C
+0x47930,beep_tick,func,likely,timer task; steps one speaker voice per tick
 0x47980,beep_open,func,high,C
 0x479d0,beep_close,func,high,C
 0x479e0,speaker_off,func,high,C
 0x479f0,sound_load_beep,func,high,loads a BEEP chunk
 0x47b10,beep_silence_all,func,high,C
 0x47b60,sound_pool_create,func,high,C; malloc and lock
+0x47bb0,sound_pool_set,func,likely,uses the caller's memory as pool; unused: no call or pointer found
+0x47bd0,sound_pool_free,func,likely,clears only the size; unused: no call or pointer found
 0x47bf0,sound_pool_alloc,func,high,C; multiples of 4 bytes
 0x47c30,sound_pool_reset,func,high,C
 0x47c40,sound_clear_channel_map,func,high,C
 0x47c90,sound_start_device,func,high,C
 0x47d60,sound_set_period,func,high,C; channel and period
 0x47dc0,sound_set_volume,func,high,C; channel and volume
+0x47e20,sound_sample_time,func,likely,"milliseconds, -1 if not software mixed; unused: no call or pointer found"
 0x47e60,sound_play_from,func,high,C; channel sample start volume period
 0x47ee0,sound_change_voice,func,high,C
 0x47f40,sound_play,func,high,C; sound_play_from at start 0
@@ -1046,27 +1074,54 @@ address,name,kind,confidence,evidence
 0x480c0,sound_open,func,high,C; returns the devices not opened
 0x48440,sound_close,func,high,C
 0x48500,sound_load_file,func,high,"reads the SONG, SMPL, SPL2 and BEEP chunks of a file"
+0x48730,song_get_depth_wrapper,func,likely,jumps to song_get_depth
+0x48750,song_pop_wrapper,func,likely,jumps to song_pop
 0x48760,song_prepare,func,high,C
 0x48780,song_start_wrapper,func,high,C
 0x48790,song_stop_wait,func,high,C; song_stop_and_wait if a device runs
 0x487a0,song_stop_wrapper,func,high,C
 0x487b0,song_set_volume_wrapper,func,high,C
+0x487c0,song_get_volume_wrapper,func,likely,jumps to song_get_volume
 0x487d0,song_fade_volume,func,likely,C
 0x48850,sound_set_stereo,func,likely,C; stereo for a GUS or Sound Blaster
+0x488c0,sound_set_mono,func,likely,counterpart of sound_set_stereo; calls sb_stereo_off
 0x48910,sound_set_channels,func,high,C
 0x489f0,sound_set_block_rate,func,high,C
 0x48aa0,sound_unload_all,func,high,C
 0x48b50,song_map_channel_wrapper,func,high,C
 0x48b70,sound_map_channel,func,high,C
+0x48bb0,sound_set_pan,func,likely,Gunused: no call or pointer foundS channels only; unused: no call or pointer found
+0x48bf0,sound_show_timing_on,func,likely,unused: no call or pointer found
+0x48c00,sound_show_timing_off,func,likely,unused: no call or pointer found
 0x48c10,sound_set_mixer_volume,func,high,C
 0x48c40,sound_set_quality,func,high,C
+0x48cb0,sound_start_timer,func,likely,rate and percent; unused: no call or pointer found
+0x48d10,sound_set_timer_hook_1,func,likely,sets 0x17ff64; unused: no call or pointer found
+0x48d20,sound_set_timer_hook_2,func,likely,sets 0x17ff68; unused: no call or pointer found
+0x48d30,sound_stop_timer,func,likely,unused: no call or pointer found
 0x48d50,sound_add_sample_name,func,high,C; at most 384
 0x48de0,sound_find_sample,func,high,C
 0x48e30,sound_add_song_name,func,high,C; at most 48
 0x48ec0,sound_find_song,func,high,C
-0x48fa0,sound_next_sample_name,func,high,32-byte names from 0x183974
+0x48f10,sound_find_sample_number,func,likely,number from 1; unused: no call or pointer found
+0x48f20,sound_next_sample,func,likely,"name and number, cursor 0x7dfa4"
+0x48f90,sound_first_sample,func,likely,resets that cursor
+0x48fa0,sound_next_song,func,high,"walks the song table 0x183974, count 0x183f74"
+0x49000,sound_first_song,func,likely,resets the cursor 0x7dfa8
+0x49010,sound_set_polled_time,func,likely,wrapper of timer_set_polled_time; unused: no call or pointer found
+0x49020,sound_poll_tasks,func,likely,wrapper of timer_poll_tasks
+0x49030,sound_set_fill_callback,func,likely,"0x100 Gunused: no call or pointer foundS, 0x200 Sound Blaster; unused: no call or pointer found"
 0x49060,sound_set_option,func,likely,codes 100h and 200h
+0x490a0,sound_query_option,func,likely,"type, range, default and value of an option"
 0x49140,gus_set_mixer_volume,func,likely,code 100h only
+0x491a0,cd_is_playing_wrapper,func,likely,jumps to cd_is_playing
+0x491b0,cd_replay_wrapper,func,likely,jumps to cd_replay
+0x491c0,cd_set_subunit_wrapper,func,likely,jumps to cd_set_subunit
+0x491d0,cd_set_drive_wrapper,func,likely,jumps to cd_set_drive
+0x491f0,cd_get_volume_wrapper,func,likely,jumps to cd_get_volume
+0x491f8,sb_irq_entry_single,func,likely,"assembly stub, calls sb_interrupt_single"
+0x49216,sb_irq_entry_auto,func,likely,"assembly stub, calls sb_interrupt_auto"
+0x49234,sb_irq_entry_block,func,likely,"assembly stub, chains to the old vector if the handler returns 0"
 0x49260,sb_set_border_colour,func,high,debug aid
 0x49290,sb_delay,func,high,C
 0x492d0,sb_read_dsp,func,high,C
@@ -1077,6 +1132,7 @@ address,name,kind,confidence,evidence
 0x493f0,sb_speaker_on,func,high,C; DSP D1h
 0x49400,sb_speaker_off,func,high,C; DSP D3h
 0x49410,sb_write_dsp,func,high,C; waits without limit
+0x49440,sb_set_filter,func,likely,"SB Pro output filter, mixer register 0x0E bit 5"
 0x494a0,sb_read_version,func,high,C; DSP E1h
 0x495e0,sb_reset,func,high,C; expects AAh
 0x49680,sb_set_volumes,func,high,C
@@ -1101,8 +1157,11 @@ address,name,kind,confidence,evidence
 0x49f60,sb_block_interrupt,func,high,C
 0x4a000,sb_read_blaster,func,high,C; environment variable BLASTER
 0x4a100,sb_detect,func,high,C; asks the mixer on DSP 4 or tries the lists
+0x4a718,hang_white_border,func,likely,"assembly, unused debug aid"
 0x4a750,get_interrupt_vector,func,high,C
 0x4a7a0,set_interrupt_vector,func,high,C
+0x4a7e0,get_real_mode_vector,func,likely,DPMI 0x200; unused: no call or pointer found
+0x4a820,set_real_mode_vector,func,likely,DPMI 0x201; unused: no call or pointer found
 0x4a860,lock_memory,func,high,C; DPMI
 0x4a8b0,alloc_dos_memory,func,high,C
 0x4a900,shift_right_16_b,func,high,C
@@ -1110,10 +1169,15 @@ address,name,kind,confidence,evidence
 0x4a960,pic_read_mask,func,high,C
 0x4a980,pic_write_mask,func,high,C
 0x4a9a0,timer_divisor,func,high,C; 1193180 / rate
+0x4a9d0,timer_rate,func,likely,Hz for a divisor
 0x4aa00,timer_set_divisor,func,high,C
+0x4aa30,timer_set_nearest_rate,func,likely,"sets the rate, returns the real one; unused: no call or pointer found"
+0x4aa50,cmos_seconds,func,likely,unused: no call or pointer found
 0x4aa90,timer_wait_tick,func,likely,C
+0x4aab0,song_debug_print,func,likely,unused: no call or pointer found
 0x4aaf0,song_set_border_colour,func,high,debug aid
 0x4ab20,song_map_channel,func,high,C
+0x4ab50,song_prepare_do,func,likely,selects a song and resets the player
 0x4acb0,song_read_event,func,high,reads the next event of one channel when its wait is over
 0x4af90,song_find_note,func,high,C; period to note number
 0x4afd0,song_slide_to_note,func,high,C
@@ -1123,15 +1187,17 @@ address,name,kind,confidence,evidence
 0x4b170,song_channel_effects,func,high,runs the effects of one channel between rows
 0x4b3b0,song_tick,func,high,"one player tick: loop or end, new row or effects"
 0x4b590,song_silence,func,high,C
+0x4b5d0,song_timer_callback,func,likely,"one song tick, returns the next divisor"
 0x4b680,sound_load_song,func,high,loads a SONG chunk; at most 32 channels
 0x4b780,song_set_volume,func,high,C; 0 to 64
 0x4b7a0,song_get_volume,func,high,C
 0x4b7b0,song_reset_stack,func,high,C
 0x4b7d0,song_stop,func,high,C
-0x4b7f0,song_stop_and_wait,label,high,C
+0x4b7f0,song_stop_and_wait,func,high,C
 0x4b820,song_start,func,high,C; finds the 31 samples by name
 0x4b8a0,song_push,func,high,C; 8 levels
 0x4b8f0,song_pop,func,high,C
+0x4b940,song_get_depth,func,likely,depth of the song stack
 0x600bc,track_list,data,high,27 track numbers; order of the track selection
 0x600d8,rookie_race_list,data,high,five tracks then FFh
 0x600de,mega_mix_race_list,data,high,five times 80h (random) then FFh

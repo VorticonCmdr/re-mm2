@@ -3,7 +3,7 @@
 Statements marked ✓ were checked in the running game, in DOSBox with a Sound Blaster 16, a Gravis Ultrasound, no card, and a CD image with five test tones
 as audio tracks. The rest is from reading the code. No real card or drive was tested, and not the original CD music.
 
-The game calls a sound library written in C, "Protected Mode PC Music/FX System (c) Karl Morton 1994,95". It is at `0x43a30`-`0x4b945`; the CD
+The game calls a sound library built with the C++ compiler ([toolchain.md](toolchain.md#evidence-for-the-language)), "Protected Mode PC Music/FX System (c) Karl Morton 1994,95". It is at `0x43a30`-`0x4b945`; the CD
 code is at `0x42e60`-`0x439cf`.
 
 ## Devices
@@ -18,6 +18,8 @@ code is at `0x42e60`-`0x439cf`.
 
 - If the device does not open with the values from the variable, the library searches for the card and tries once more. If that fails too, there is no sound.
 - The Sound Blaster must be on an IRQ below 8 and a DMA channel from 0 to 3.
+- When the library asks the card's mixer for the DMA channel (`sb_detect`, `0x4a100`), it masks the answer with `0x0B` and then also looks for
+  `0x20`, `0x40` and `0x80`. DMA 5, 6 and 7 can therefore never be found this way.
 - **`MM2.BAT` sets `BLASTER` itself** (`A220 I7 D1` in this copy) before it starts `_MM2_.EXE`. So a normal start never picks the speaker: without any card the
   game looks for a Sound Blaster, finds none and runs without a device ✓. The speaker is only chosen when `_MM2_.EXE` is started directly.
 - Ultrasound: the game mixes at 16,000 Hz in blocks of 256 samples. One voice of the card loops over a buffer of two blocks, and each half is refilled while the

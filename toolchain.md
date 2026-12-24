@@ -5,8 +5,8 @@
 | Compiler family | Watcom C/C++32 | Certain (runtime copyright string, 1988-1994) |
 | Version | 10.0a | Very likely: its libraries **and** its compiler reproduce the game's code |
 | Options, game's own C code | `wcc386 -4r -s -d2 -oe` (or `-5r`) | see [Compiler options](#compiler-options) |
-| Options, CD and sound libraries | `wcc386 -4r -s -oilt -zu` | see [Compiler options](#compiler-options) |
-| Language | Mostly assembly by code size (probable), plus C (likely) | See below |
+| Options, CD and sound libraries | **C++ compiler**: `wpp386 -4r -s -oilt -oo` | see [Compiler options](#compiler-options) |
+| Language | Mostly assembly by code size (probable), plus C (the game's own part) and C++ (CD and sound libraries) | See below |
 | Assembler | Not Watcom's; probably Borland Turbo Assembler | see [The assembler](#the-assembler) |
 | DOS extender | DOS/4GW, as shipped with Watcom 10.0a | Certain |
 | Calling convention | Register-based (`-4r`, see below) | Certain |
@@ -30,41 +30,75 @@ evidence cannot tell them apart.
 
 Two large regions, about 83% of the game's code range, are not normal compiler output and are
 probably assembly. See [calling-conventions.md](calling-conventions.md) for the evidence and its limits.
-The rest looks like compiled C.
+The rest is compiled code, from two different compilers of the same package:
 
-Nothing matched the C++ runtime (`PLIB3R.LIB`). C++ code that never needs that library would look
-the same, so this is not proof.
+- The game's own part (`0x2f660`-`0x30e6f`) is **C**, `wcc386`.
+- The CD and sound libraries (`0x42e60`-`0x4b945`) went through the **C++** compiler, `wpp386`.
+
+**How the C++ compiler shows.** Both compilers give the same code for most functions, but they place blocks differently in some loops and
+`switch` statements. Plainly written sources for three functions show it:
+
+| Function | Source | `wpp386` | `wcc386` |
+|---|---|---|---|
+| `0x48de0` `sound_find_sample` | `for` loop with `return` inside | identical | 37 of 64 bytes differ |
+| `0x47d60` `sound_set_period` | `switch` with 4 cases | identical | 10 of 81 bytes differ |
+| `0x48c10` | `switch` with 3 cases | identical | 14 of 48 bytes differ |
+
+For the first two, 24 option sets were tried with `wcc386`; none gave the game's code. With `wpp386` all 319 library functions could be rebuilt.
+
+The sources need nothing beyond C: no class, no C++ runtime (`PLIB3R.LIB` matches nowhere). They may have been plain C style code in `.CPP` files.
 
 ## Compiler options
 
-Found by experiment: 36 C functions of the game were written again in C, compiled with the `WCC386.EXE` of the 10.0a disc under many option sets, and
-compared with the game byte by byte. Bytes the linker fills in were ignored. **30 functions come out identical**, most of them including the filler
-bytes behind them. The other 6 were not rebuilt exactly; none of them was used as evidence.
+Found by experiment: all compiled functions of the game were written again and compiled with the 10.0a disc's compilers. **All 354 come out
+identical**, see [tools/compiler/recreated/README.md](tools/compiler/recreated/README.md). The sources were then compiled again with other options.
+
+An earlier test with 36 functions gave the C compiler for the libraries. That was wrong, and the test could not show it: its 23 library functions
+give the same score with both compilers.
 
 | Part | Address | Options | Identical |
 |---|---|---|---|
-| Game's own C code (sound sets, songs, CD wrappers, `main_`) | `0x2f660`-`0x30e6f` | `-4r -s -d2 -oe` | 13 of 13 |
-| CD library, sound library | `0x42e60`-`0x4b945` | `-4r -s -oilt -zu` | 17 of 23 |
+| Game's own C code (sound sets, songs, CD wrappers, `main_`) | `0x2f660`-`0x30e6f` | C, `-4r -s -d2 -oe` | 35 of 35 |
+| CD library, sound library | `0x42e60`-`0x4b945` | C++, `-4r -s -oilt -oo` | 319 of 319 |
+
+The 319 library functions with one thing changed:
+
+| Change | Identical |
+|---|---|
+| none | 319 |
+| `-j`, `-om`, `-d1` or `-zp4` added | 319 |
+| `-oa` added | 272 |
+| without `-oi` | 258 |
+| without `-ol` | 253 |
+| without `-oo` | 251 |
+| `-oe` added | 245 |
+| without `-ot` | 184 |
+| `-or` added | 126 |
+| `-5r` / `-3r` | 115 / 51 |
+| `-zu` for `-oo` | 224 of 229; 6 of the 25 source files do not compile |
+| C compiler, same source text | 207 of 238; 5 of the 25 source files do not compile |
 
 | Option | Meaning | How sure |
 |---|---|---|
-| C, not C++ | `wcc386`, not `wpp386` | certain for the game's part: `wpp386` never gave the same code for the inlined functions |
+| C or C++ | `wcc386` for the game's part, `wpp386` for the libraries | certain for the game's part: `wpp386` never gave the same code for the inlined functions. Certain for the libraries: `wpp386` gives all 319 functions |
 | `-4r` | 486 code, arguments in registers | certain for the libraries (`-5r` fills gaps differently, `-3r` gives other code). In the game's part `-5r` gives the same bytes |
 | `-s` | no stack checks | certain |
 | `-d2` | full debug information, which also turns optimisation off | certain, only the game's part. `-d3` gives the same bytes; `-od` does not. No debug information is left in the EXE |
 | `-oe` | small functions are inlined | certain for the game's part. The size limit is above 10; the default fits |
 | `-ot` `-ol` `-oi` | optimise for speed, optimise loops, inline library functions | certain for the libraries |
-| `-zu` | the stack may lie outside the data segment | likely. It explains why exactly the functions with local variables have an `EBP` frame. `-oo` has the same effect on all code found here, but `-zu` fits a library that runs inside interrupts |
+| `-oo` | gives an `EBP` frame to exactly the functions with local variables on the stack | certain that it fits. `-zu` has a similar effect, but loses functions and does not accept the plain source in 6 files |
 | no `-ox`, no `-or` | no reordering of instructions | certain for the libraries |
-| no `-oa`, no `-oe` | in the libraries | likely, each rests on one function |
+| no `-oa`, no `-oe` | in the libraries | certain |
 | no `-fpc` | floating point is done with 387 instructions | certain. `-fpi` (the default) fits the linked emulator |
 
 So the game's own C code was shipped as an unoptimised debug build, while the libraries were optimised.
 
-**Cannot be told from the program**, because they change nothing in the code compared: `-ol+`, `-om`, `-ou`, `-oz`, `-zp`, `-fpi87`, `-fp3`, `-fp5`, warning levels, and in the game's
+**Cannot be told from the program**, because they change nothing in the code compared: `-j`, `-d1`, `-ol+`, `-om`, `-ou`, `-oz`, `-zp`, `-fpi87`, `-fp3`, `-fp5`, warning levels, and in the game's
 part most other `-o` letters next to `-d2`. The assembly part has no compiler options.
 
-To repeat it: [tools/compiler_check.py](tools/compiler_check.py) with the sources in `tools/compiler/`. The names in these sources are ours.
+To repeat it: [tools/match.py](tools/match.py) with the sources in `tools/compiler/recreated/`. It picks compiler and options from the file name (`.c` or
+`.cpp`) and also checks the addresses the linker filled in: a name must always stand for the same address. The older
+[tools/compiler_check.py](tools/compiler_check.py) repeats the first test, with the C compiler only. The names in these sources are ours.
 
 ## The assembler
 

@@ -82,5 +82,6 @@ These are not for Ghidra:
 | `mm2_formats.py` | Reads and checks the data files, see [file-formats.md](file-formats.md) |
 | `unpack_shr.py` | Unpacks the archives on the CD |
 | `compiler_check.py`, `compiler/` | Compiles C functions with Watcom 10.0a and compares them, see [toolchain.md](toolchain.md#compiler-options) |
+| `match.py`, `compiler/recreated/` | Compiles the rebuilt C and C++ functions and compares them with the game, linker addresses included |
 
 `watcall.xml` and `watcall_varargs.xml` are the convention definitions.

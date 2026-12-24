@@ -3,7 +3,7 @@
 A description of the DOS version as it is, bugs included, found by reverse engineering. No fixes or patches. The installer was left out on purpose.
 
 **In short:** a 32-bit DOS/4GW program, linked with the Watcom C/C++32 10.0a libraries. About 83% of the game's code range is probably hand-written assembly,
-the rest is C. The game code is at `0x10010`-`0x4b945`, the Watcom runtime at `0x4b946`-`0x543be`, and `main_` at `0x30c24`.
+the rest is C and C++. The game code is at `0x10010`-`0x4b945`, the Watcom runtime at `0x4b946`-`0x543be`, and `main_` at `0x30c24`.
 
 ## Where to start
 

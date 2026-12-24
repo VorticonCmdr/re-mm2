@@ -50,7 +50,7 @@ void f308b4(void)
 }
 void f30ad0(void) { if (cd_available != 1 || cd_music_on != 1) return; cd_vol(cd_volume); }
 void *f30b94(int n) { return mallocx(n); }
-void f30be8(int e) { printf("Dos error code: %#x", e); flushall_(); exitx(e); }
+void f30be8(int e) { printf("Dos error code: %#x\n", e); flushall_(); exitx(e); }
 
 extern int want_large_set, want_large_pool, sfx_table[], mus_table[];
 extern int song_stop(void), start_device(int), load_file(int), hush(void);

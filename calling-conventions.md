@@ -7,11 +7,12 @@
 | `0x10010`-`0x2f65f` | Not normal compiler output, probably assembly |
 | `0x2f660`-`0x30e6f` | Compiled C, with stack frames; contains `main_` |
 | `0x30e70`-`0x42e5f` | Not normal compiler output, probably assembly |
-| `0x42e60`-`0x4b945` | Compiled C: the CD and sound libraries, except `0x43de8`-`0x4420f` (assembly inner loops) |
+| `0x42e60`-`0x4b945` | Compiled C++ in C style: the CD and sound libraries. Assembly in between: the mixer inner loops `0x43de8`-`0x4417f`, interrupt stubs at `0x449e4`-`0x44a0e`, `0x44e38`-`0x44e71` and `0x491f8`-`0x4925c`, a debug aid at `0x4a718`-`0x4a747` |
 | `0x4b946`-`0x543be` | Watcom runtime |
 
 In total 293 functions are in the C regions and 757 in the others, which make up about 83% of the
-game's code range. Counts come from Ghidra's automatic function detection.
+game's code range. Counts come from Ghidra's automatic function detection, which missed
+functions that nothing calls: the rebuilt source has 354 functions for the C regions.
 
 ### Why the large regions look like assembly
 

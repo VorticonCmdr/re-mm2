@@ -5,11 +5,15 @@ Goal: describe the game as it is, bugs included. No patches.
 Functions with a name in Ghidra: 1,340 of 1,393, which is 96% of the code bytes (24 December 2026, runtime
 library included). A name does not mean that every detail of the function is described.
 
+66 more functions of the sound and CD libraries were found while rebuilding the source; they are in
+[game_symbols.csv](game_symbols.csv) but not yet in Ghidra.
+
 The 53 without a name are a 1-byte entry at the start and parts of the Watcom runtime and its floating point emulator.
 
 | Area | State |
 |---|---|
 | Compiler, executable, calling conventions | done |
+| Source of the compiled part | done: 354 of 354 functions rebuilt byte for byte, [tools/compiler/recreated](tools/compiler/recreated/README.md) |
 | Start-up, game modes, race loop | done: [game-flow.md](game-flow.md) |
 | Car movement and collisions | done: [physics.md](physics.md) |
 | Track objects and rules | done: [tracks.md](tracks.md), partly checked in the running game |
