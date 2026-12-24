@@ -1,0 +1,294 @@
+address,file_offset,name,kind,module,library,evidence,note
+0x00010003,0x2c203,___begtext,label,cstrt386,CLIB3R.LIB,fixup,
+0x00030c24,0x4ce24,main_,func,(game),(game),called by cmain386,"game entry point, NOT library code"
+0x0004b946,0x67b46,printf_,func,printf,CLIB3R.LIB,bytes,
+0x0004b968,0x67b68,getenv_,func,getenv,CLIB3R.LIB,bytes,
+0x0004b9c2,0x67bc2,_nmalloc_,func,nmalloc,CLIB3R.LIB,bytes,
+0x0004b9c2,0x67bc2,malloc_,func,nmalloc,CLIB3R.LIB,bytes,
+0x0004baa5,0x67ca5,getch_,func,getch,CLIB3R.LIB,gap (2 symbol agreements),
+0x0004bac2,0x67cc2,__null_int23_exit_,func,exit,CLIB3R.LIB,fixup,
+0x0004bac2,0x67cc2,_null_exit_rtn_,func,exit,CLIB3R.LIB,fixup,"static, local to module"
+0x0004bac3,0x67cc3,exit_,func,exit,CLIB3R.LIB,fixup,
+0x0004badb,0x67cdb,_exit_,func,exit,CLIB3R.LIB,fixup,
+0x0004baf1,0x67cf1,atoi_,func,atoi,CLIB3R.LIB,bytes,atol_ is byte-identical: could be either
+0x0004bb48,0x67d48,_cstart_,func,cstrt386,CLIB3R.LIB,bytes,
+0x0004bdd7,0x67fd7,__exit_,func,cstrt386,CLIB3R.LIB,bytes,
+0x0004bdd9,0x67fd9,__do_exit_with_msg__,func,cstrt386,CLIB3R.LIB,bytes,
+0x0004be14,0x68014,__GETDS,label,cstrt386,CLIB3R.LIB,bytes,
+0x0004be20,0x68020,int386x_,func,intx386,CLIB3R.LIB,gap (1 symbol agreements),
+0x0004be39,0x68039,int386_,func,int386,CLIB3R.LIB,gap (2 symbol agreements),
+0x0004be54,0x68054,IF@DPOW,func,pow387,MATH387R.LIB,bytes,
+0x0004be54,0x68054,IF@POW,func,pow387,MATH387R.LIB,bytes,
+0x0004bf90,0x68190,pow_,func,pow387,MATH387R.LIB,bytes,
+0x0004bfa0,0x681a0,__CHP,func,fchop,MATH387R.LIB,bytes,
+0x0004bfbd,0x681bd,fread_,func,fread,CLIB3R.LIB,bytes,
+0x0004c187,0x68387,strncmp_,func,strncmp,CLIB3R.LIB,bytes,
+0x0004c1b0,0x683b0,__init_387_emulator,func,386inite,EMU387.LIB,jump target,
+0x0004c1b5,0x683b5,__fini_387_emulator,func,386inite,EMU387.LIB,jump target,
+0x0004c1ba,0x683ba,fflush_,func,fflush,CLIB3R.LIB,gap (2 symbol agreements),
+0x0004c1ca,0x683ca,cget_string_,func,sscanf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004c1f3,0x683f3,uncget_string_,func,sscanf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004c1f7,0x683f7,vsscanf_,func,sscanf,CLIB3R.LIB,bytes,
+0x0004c21e,0x6841e,sscanf_,func,sscanf,CLIB3R.LIB,bytes,
+0x0004c240,0x68440,memset_,func,set386,CLIB3R.LIB,fixup,
+0x0004c258,0x68458,_nfree_,func,nfree,CLIB3R.LIB,bytes,
+0x0004c258,0x68458,free_,func,nfree,CLIB3R.LIB,bytes,
+0x0004c2b6,0x684b6,__open_flags_,func,fopen,CLIB3R.LIB,bytes,
+0x0004c36a,0x6856a,__doopen_,func,fopen,CLIB3R.LIB,bytes,"static, local to module"
+0x0004c432,0x68632,_fsopen_,func,fopen,CLIB3R.LIB,bytes,
+0x0004c44d,0x6864d,fopen_,func,fopen,CLIB3R.LIB,bytes,
+0x0004c457,0x68657,close_file_,func,fopen,CLIB3R.LIB,bytes,"static, local to module"
+0x0004c4bf,0x686bf,freopen_,func,fopen,CLIB3R.LIB,bytes,
+0x0004c4e3,0x686e3,ftell_,func,ftell,CLIB3R.LIB,bytes,
+0x0004c513,0x68713,fclose_,func,fclose,CLIB3R.LIB,bytes,
+0x0004c542,0x68742,__shutdown_stream_,func,fclose,CLIB3R.LIB,bytes,
+0x0004c557,0x68757,__hex_,func,fclose,CLIB3R.LIB,bytes,"static, local to module"
+0x0004c563,0x68763,__MkTmpFile_,func,fclose,CLIB3R.LIB,bytes,
+0x0004c5cc,0x687cc,__doclose_,func,fclose,CLIB3R.LIB,bytes,
+0x0004c655,0x68855,__update_buffer_,func,fseek,CLIB3R.LIB,bytes,"static, local to module"
+0x0004c697,0x68897,fseek_,func,fseek,CLIB3R.LIB,bytes,
+0x0004c7a0,0x689a0,strcmp_,func,cmp386,CLIB3R.LIB,bytes,
+0x0004c841,0x68a41,file_putc_,func,fprtf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004c852,0x68a52,__fprtf_,func,fprtf,CLIB3R.LIB,bytes,
+0x0004c8d8,0x68ad8,strnicmp_,func,strnicmp,CLIB3R.LIB,bytes,
+0x0004c930,0x68b30,__MemAllocator,func,memalloc,CLIB3R.LIB,bytes,
+0x0004c9d8,0x68bd8,__MemFree,func,memalloc,CLIB3R.LIB,bytes,
+0x0004cae3,0x68ce3,__unlink_,func,grownear,CLIB3R.LIB,bytes,"static, local to module"
+0x0004cb22,0x68d22,__FreeDPMIBlocks_,func,grownear,CLIB3R.LIB,bytes,
+0x0004cb80,0x68d80,__ReAllocDPMIBlock_,func,grownear,CLIB3R.LIB,bytes,
+0x0004cc83,0x68e83,__LinkUpNewMHeap_,func,grownear,CLIB3R.LIB,bytes,"static, local to module"
+0x0004ccf7,0x68ef7,__LastFree_,func,grownear,CLIB3R.LIB,bytes,
+0x0004cd45,0x68f45,RationalAlloc_,func,grownear,CLIB3R.LIB,bytes,"static, local to module"
+0x0004ce18,0x69018,__CreateNewNHeap_,func,grownear,CLIB3R.LIB,bytes,"static, local to module"
+0x0004cec7,0x690c7,__ExpandDGROUP_,func,grownear,CLIB3R.LIB,bytes,
+0x0004d00b,0x6920b,__AdjustAmount_,func,grownear,CLIB3R.LIB,bytes,"static, local to module"
+0x0004d082,0x69282,__nmemneed_,func,nmemneed,CLIB3R.LIB,fixup,
+0x0004d085,0x69285,__null_FPE_rtn,func,crwd386,CLIB3R.LIB,fixup,"static, local to module"
+0x0004d086,0x69286,__CMain,func,cmain386,CLIB3R.LIB,bytes,
+0x0004d0d6,0x692d6,__InitRtns,func,inirt386,CLIB3R.LIB,bytes,
+0x0004d121,0x69321,__FiniRtns,func,inirt386,CLIB3R.LIB,bytes,
+0x0004d170,0x69370,__Init_Argv_,func,initargv,CLIB3R.LIB,bytes,
+0x0004d22d,0x6942d,_SplitParms_,func,initargv,CLIB3R.LIB,bytes,"static, local to module"
+0x0004d316,0x69516,__int386x_,func,intxa386,CLIB3R.LIB,bytes,
+0x0004d373,0x69573,_DoINTR_,func,intxa386,CLIB3R.LIB,bytes,
+0x0004d6f4,0x698f4,segread_,func,segread,CLIB3R.LIB,bytes,
+0x0004d71c,0x6991c,__pow87_err_,func,pow87e,MATH387R.LIB,bytes,
+0x0004d7b4,0x699b4,__@DEXP1,func,exp387,MATH387R.LIB,bytes,
+0x0004d7bc,0x699bc,IF@DEXP,func,exp387,MATH387R.LIB,bytes,
+0x0004d7bc,0x699bc,IF@EXP,func,exp387,MATH387R.LIB,bytes,
+0x0004d7be,0x699be,__@DEXP,func,exp387,MATH387R.LIB,bytes,
+0x0004d820,0x69a20,exp_,func,exp387,MATH387R.LIB,bytes,
+0x0004d82c,0x69a2c,__set_EDOM_,func,seterrno,CLIB3R.LIB,bytes,
+0x0004d831,0x69a31,__set_errno_,func,seterrno,CLIB3R.LIB,bytes,
+0x0004d83d,0x69a3d,__set_ERANGE_,func,seterrno,CLIB3R.LIB,bytes,
+0x0004d844,0x69a44,__set_EINVAL_,func,seterrno,CLIB3R.LIB,bytes,
+0x0004d854,0x69a54,__set_doserrno_,func,seterrno,CLIB3R.LIB,bytes,
+0x0004d860,0x69a60,__FPE_exception_,func,seterrno,CLIB3R.LIB,bytes,
+0x0004d867,0x69a67,__ioalloc_,func,ioalloc,CLIB3R.LIB,bytes,
+0x0004d8de,0x69ade,__qread_,func,qread,CLIB3R.LIB,bytes,
+0x0004d8fd,0x69afd,fgetc_,func,fgetc,CLIB3R.LIB,bytes,
+0x0004d986,0x69b86,__filbuf_,func,fgetc,CLIB3R.LIB,bytes,
+0x0004d9b5,0x69bb5,__fill_buffer_,func,fgetc,CLIB3R.LIB,bytes,
+0x0004da60,0x69c60,__setEFGfmt_,func,setefg,CLIB3R.LIB,gap (3 symbol agreements),
+0x0004da7c,0x69c7c,__sys_init_387_emulator,func,dosinite,MATH387R.LIB,bytes,
+0x0004dc01,0x69e01,__sys_fini_387_emulator,func,dosinite,MATH387R.LIB,bytes,
+0x0004dcd7,0x69ed7,__save_8087_,func,chk8087,CLIB3R.LIB,bytes,"static, local to module"
+0x0004dcdc,0x69edc,__rest_8087_,func,chk8087,CLIB3R.LIB,bytes,"static, local to module"
+0x0004dce0,0x69ee0,__init_8087_,func,chk8087,CLIB3R.LIB,bytes,
+0x0004dd11,0x69f11,_fpreset_,func,chk8087,CLIB3R.LIB,bytes,
+0x0004dd1b,0x69f1b,__chk8087_,func,chk8087,CLIB3R.LIB,bytes,
+0x0004dd5c,0x69f5c,__flush_,func,flush,CLIB3R.LIB,bytes,
+0x0004de1b,0x6a01b,flushall_,func,flushall,CLIB3R.LIB,bytes,
+0x0004de20,0x6a020,__flushall_,func,flushall,CLIB3R.LIB,bytes,
+0x0004de4f,0x6a04f,__scnf_,func,scnf,CLIB3R.LIB,bytes,
+0x0004e070,0x6a270,get_opt_,func,scnf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004e149,0x6a349,scan_white_,func,scnf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004e17e,0x6a37e,scan_char_,func,scnf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004e204,0x6a404,scan_string_,func,scnf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004e2f2,0x6a4f2,report_scan_,func,scnf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004e350,0x6a550,makelist_,func,scnf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004e393,0x6a593,scan_arb_,func,scnf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004e479,0x6a679,scan_float_,func,scnf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004e757,0x6a957,scan_int_,func,scnf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004e94f,0x6ab4f,radix_value_,func,scnf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004e976,0x6ab76,cgetw_,func,scnf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004e9a0,0x6aba0,__STOSB,func,__stos,CLIB3R.LIB,bytes,
+0x0004e9d7,0x6abd7,__STOSD,func,__stos,CLIB3R.LIB,bytes,
+0x0004ea43,0x6ac43,_tolower_,func,tolower,CLIB3R.LIB,fixup,
+0x0004ea43,0x6ac43,tolower_,func,tolower,CLIB3R.LIB,fixup,
+0x0004ea51,0x6ac51,open_,func,open,CLIB3R.LIB,bytes,
+0x0004ea75,0x6ac75,sopen_,func,open,CLIB3R.LIB,bytes,
+0x0004ec3a,0x6ae3a,__set_binary_,func,open,CLIB3R.LIB,bytes,
+0x0004ec9f,0x6ae9f,__allocfp_,func,allocfp,CLIB3R.LIB,bytes,
+0x0004ed47,0x6af47,__freefp_,func,allocfp,CLIB3R.LIB,bytes,
+0x0004ed80,0x6af80,__purgefp_,func,allocfp,CLIB3R.LIB,bytes,
+0x0004ed9e,0x6af9e,__chktty_,func,chktty,CLIB3R.LIB,bytes,
+0x0004edcf,0x6afcf,tell_,func,tell,CLIB3R.LIB,fixup,
+0x0004ede0,0x6afe0,getpid_,func,gtpid,CLIB3R.LIB,fixup,
+0x0004ede6,0x6afe6,_lseek_,func,lseek,CLIB3R.LIB,bytes,
+0x0004ede6,0x6afe6,lseek_,func,lseek,CLIB3R.LIB,bytes,
+0x0004ee27,0x6b027,__close_,func,_clse,CLIB3R.LIB,bytes,
+0x0004ee59,0x6b059,remove_,func,remove,CLIB3R.LIB,fixup,
+0x0004ee5e,0x6b05e,fputc_,func,fputc,CLIB3R.LIB,bytes,
+0x0004ef02,0x6b102,__prtf_,func,prtf,CLIB3R.LIB,bytes,
+0x0004f183,0x6b383,getprintspecs_,func,prtf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004f2b6,0x6b4b6,evalflags_,func,prtf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004f311,0x6b511,far_strlen_,func,prtf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004f335,0x6b535,far_other_strlen_,func,prtf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004f358,0x6b558,fmt4hex_,func,prtf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004f3b9,0x6b5b9,FixedPoint_Format_,func,prtf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004f494,0x6b694,float_format_,func,prtf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004f49b,0x6b69b,formstring_,func,prtf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004f8e4,0x6bae4,zupstr_,func,prtf,CLIB3R.LIB,bytes,"static, local to module"
+0x0004f8fc,0x6bafc,__setenvp_,func,setenvp,CLIB3R.LIB,bytes,
+0x0004f9d0,0x6bbd0,_heapenable_,func,heapen,CLIB3R.LIB,gap (2 symbol agreements),
+0x0004f9e0,0x6bbe0,sbrk_,func,sbrk386,CLIB3R.LIB,bytes,
+0x0004fa9f,0x6bc9f,__brk_,func,sbrk386,CLIB3R.LIB,bytes,
+0x0004fb61,0x6bd61,stackavail_,func,stack386,CLIB3R.LIB,fixup,
+0x0004fb6a,0x6bd6a,__CommonInit_,func,cinit,CLIB3R.LIB,fixup,
+0x0004fb75,0x6bd75,__math1err_,func,math2err,MATH387R.LIB,bytes,
+0x0004fb7f,0x6bd7f,__math2err_,func,math2err,MATH387R.LIB,bytes,
+0x0004fc5a,0x6be5a,__math87_err_,func,math87e,MATH387R.LIB,bytes,
+0x0004fcd5,0x6bed5,__get_errno_ptr_,func,errno,CLIB3R.LIB,fixup,
+0x0004fcdb,0x6bedb,__get_doserrno_ptr_,func,errno,CLIB3R.LIB,fixup,
+0x0004fce1,0x6bee1,_dosret0_,func,dosret,CLIB3R.LIB,bytes,
+0x0004fce8,0x6bee8,_dosretax_,func,dosret,CLIB3R.LIB,bytes,
+0x0004fced,0x6beed,__set_errno_dos_,func,dosret,CLIB3R.LIB,bytes,
+0x0004fd53,0x6bf53,getche_,func,gtche,CLIB3R.LIB,fixup,
+0x0004fd70,0x6bf70,_EFG_Format_,func,efgfmt,CLIB3R.LIB,bytes,
+0x0004fe4d,0x6c04d,forcedecpt_,func,efgfmt,CLIB3R.LIB,bytes,"static, local to module"
+0x0004fe95,0x6c095,__cnvs2d_,func,cnvs2d,MATH387R.LIB,fixup,
+0x0004fea3,0x6c0a3,_no_support_loaded_,func,noefgfmt,CLIB3R.LIB,fixup,"static, local to module"
+0x00050230,0x6c430,__int7_pl3,func,emu387,EMU387.LIB,bytes,
+0x00050254,0x6c454,__int7_X32VM,func,emu387,EMU387.LIB,bytes,
+0x000502a0,0x6c4a0,__int7,func,emu387,EMU387.LIB,bytes,
+0x000530de,0x6f2de,__hook387,func,hook387,CLIB3R.LIB,bytes,
+0x000531a8,0x6f3a8,__unhook387,func,hook387,CLIB3R.LIB,bytes,
+0x00053201,0x6f401,_do_nothing_,func,save8087,CLIB3R.LIB,fixup,"static, local to module"
+0x00053202,0x6f402,__init_80x87,func,ini87386,CLIB3R.LIB,bytes,
+0x00053229,0x6f429,__InitFiles_,func,initfile,CLIB3R.LIB,bytes,
+0x000532a1,0x6f4a1,__full_io_exit_,func,ioexit,CLIB3R.LIB,bytes,
+0x000532ad,0x6f4ad,fcloseall_,func,ioexit,CLIB3R.LIB,bytes,
+0x000532b2,0x6f4b2,docloseall_,func,ioexit,CLIB3R.LIB,bytes,"static, local to module"
+0x00053304,0x6f504,__qwrite_,func,qwrit,CLIB3R.LIB,bytes,
+0x00053380,0x6f580,__FDFS,func,fdfs386,CLIB3R.LIB,bytes,
+0x000533cc,0x6f5cc,isatty_,func,isatt,CLIB3R.LIB,bytes,
+0x000533ea,0x6f5ea,__IOMode_,func,iomode,CLIB3R.LIB,bytes,
+0x0005343f,0x6f63f,__SetIOMode_,func,iomode,CLIB3R.LIB,bytes,
+0x00053454,0x6f654,unlink_,func,unlnk,CLIB3R.LIB,bytes,
+0x00053473,0x6f673,_Alphabet,data,itoa,CLIB3R.LIB,bytes,"static, local to module"
+0x00053498,0x6f698,utoa_,func,itoa,CLIB3R.LIB,bytes,
+0x000534e2,0x6f6e2,_itoa_,func,itoa,CLIB3R.LIB,bytes,
+0x000534e2,0x6f6e2,itoa_,func,itoa,CLIB3R.LIB,bytes,
+0x000534fd,0x6f6fd,_Alphabet,data,ltoa,CLIB3R.LIB,bytes,"static, local to module"
+0x00053522,0x6f722,ultoa_,func,ltoa,CLIB3R.LIB,bytes,
+0x0005356b,0x6f76b,_ltoa_,func,ltoa,CLIB3R.LIB,bytes,
+0x0005356b,0x6f76b,ltoa_,func,ltoa,CLIB3R.LIB,bytes,
+0x00053586,0x6f786,_toupper_,func,toupper,CLIB3R.LIB,fixup,
+0x00053586,0x6f786,toupper_,func,toupper,CLIB3R.LIB,fixup,
+0x00053594,0x6f794,_set_matherr_,func,_matherr,MATH387R.LIB,bytes,
+0x0005359a,0x6f79a,__rterrmsg_,func,_matherr,MATH387R.LIB,bytes,
+0x000535e2,0x6f7e2,_matherr_,func,_matherr,MATH387R.LIB,bytes,
+0x00053611,0x6f811,_SetMaxPrec_,func,ftos,MATH387R.LIB,bytes,
+0x00053617,0x6f817,DoEFormat_,func,ftos,MATH387R.LIB,bytes,"static, local to module"
+0x000536be,0x6f8be,DoFFormat_,func,ftos,MATH387R.LIB,bytes,"static, local to module"
+0x00053721,0x6f921,AdjField_,func,ftos,MATH387R.LIB,bytes,"static, local to module"
+0x0005378c,0x6f98c,_FtoS_,func,ftos,MATH387R.LIB,bytes,
+0x000539b0,0x6fbb0,strtod_,func,strtod,MATH387R.LIB,bytes,
+0x00053b59,0x6fd59,__exit_with_msg_,func,xmsg,CLIB3R.LIB,fixup,
+0x00053b5e,0x6fd5e,__fatal_runtime_error_,func,xmsg,CLIB3R.LIB,fixup,
+0x00053b7b,0x6fd7b,_dos_setvect_,func,d_setvec,CLIB3R.LIB,bytes,
+0x00053ba6,0x6fda6,__matherr,func,__mtherr,MATH387R.LIB,fixup,
+0x00053bab,0x6fdab,__get_std_stream_,func,iobaddr,CLIB3R.LIB,bytes,
+0x00053bca,0x6fdca,fputs_,func,fputs,CLIB3R.LIB,bytes,
+0x00053c4b,0x6fe4b,__Nan_Inf_,func,nan_inf,MATH387R.LIB,bytes,
+0x00053ccf,0x6fecf,floor_,func,floor,MATH387R.LIB,bytes,
+0x00053d0b,0x6ff0b,_Scale_,func,scale,MATH387R.LIB,bytes,
+0x00053d4c,0x6ff4c,_Scale10V_,func,scale,MATH387R.LIB,bytes,
+0x00053e33,0x70033,__cvt_,func,cvt,MATH387R.LIB,bytes,
+0x0005401a,0x7021a,__ModF,func,amodf386,CLIB3R.LIB,bytes,
+0x000540aa,0x702aa,__ZBuf2F,func,amodf386,CLIB3R.LIB,bytes,
+0x00054146,0x70346,__EnterWVIDEO_,func,enterdb,CLIB3R.LIB,bytes,
+0x0005416c,0x7036c,matherr_,func,matherr,MATH387R.LIB,fixup,
+0x00054170,0x70370,modf_,func,modf387,MATH387R.LIB,fixup,
+0x0005418a,0x7038a,__CmpBigInt,func,i64ts386,MATH387R.LIB,bytes,
+0x000541c4,0x703c4,__Rnd2Int,func,i64ts386,MATH387R.LIB,bytes,
+0x0005422f,0x7042f,__Bin2String,func,i64ts386,MATH387R.LIB,bytes,
+0x00054350,0x70550,frexp_,func,frexp,MATH387R.LIB,bytes,
+0x0007e550,0x8f750,___nheapbeg,data,nmalloc,CLIB3R.LIB,fixup,
+0x0007e554,0x8f754,___MiniHeapRover,data,nmalloc,CLIB3R.LIB,fixup,
+0x0007e558,0x8f758,___LargestSizeB4MiniHeapRover,data,nmalloc,CLIB3R.LIB,fixup,
+0x0007e55c,0x8f75c,___atexit,data,exit,CLIB3R.LIB,fixup,
+0x0007e560,0x8f760,___int23_exit,data,exit,CLIB3R.LIB,fixup,
+0x0007e564,0x8f764,___FPE_handler_exit,data,exit,CLIB3R.LIB,fixup,
+0x0007e568,0x8f768,__GDAptr,data,cstrt386,CLIB3R.LIB,fixup,
+0x0007e56c,0x8f76c,__D16Infoseg,data,cstrt386,CLIB3R.LIB,fixup,
+0x0007e56e,0x8f76e,__x386_zero_base_selector,data,cstrt386,CLIB3R.LIB,fixup,
+0x0007e570,0x8f770,__argc,data,argcv386,CLIB3R.LIB,fixup,
+0x0007e574,0x8f774,__argv,data,argcv386,CLIB3R.LIB,fixup,
+0x0007e578,0x8f778,__8087,data,_8087386,CLIB3R.LIB,fixup,
+0x0007e579,0x8f779,__real87,data,_8087386,CLIB3R.LIB,fixup,
+0x0007e57c,0x8f77c,___iob,data,iob,CLIB3R.LIB,fixup,
+0x0007e784,0x8f984,___tmpfnext,data,iob,CLIB3R.LIB,fixup,
+0x0007e785,0x8f985,__fmode,data,iob,CLIB3R.LIB,fixup,
+0x0007e789,0x8f989,_force,data,iob,CLIB3R.LIB,fixup,"static, local to module"
+0x0007e790,0x8f990,_environ,data,environ,CLIB3R.LIB,fixup,
+0x0007e794,0x8f994,___env_mask,data,environ,CLIB3R.LIB,fixup,
+0x0007e798,0x8f998,__dynend,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e79c,0x8f99c,__curbrk,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7a0,0x8f9a0,__LpCmdLine,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7a4,0x8f9a4,__LpPgmName,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7a8,0x8f9a8,__psp,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7ac,0x8f9ac,__STACKLOW,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7ac,0x8f9ac,__x386_stacklow,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7b0,0x8f9b0,__STACKTOP,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7b4,0x8f9b4,__ASTACKSIZ,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7b8,0x8f9b8,__ASTACKPTR,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7bc,0x8f9bc,__cbyte,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7c0,0x8f9c0,__cbyte2,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7c4,0x8f9c4,__child,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7c8,0x8f9c8,__no87,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7ca,0x8f9ca,__Extender,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7cb,0x8f9cb,__ExtenderSubtype,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7cc,0x8f9cc,__X32VM,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7cd,0x8f9cd,__Envptr,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7d1,0x8f9d1,__Envseg,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7d3,0x8f9d3,__osmajor,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7d4,0x8f9d4,__osminor,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7d5,0x8f9d5,__FPE_handler,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e7d5,0x8f9d5,___FPE_handler,data,crwd386,CLIB3R.LIB,fixup,
+0x0007e828,0x8fa28,___heap_enabled,data,heapen,CLIB3R.LIB,fixup,
+0x0007e82c,0x8fa2c,__amblksiz,data,amblksiz,CLIB3R.LIB,fixup,
+0x0007e830,0x8fa30,_MathFuncNames,data,math2err,MATH387R.LIB,fixup,"static, local to module"
+0x0007e88c,0x8fa8c,_xlat,data,dosret,CLIB3R.LIB,fixup,"static, local to module"
+0x0007e8a0,0x8faa0,___EFG_printf,data,noefgfmt,CLIB3R.LIB,fixup,
+0x0007e8a4,0x8faa4,___EFG_scanf,data,noefgfmt,CLIB3R.LIB,fixup,
+0x0007e924,0x8fb24,_hooked,data,hook387,CLIB3R.LIB,fixup,"static, local to module"
+0x0007e925,0x8fb25,_has_wgod_emu,data,hook387,CLIB3R.LIB,fixup,"static, local to module"
+0x0007e928,0x8fb28,__8087cw,data,8087cw,CLIB3R.LIB,fixup,
+0x0007e92c,0x8fb2c,___Save8087,data,save8087,CLIB3R.LIB,fixup,
+0x0007e930,0x8fb30,___Rest8087,data,save8087,CLIB3R.LIB,fixup,
+0x0007e934,0x8fb34,___umaskval,data,umaskval,CLIB3R.LIB,fixup,
+0x0007e938,0x8fb38,___NFiles,data,iomode,CLIB3R.LIB,fixup,
+0x0007e93c,0x8fb3c,___init_mode,data,iomode,CLIB3R.LIB,fixup,
+0x0007e98c,0x8fb8c,__iomode,data,iomode,CLIB3R.LIB,fixup,
+0x0007e990,0x8fb90,__RWD_matherr,data,_matherr,MATH387R.LIB,fixup,
+0x0007e994,0x8fb94,_MaxPrec,data,ftos,MATH387R.LIB,fixup,"static, local to module"
+0x0007e998,0x8fb98,___WD_Present,data,enterdb,CLIB3R.LIB,fixup,
+0x0007f49c,0x9069c,__IsTable,data,istable,CLIB3R.LIB,fixup,
+0x0007f5a0,0x907a0,_lst_mask,data,scnf,CLIB3R.LIB,fixup,"static, local to module"
+0x0007f5a8,0x907a8,__HugeValue,data,hugeval,CLIB3R.LIB,fixup,
+0x0007f5b0,0x907b0,_Msgs,data,_matherr,MATH387R.LIB,fixup,"static, local to module"
+0x0007f5ec,0x907ec,__BigPow10Table,data,fpow10,MATH387R.LIB,fixup,
+0x0007f670,0x90870,_edata,data,(linker),(linker),fixup,
+0x0018a33c,,___ClosedStreams,data,iob,CLIB3R.LIB,fixup,
+0x0018a340,,___fheap_clean,data,heapmod,CLIB3R.LIB,fixup,
+0x0018a341,,___nheap_clean,data,heapmod,CLIB3R.LIB,fixup,
+0x0018a344,,___OpenStreams,data,stinit,CLIB3R.LIB,fixup,
+0x0018a348,,___minreal,data,minreal,CLIB3R.LIB,fixup,
+0x0018a34c,,____Argc,data,___argc,CLIB3R.LIB,fixup,
+0x0018a350,,____Argv,data,___argc,CLIB3R.LIB,fixup,
+0x0018a354,,__doserrno,data,errno,CLIB3R.LIB,fixup,
+0x0018a358,,_errno,data,errno,CLIB3R.LIB,fixup,
+0x0018a35c,,_FPArea,data,hook387,CLIB3R.LIB,fixup,"static, local to module"
+0x0018a3dc,,_end,data,(linker),(linker),fixup,

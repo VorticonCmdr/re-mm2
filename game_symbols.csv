@@ -1,0 +1,1388 @@
+address,name,kind,confidence,evidence
+0x10010,mem_alloc,func,high,calls the C malloc wrapper; carry set and AL=8 on failure
+0x1001e,restore_interrupts,func,high,"restores PIT rate and INT 8, then INT 9"
+0x10044,restore_keyboard_isr,func,high,restores the saved INT 9 vector
+0x10054,install_keyboard_isr,func,high,clears key_state and points INT 9 at keyboard_isr
+0x1007e,check_windows,func,high,INT 2Fh AX=1600h and 4680h; sets running_under_windows
+0x100c6,game_init_and_run,func,high,"called by main_; installs ISRs, reads control.bin, checks the CD, allocates buffers, runs game_main, shuts sound down"
+0x1033f,game_main,func,high,"intro, saved data, screen size check, then jumps to main_menu_loop"
+0x1056f,wait_next_tick,func,high,spins until tick_count changes
+0x1057f,list_course_names,func,high,16-byte names behind the course list; unreadable courses are left out
+0x105fa,load_track,func,high,"loads map, graphics, sprites, collision data and palette for track_number"
+0x10634,make_shadow_colours_and_screen,func,high,"0x162a60; then mode X, palette, clear"
+0x10719,load_collision_data,func,high,loads data\collisN.dat
+0x1072d,load_file_to_collision_buffer,func,high,loads the named file to 0xa5b4c
+0x107a0,load_race_sprites,func,high,"common, vehicle and track sprites"
+0x107af,load_track_map,func,high,loads the .wrd file from the map table; sets map_width and map_height
+0x10833,load_track_graphics,func,high,loads the track block PCX and builds the tiles
+0x108e3,build_planar_tiles,func,likely,rearranges tiles into planar form and builds masks
+0x10a67,timer_isr,func,high,"installed on INT 8; vsync, start address, palette, tick counters, joystick"
+0x10c1e,keyboard_isr,func,high,installed on INT 9; updates key_state
+0x10c98,fatal_exit,func,high,"restores ISRs, text mode 3, INT 21h AX=4C00h"
+0x10cad,critical_error_handler,func,likely,installed on INT 24h by 0x28430; stores DI to 0x984f4
+0x10cbf,set_modex,func,high,programs unchained VGA from screen_width and screen_height
+0x10e13,present_frame,func,likely,copies the new scroll position after a frame is drawn
+0x10e31,update_frame_counters,func,high,advances race_frame and counts the speech delay down
+0x10e93,draw_background,func,likely,called first in each race frame with the camera position; reaches the tile drawing code
+0x10fb9,draw_background_full,func,high,32 pixel tiles
+0x110e6,draw_background_small,func,high,halves the camera position for small scale tracks
+0x11117,draw_small_tiles,func,high,16 pixel tiles
+0x111d8,fill_ax_from_al,func,likely,AH = AL
+0x11217,draw_shadow_shape,func,high,replaces screen colours through shadow_colours
+0x1169c,draw_sprite_shape,func,high,"clipping, mirroring, depth by colour number and car colour"
+0x11da2,shift_pattern_down,func,high,EBP lines
+0x11dd7,shift_pattern_up,func,high,EBP lines
+0x11e0c,shift_pattern_right,func,high,EBP pixels
+0x11e5f,shift_pattern_left,func,high,EBP pixels
+0x11eb2,draw_tile_column,func,high,32 pixels wide
+0x1218f,draw_half_tile_column,func,high,16 pixels wide at the left or right edge
+0x123e3,draw_small_tile_column,func,high,column of 16 pixel tiles
+0x12607,load_file_to_work_buffer,func,high,loads file EDX to 0xb33a0
+0x1266c,load_file,func,high,loads file EDX to buffer EAX
+0x126d6,decode_pcx,func,high,decodes PCX from 0xb33a0 to EDI; AX non-zero also stores the palette
+0x12756,set_video_mode,func,high,INT 10h
+0x12759,set_palette_from_rgb,func,likely,halves 8-bit RGB to 6-bit into the palette buffer
+0x127cd,play_sample_if_sound_on,func,high,"tests sound_enabled, then jumps to play_effect_sample"
+0x127dc,flush_keyboard_buffer,func,high,INT 16h loop
+0x127f0,main_menu_loop,label,high,all modes return here; inside the body of game_main
+0x12b6e,load_construction_records,func,high,loads present\conrecs.dat
+0x12bbb,dispatch_menu_choice,label,high,branches on menu_selection
+0x1317a,update_race_statistics,func,likely,counts races and adds points
+0x1351d,add_game_played,func,high,adds 1 to word 5 of the driver entry; stops at 99
+0x13569,add_driver_points,func,high,adds BX to word 4 of the driver entry of driver AX; no limit
+0x13589,mode_party_play,label,high,menu item 5; asks for the number of players and swaps in other driver names
+0x13663,mode_one_player,label,high,menu item 0; opens the 1 player menu
+0x136b2,mode_time_trial,label,high,"1 player menu, last item; calls run_time_trial"
+0x1371f,mode_super_league,label,high,"1 player menu, item 2; calls run_super_league"
+0x1374d,mode_challenge,label,high,"1 player menu, item 0; 25 races from challenge_race_table"
+0x13a2d,mode_head_to_head,label,high,"1 player menu, item 1; sets head_to_head_vs_cpu"
+0x13d06,select_track,func,likely,track choice for single races
+0x13da8,run_race,func,high,"calls race_start and the frame loop, then cleans up"
+0x13e2a,race_start,func,high,"loads race sounds, picks a CD track by track_number modulo 5, falls into race_frame_loop"
+0x13ef5,race_frame_loop,func,high,"draw, read controls, update; repeats while continue_race is 1"
+0x13ff2,update_race,func,high,one logic step; repeated for missed ticks; AX non-zero ends the race
+0x148f5,draw_sprite_list,func,high,draws the queued sprites last to first
+0x14975,reset_race_state,func,high,clears race flags and sets start_countdown to 100
+0x149d0,run_bonus_race,func,likely,loads the bonus sounds and runs its own frame loop
+0x149fa,bonus_race_loop,func,high,set-up and frame loop
+0x14bb1,update_bonus_race,func,likely,logic step of the bonus loop
+0x14f4b,draw_bonus_counter,func,high,"targets so far, two digits, and the sign"
+0x1502b,draw_bonus_targets,func,high,"6 bytes each: x, y, state"
+0x1505a,draw_bonus_target,func,high,C
+0x15139,reset_menu_state,func,likely,called on every return to the main menu; starts the tune
+0x151ce,read_controls,func,high,fills controls_p1 to controls_p4 by player count
+0x152e6,read_controls_2p,func,high,read_controls branch for 2 players
+0x15325,read_controls_3p,func,high,read_controls branch for 3 players
+0x153f5,read_controls_4p,func,high,read_controls branch for 4 players
+0x154e8,read_joystick_p1,func,high,joystick port values to control bits
+0x15531,read_keyboard_p1,func,high,"keys Q A O P to accelerate, brake, left, right"
+0x15582,read_joystick_p2,func,high,"second joystick: buttons 40h, 80h"
+0x155cb,read_keys_qopa_p2,func,high,"keys Q, O, P, A"
+0x1561c,read_keys_left_p1,func,high,"left Shift, Ctrl, Z, X"
+0x1566d,read_keys_o_l_p2,func,high,"keys O, L, [, ]"
+0x156be,read_keys_f_c_p1,func,high,"keys F, C, Z, X"
+0x1570f,read_keys_right_p2,func,high,"right Shift, right Ctrl and two letter keys"
+0x15760,read_keys_p3,func,high,"scan codes 50h, 51h, 4Bh"
+0x1579d,wait_tick,func,high,spins until tick_count changes
+0x157ab,update_car_p1,func,high,moves car 1
+0x15a0b,update_car_p2,func,high,same code for car 2
+0x15c57,update_car_p3,func,high,same code for car 3
+0x15ea3,update_car_p4,func,high,same code for car 4
+0x160ef,update_car_height,func,high,gravity 1 per tick and a bounce of about half speed
+0x16210,update_car_motion,func,high,"steering, drag, grip, acceleration, braking, slopes and movement for the current car; checked in the emulator"
+0x16b38,move_car,func,high,moves the current car speed/64 pixels; wraps move_car_pixels
+0x16b60,move_car_pixels,func,high,steps one pixel at a time along the travel angle and checks walls
+0x1732d,check_wall_left,func,high,wall test while moving left; pushes the car 3 pixels right and reflects it
+0x17625,check_wall_right,func,high,wall test while moving right; pushes the car 3 pixels left and reflects it
+0x1791d,check_wall_up,func,high,wall test while moving up; pushes the car 3 pixels down and reflects it
+0x17c15,check_wall_down,func,high,wall test while moving down; pushes the car 3 pixels up and reflects it
+0x17f0d,play_wall_hit_sound,func,high,sound 6Ch if the car is on screen
+0x17f20,check_turn_blocked,func,high,non-zero if a corner of the car would be in a wall in the new direction
+0x180b0,is_wall_surface,func,high,NZ for surface 20h and 2Ch to 37h
+0x180f0,measure_screen_sizes,func,likely,runs the same race in all 5 screen sizes and stores a tick count for each
+0x18200,race_setup,func,high,loads the track and sets up the per-car arrays
+0x18dbd,add_wheel_smoke,func,likely,"adds a left and right wheel effect to a 4-slot list, e.g. after holding accelerate in the countdown"
+0x18e25,load_common_sprites,func,likely,loads the sprite set for the player count
+0x18f3f,read_sprite_shapes,func,high,adds a list of 5-word entries to sprite_shapes
+0x18f9a,load_track_sprites,func,likely,loads extra sprites listed for the track
+0x19080,load_vehicle_sprites,func,high,loads sprites\*.pcx from vehicle_table
+0x190a7,build_shifted_sprites,func,high,planar copy of the course cars
+0x19262,clear_race_variables,func,high,zeroes 0x806ce to 0x98544
+0x19289,clear_all_variables,func,high,zeroes 0x8068a to 0x98544
+0x192b0,play_track_speech,func,likely,speech at set places on certain tracks
+0x198b2,play_speech,func,likely,channel 4 only; needs speech_on and the large sound set; then waits 120 frames
+0x19954,play_sfx,func,high,AL = id into the sound tables
+0x19a43,play_music,func,high,AL = id; picks the song function
+0x19ab7,stop_sounds,func,high,plays silence on channels 0 to 5
+0x19b2a,stop_effect_channel,func,high,plays sample 0
+0x19b49,queue_sprite,func,high,adds a type 0 entry to the sprite list
+0x19b7d,queue_sprite_type1,func,high,adds a type 1 entry to the sprite list
+0x19bb1,queue_shadow,func,high,adds a type 2 entry to the sprite list
+0x19be5,draw_sprite,func,high,draws type 0 entries
+0x19c73,draw_sprite_type1,func,high,draws type 1 entries
+0x19d19,draw_sprite_type2,func,high,draws type 2 entries
+0x19dbf,random_byte,func,high,random with AH cleared
+0x19dc2,random,func,high,random number in AX from the seed at 0x806c4
+0x19df9,random_or_zero,func,high,always 0 in a time trial
+0x19e08,random_for_sound,func,high,"second generator, state at 0x806c8"
+0x19e3f,handle_pause,func,high,Esc and F1; toggles paused and pauses or resumes the CD
+0x1a01e,update_camera_target,func,likely,"follows the winner, or the middle of the active cars"
+0x1a08e,move_camera,func,high,centre of all cars still in the round
+0x1a5c9,camera_right,func,high,one pixel
+0x1a692,camera_left,func,high,one pixel
+0x1a735,camera_down,func,high,one pixel
+0x1a80a,camera_up,func,high,one pixel
+0x1ab53,init_map_pointers,func,high,points the cars to the second layer of the track map: surface tile numbers
+0x1aba4,play_codemasters_video,func,high,plays :\fmv\cm.zlo
+0x1acdf,play_scc_video,func,high,file scc.zlo
+0x1ace6,play_scg_video,func,high,file scg.zlo
+0x1aced,play_sci_video,func,high,plays :\fmv\sci.zlo
+0x1adea,show_credits,func,high,present\credit1.pcx and credit2.pcx
+0x1aea7,credits_frame,func,high,"shows the page, waits one tick, reads the keys"
+0x1aed1,start_demo,func,high,after menu idle time; sets demo_mode and picks from a list of races and screens
+0x1b031,save_construction_records,func,high,conrecs.dat
+0x1b04a,create_construction_records,func,high,C
+0x1b08e,create_game_data,func,high,"new file with ""SuperSonic Software Ltd."""
+0x1b0e4,save_game_data,func,high,writes present\nvrfile.dat
+0x1b160,reset_game_data,func,high,default names and records
+0x1b27f,load_game_data,func,high,reads present\nvrfile.dat
+0x1b2fd,close_construction_records,func,high,C
+0x1b311,show_life_lost,func,likely,plays the lost-life tune
+0x1b3cd,draw_life_lost,func,high,"face, trophy sprites and the falling life counter"
+0x1b514,tournament_menu,func,high,'please select tournament type'
+0x1b6e7,draw_tournament_menu,func,high,picture for the selected item
+0x1b7eb,set_tournament_colours,func,likely,writes 7 palette colours from 0x6317f by item
+0x1b838,reopen_tournament_menu,func,high,after a demo; 0x82bd3 = 1 restores the item
+0x1b843,open_tournament_menu,func,high,screen setup for tournament_menu
+0x1b921,draw_tournament_texts,func,high,"three texts, no time trial for teams"
+0x1b956,draw_tournament_types_texts,func,high,three texts
+0x1b97d,one_player_menu,func,high,"challenge, head to head, super league, time trial"
+0x1ba67,draw_one_player_menu,func,high,animated picture for the selected item
+0x1bbd6,init_falling_sprites,func,high,"16 entries at 0x82a3b, random x and picture"
+0x1bc1c,draw_falling_sprites,func,high,"3 pixels down per frame, wraps at 640"
+0x1bc65,draw_spinning_sprites,func,likely,"two counters, mirrored frames"
+0x1bc80,draw_spinning_sprite,func,likely,one of the two
+0x1bd3e,draw_select_game_text,func,high,blinking headline
+0x1bd4c,reopen_one_player_menu,func,high,after a demo
+0x1bd57,open_one_player_menu,func,high,screen setup for one_player_menu
+0x1be43,draw_one_player_texts,func,high,four texts
+0x1be74,begin_escape_check,func,high,clears escape_pressed and records the Esc key
+0x1be8a,check_escape,func,high,NZ and escape_pressed=1 on a new Esc press
+0x1beb8,reopen_kit_main_menu,func,high,"reopen_kit_menu, then the main menu loop"
+0x1bec2,main_menu,func,high,"main menu loop, starts the demo when idle"
+0x1c22d,draw_main_menu_picture,func,high,picture for the selected item with random animation
+0x1c572,draw_construction_picture,func,high,sprite 1Fh
+0x1c5de,draw_extra_options,func,high,"clears the area, then the texts"
+0x1c5e8,clear_menu_area,func,high,eight rows of 16 letters
+0x1c640,draw_kit_texts,func,high,"main, single race or time trial list by editor_mode"
+0x1ca95,draw_options_picture,func,high,sprite 1Ch
+0x1caaa,draw_options_arrow,func,high,right arrow with the large sound set
+0x1cb61,draw_options_arrow_small,func,high,right arrow with the small sound set
+0x1cbaa,clear_options_area,func,high,C
+0x1cc00,draw_options_texts,func,high,"by sound set, volume level and speech"
+0x1ccbb,count_down_animation,func,high,"every second frame, only for the selected item"
+0x1ccd7,check_menu_select,func,likely,new press of the select control; plays sound 0x88
+0x1cd44,move_menu_cursor,func,high,"clears the animation words, then draw_menu_cursor"
+0x1cd5e,draw_menu_cursor,func,high,"moves menu_selection by CX with wrap, queues the left arrow"
+0x1cddd,draw_main_menu_arrow,func,high,"right arrow, offset by item"
+0x1ce27,draw_kit_menu_arrow,func,high,C
+0x1ce6e,draw_kit_race_arrow,func,high,C
+0x1ce98,draw_one_player_arrow,func,high,C
+0x1ced1,draw_tournament_arrow,func,high,C
+0x1cef0,draw_yes_no_arrow_at,func,high,adds 20h to x
+0x1cef5,draw_yes_no_arrow,func,high,C
+0x1cf13,draw_party_arrow,func,high,C
+0x1cf22,draw_tournament_types_arrow,func,high,C
+0x1cf4e,clear_menu_animation,func,high,32 words at 0x82abb
+0x1cf5f,open_menu_screen,func,high,fades out and sets the 320x224 menu video mode
+0x1cfde,reopen_main_menu,func,high,"after a demo, state 1"
+0x1cfe9,reopen_kit_menu,func,high,state 2
+0x1cff7,reopen_kit_race_menu,func,high,state 3
+0x1d005,open_main_menu,func,high,screen setup for main_menu
+0x1d15d,draw_main_menu_texts,func,high,eight texts
+0x1d1b6,draw_kit_menu_texts,func,high,five texts
+0x1d1f1,draw_kit_race_texts,func,high,C
+0x1d222,draw_kit_time_trial_texts,func,high,C
+0x1d25c,black_dac,func,high,writes 0 to the VGA palette
+0x1d270,fade_out,func,high,darkens the palette in 16 steps
+0x1d275,fade_out_palette,func,high,16 steps of 4 without drawing sprites
+0x1d2a4,blank_palette,func,high,saves the palette to 0x80a05 and sets it to black
+0x1d2cd,upload_palette,func,high,writes the palette to the VGA; called by timer_isr
+0x1d325,fade_in_step,func,high,timer; +4 toward 0x80a05 for 16 ticks
+0x1d38d,mask_menu_areas,func,high,"puts the background back over sprites; list 0x98464, count 0x97048"
+0x1d42c,menu_frame,func,high,"draws sprites, flips the page and waits for a tick"
+0x1d4bc,draw_menu_sprites,func,likely,walks the menu sprite list
+0x1d58a,clear_video_memory,func,high,64 KB of all planes
+0x1d59b,load_background_picture,func,high,colours 160-255 from the file
+0x1d5b3,copy_background_picture,func,high,"all pixels, colour 0 too"
+0x1d5e5,load_menu_picture,func,high,"loads a PCX, sets its palette and copies it to EDI"
+0x1d5fd,copy_menu_picture,func,high,copies the decoded picture to another page
+0x1d637,load_menu_pcx,func,high,loads and decodes a PCX to 0x8303a
+0x1d6b5,set_flag_984ba,func,high,sets 0x984ba = 1; nothing uses the flag
+0x1d6bf,empty_menu_hook,func,high,only RET
+0x1d7dd,set_picture_palette,func,high,"AL first colour, ECX count, 8 to 6 bits"
+0x1d812,load_main_menu_sheets,func,high,"selnmspr, selnmsp2, selnmsp3"
+0x1d84a,load_car_choice_sheets,func,likely,called by the editor
+0x1d882,load_course_menu_sheets,func,likely,called by the editor
+0x1d8ba,load_editor_menu_sheets,func,high,C
+0x1d8fc,load_one_player_sheet,func,high,gtype1sp
+0x1d920,load_tournament_sheets,func,high,"pl2341, gtype1sp, pl2342"
+0x1d962,load_life_lost_sheets,func,high,C
+0x1d9a5,load_pre_race_sheets,func,high,C
+0x1d9de,load_standings_sheets,func,high,C
+0x1da3d,load_game_over_sheets,func,high,C
+0x1da95,load_win_game_sheets,func,high,C
+0x1dae2,load_driver_select_sheets,func,high,C
+0x1db49,load_edit_name_sheets,func,high,C
+0x1db96,load_podium_sheets,func,high,C
+0x1dbd9,load_track_intro_sheets,func,high,ctext font; logopic2 by 0x82b1f
+0x1dc36,load_course_preview_sheets,func,high,C
+0x1dc8e,load_time_trial_sheets,func,high,C
+0x1dd0a,load_league_sheet,func,high,C
+0x1dd33,load_arrow_sheet,func,high,"drivers2, one arrow"
+0x1dd57,load_knockout_sheet,func,high,ktext
+0x1dd6f,load_driver_picture,func,high,"table 0x62114, driver in 0x80d2d"
+0x1ddb8,load_name_tags,func,high,table 0x61958
+0x1ddc8,load_sprite_sheet,func,high,"ESI = entry: name, rectangles"
+0x1ddd5,cut_sprite_sheet,func,high,"same, picture already loaded"
+0x1de8f,draw_sprite_mirrored,func,high,type 1
+0x1df17,draw_sprite_upside_down,func,high,type 2
+0x1df90,draw_sprite_turned,func,high,type 3
+0x1e024,draw_sprite_no_restore,func,high,type 4
+0x1e137,draw_sprite_normal,func,high,type 0
+0x1e25f,add_dirty_area_0,func,high,list 0x97c64
+0x1e2aa,add_dirty_area_1,func,high,list 0x98064
+0x1e2f4,restore_page_0,func,high,C
+0x1e32c,restore_page_1,func,high,C
+0x1e364,restore_area,func,high,copies a rectangle from A9000h
+0x1e41e,load_menu_font,func,high,"text.pcx, 86 letters"
+0x1e442,draw_text_at,func,likely,draws a text at the position in AL/BL
+0x1e46e,draw_text,func,likely,draws a text item: position F0h length letters
+0x1e47e,clear_text,func,likely,position in AL/BL and length in CL; called before texts change
+0x1e48d,make_blank_text,func,high,C
+0x1e4ae,encode_text,func,high,ASCII to letter numbers at 0x8283b
+0x1e604,draw_encoded_text,func,high,"restores the background, then draws"
+0x1e76e,screen_size_menu,func,likely,called when the saved size is invalid; saves the new size
+0x1e7c2,screen_size_menu_loop,func,high,five sizes
+0x1e981,draw_screen_size_texts,func,high,C
+0x1ea52,make_hz_text,func,high,refresh rate as two digits
+0x1ea80,draw_screen_size_arrow,func,high,C
+0x1ea96,controls_menu,func,high,'select N player game controls'
+0x1ef83,shared_ret,label,high,a single RET used as an exit by many functions; inside controls_menu
+0x1ef84,draw_controls_texts,func,high,by number of players
+0x1f338,draw_one_player_keys,func,high,C
+0x1f369,draw_one_player_choice,func,high,C
+0x1f3b3,draw_controls_arrow,func,high,C
+0x1f3d7,draw_controls_arrow_1p,func,high,C
+0x1f3fb,draw_controls_arrow_2p,func,high,C
+0x1f419,draw_controls_arrow_3p,func,high,C
+0x1f437,draw_controls_arrow_4p,func,high,C
+0x1f455,draw_controls_cursor,func,high,items 40 pixels apart
+0x1f4db,draw_controls_choice_2p,func,high,C
+0x1f597,draw_controls_choice_3p,func,high,C
+0x1f653,draw_controls_choice_4p,func,high,C
+0x1f6e7,page_flip_test_menu,func,high,two pictures alternate; P or Q sets 0x65d23
+0x1f7e0,draw_flip_test_texts,func,high,C
+0x1f812,parse_config_sys,func,likely,reads config.sys; the texts beside its name are about removing drivers
+0x1f9ab,draw_emm_warning,func,high,prints the EMM386/QEMM warning
+0x1fa22,joystick_calibration_menu,func,high,HOLD JOYSTICK 1 TO THE LEFT and so on
+0x1fb64,draw_calibration_left_1,func,high,"joystick 1 to the left, with title"
+0x1fb82,draw_calibration_right_1,func,high,C
+0x1fb96,draw_calibration_left_2,func,high,C
+0x1fbaa,draw_calibration_right_2,func,high,C
+0x1fbbe,party_player_count_menu,func,likely,'choose number of players'
+0x1fce7,draw_party_counts,func,high,small font; selected line highlighted
+0x1fd75,draw_party_count,func,high,only the selected line and its neighbours
+0x1fe10,draw_all_party_counts,func,high,C
+0x1fe95,draw_party_count_line,func,high,C
+0x1fe9f,run_party_play,func,high,draws the players and runs the knockout; was pick_random_drivers
+0x20163,show_knockout_table,func,high,loads bknock.pcx during party play
+0x201fb,draw_knockout_names,func,high,five columns
+0x20312,draw_knockout_column,func,high,"?????? for later rounds, ...... for a free place"
+0x20417,draw_knockout_lines,func,high,C
+0x204f6,draw_knockout_line_column,func,high,C
+0x20531,draw_knockout_name,func,high,plain or highlighted
+0x20566,get_knockout_draw,func,high,chooses the 16 8 or 4 place table from the number of players
+0x205e3,reset_track_intro,func,high,C
+0x205f5,track_intro_screen,func,likely,"shown before a race, can change the track"
+0x2070f,draw_track_intro,func,high,C
+0x20874,open_track_intro,func,high,sheets already loaded
+0x208b3,open_track_intro_full,func,high,C
+0x20965,draw_track_title,func,high,"track name, race number, mode line"
+0x20c44,copy_title_text,func,high,C
+0x20c6d,put_race_number,func,high,C
+0x20c75,put_number,func,high,one or two digits
+0x20c9e,show_podium,func,likely,present\pback.pcx
+0x20fe7,animate_podium,func,high,"drivers rise, then bounce"
+0x210b4,draw_podium_driver,func,high,C
+0x21263,draw_podium_blocks,func,high,list by number of drivers
+0x212e0,bounce_podium_driver,func,high,C
+0x212f4,count_podium_drivers,func,high,into 0x82779
+0x21331,view_statistics,func,high,formats 29 + 27 pairs of saved records; the 29 overlap the next table
+0x21399,keep_record_text,func,high,copies 12 bytes of a formatted record
+0x213b9,select_driver,func,high,driver choice screen
+0x213c2,run_driver_select,func,high,loop of the driver selection and the statistics screen
+0x21998,driver_select_input,func,high,C
+0x21a77,scroll_drivers,func,high,"column of 16, 72 pixels apart, 6 pixels per frame"
+0x21b53,draw_driver_select,func,high,C
+0x21e9d,draw_champion_mark,func,high,sprite 2Dh
+0x21eb2,centre_champion_text,func,likely,C
+0x21edf,open_driver_select,func,high,loads the pictures and clears the chosen drivers
+0x22043,show_win_game,func,high,"win-game tune, tback.pcx and tfore.pcx"
+0x22170,draw_win_game,func,high,C
+0x22354,draw_title_letter,func,high,C
+0x22365,draw_title_letter_at,func,high,C
+0x223a3,show_game_over,func,high,gameover.pcx
+0x225eb,draw_game_over,func,high,nine letters slide in
+0x22698,show_standings,func,likely,standings between tournament races
+0x2286b,draw_race_again,func,high,C
+0x22914,draw_standings_texts,func,high,C
+0x22ac6,draw_standings,func,high,"faces, names, numbers"
+0x22c5a,split_number,func,high,four digits
+0x22cd6,draw_number,func,high,without leading zeros
+0x22d6a,get_standings_places,func,high,table 0x63224 by number of players
+0x22d6f,skip_to_player_count,func,high,C
+0x22d97,show_pre_race_screen,func,likely,"back*.pcx, then the get-ready tune"
+0x22da8,run_pre_race_screen,func,high,C
+0x231e4,swap_drivers_3_and_4,func,high,not with three players
+0x23209,draw_pre_race,func,high,C
+0x2334b,mouse_init,func,high,INT 33h function 0 then speed 8 by 10
+0x23365,draw_mouse_pointer,func,high,sprite 0 at the mouse position
+0x23383,set_mouse_position,func,high,INT 33h function 4
+0x233af,read_mouse,func,high,INT 33h function 3 with limits; left 0x984ce right 0x984d0
+0x23473,ask_manual_symbol,func,high,copy protection screen; never called
+0x23693,pick_manual_location,func,high,random column and row 0-15
+0x236d7,draw_manual_symbol,func,likely,blinks; part of the unused copy protection
+0x2371f,draw_manual_texts,func,high,both pages
+0x2374a,draw_manual_texts_page,func,high,three texts
+0x2376b,draw_manual_incorrect,func,high,INCORRECT and retry or exit
+0x23789,draw_incorrect_texts,func,high,"INCORRECT!, then retry or exit"
+0x237b0,draw_manual_correct,func,high,CORRECT!
+0x237c7,draw_correct_text,func,high,CORRECT!
+0x237d1,draw_manual_question,func,high,texts of the copy protection
+0x2388f,run_time_trial,func,high,sets time_trial_mode and walks a track list
+0x23c4b,clear_race_time,func,high,sets the race time to 5:00.00
+0x23c6c,clear_lap_time,func,high,sets the lap time to 5:00.00; used for 3-lap runs
+0x23c8d,open_time_trial_screen,func,high,loads ttrial.pcx
+0x23dac,show_time_trial_screen,func,high,records of a track; stores new ones in state 3
+0x2412d,store_time_trial_record,func,likely,packs two records and stores them for the track or the course number
+0x2428a,update_time_trial_panel,func,high,by state 0x82afd
+0x2450a,draw_time_trial_cursor_2,func,high,two items
+0x24548,draw_time_trial_cursor_3,func,high,three items
+0x24561,draw_time_trial_driver,func,high,face and name
+0x24616,draw_best_time_labels,func,high,best 3 lap and best 1 lap
+0x2462a,load_ghost_faces,func,high,both expressions of one driver
+0x24651,clear_time_trial_panel,func,high,C
+0x24680,check_panel_select,func,high,C
+0x246a0,check_panel_key,func,high,C
+0x246bc,draw_record_time_both_pages,func,high,C
+0x246de,draw_record_time,func,high,with the owner's name
+0x246ec,draw_time,func,high,"minutes, seconds, hundredths"
+0x24740,put_digits,func,high,C
+0x2474b,draw_empty_record_text,func,high,when the time is 3A97h
+0x2478a,draw_text_both_pages,func,high,C
+0x247b0,draw_podium_name,func,high,C
+0x24891,queue_title_box,func,likely,frame around the track name
+0x24908,queue_sprite_row,func,high,EBP sprites 8 pixels apart
+0x2491f,draw_podium_marker,func,high,frame around the name
+0x249d5,add_8_per_step,func,high,AX += 8 x EBP
+0x249dd,run_super_league,func,high,16 drivers in divisions of 4; leagpatt.pcx
+0x24d8c,clear_league_points,func,high,zero points for 16 drivers
+0x24da1,end_league_season,func,high,exchanges drivers between divisions and asks to go on
+0x24f40,draw_league_result,func,high,animation by 0x826fd
+0x250c1,animate_league_drivers,func,high,C
+0x2528a,draw_league_banner,func,high,C
+0x25297,draw_league_banner_at,func,high,C
+0x25315,show_league_table,func,likely,present\leagpatt.pcx
+0x253e4,update_league_points,func,high,own division from the finish order and the others at random
+0x254c6,add_league_race_points,func,high,4 3 2 1 points in finish order
+0x254fc,sort_league_division,func,high,bubble sort by points; player wins ties
+0x25520,sort_next_pair,func,high,C
+0x25526,sort_pair,func,high,more points first; on a tie the player goes up
+0x2554e,draw_league_headings,func,high,C
+0x25576,draw_league_table,func,high,16 drivers with points
+0x255ec,draw_league_points,func,high,C
+0x25649,draw_text_keep_registers,func,high,C
+0x2565d,store_tick_806c4,func,high,C
+0x25669,random_drivers,func,high,random numbers without repeats at 0x82737
+0x256e8,load_driver_faces,func,high,"table 0x631c0, two 48 x 48 pictures"
+0x2576a,load_name_letters,func,high,"littleft.pcx, 39 letters of 8 x 8"
+0x257a8,draw_name_in_first_tag,func,high,driver in AX
+0x257d7,draw_name_tag,func,high,"driver in AX, into its own tag"
+0x2581a,draw_all_name_tags,func,high,six letters into each tag sprite
+0x258a1,queue_name_shine,func,likely,sprite 24h type 8; 8 pixels up and left
+0x258a9,queue_sprite_up_left,func,high,8 pixels up and left
+0x258b1,queue_sprite_keep_registers,func,high,C
+0x258c1,centre_name_tag,func,high,moves right for trailing blanks
+0x2590d,draw_sprite_clipped_x,func,high,type 5
+0x25a6b,draw_sprite_60_lines,func,high,type 8
+0x25ab0,draw_sprite_clipped_y,func,high,type 6
+0x25b7f,queue_menu_sprite,func,high,"AX x+128, BX y+128, CX sprite, DX type"
+0x25bc7,vga_copy_mode_on,func,high,write mode 1
+0x25beb,vga_copy_mode_off,func,high,C
+0x25c00,set_menu_colours,func,high,colours 0-159 from numpls.pcx
+0x25c05,set_menu_colours_from,func,high,file in EDX
+0x25c1b,set_background_colours,func,high,colours 160-255 from intros.pcx
+0x25c20,set_background_colours_from,func,high,file in EDX
+0x25c36,load_menu_background,func,high,intros.pcx to all three pages
+0x25c3b,load_menu_background_named,func,high,file in EDX
+0x25c59,load_big_faces,func,high,"bigface1, bigface2: 16 pictures 48 x 48"
+0x25c79,cut_big_faces,func,high,eight pictures
+0x25cb0,copy_big_face,func,high,C
+0x25cd2,animate_select_frame,func,high,table 0x6333c
+0x25d0c,queue_frame_corners,func,high,four mirrored corners
+0x25d89,draw_sprite_opaque,func,high,type 9
+0x25ea2,draw_face_tile,func,high,type 7
+0x2602a,draw_driver_points,func,high,race division seasons or points under a driver; nothing for FFh
+0x26286,count_value_digits,func,high,1 to 3 digits
+0x262d2,read_menu_keys,func,high,sets controls_p1
+0x26377,rename_driver,func,high,edit_driver_name then clears the six statistics words
+0x263bc,edit_driver_name,func,high,clears and reads a 6-letter driver name
+0x264f1,edit_name_key,func,high,C
+0x26668,draw_edit_name,func,high,C
+0x2673e,format_time,func,high,"unpacks a 6-byte record: time in 1/50 s, six letters, driver number"
+0x267f7,unpack_letter,func,high,5 bits
+0x26844,pack_empty_record,func,high,packs the text at 0x82c33 into a 6-byte record; used by the reset
+0x26849,pack_record,func,high,"packs time, letters and driver at ESI into a 6-byte record at EDI"
+0x26948,count_driver_records,func,high,counts records of the driver in both tables
+0x269ca,compare_record_owner,func,high,name and number must match
+0x269f1,draw_record_statistic,func,high,number in BX
+0x26a0e,draw_plain_statistic,func,high,C
+0x26a20,draw_statistic,func,high,NO STATISTIC or CHAMPION or a number
+0x26b38,draw_statistics_labels,func,high,all three pages
+0x26b68,draw_statistics_labels_page,func,high,C
+0x26bb8,draw_text_highlighted,func,high,colours + 16
+0x26d28,delete_course_ghosts,func,high,DOS delete of cours???.shl and .shr
+0x26d74,dos_delete_file,func,high,INT 21h function 41h
+0x26d7c,clear_course_records,func,high,writes two empty records to the CONRECS entry
+0x26e39,save_course_ghost,func,high,writes shadows\cours???.shl or .shr
+0x26e8b,save_ghost,func,high,writes 400h bytes to shadows\course??.lap or .rac
+0x26f7f,load_course_ghost,func,high,reads shadows\cours???.shl or .shr
+0x26ffb,load_ghost,func,high,reads 400h bytes from shadows\course??.lap or .rac
+0x27140,editor_course_graphics,func,high,CHANGE SURFACE; REDRAW BLOCKS; CHANGE FLOOR
+0x2723e,draw_graphics_menu_texts,func,high,C
+0x27266,draw_graphics_menu_arrow,func,high,C
+0x272ae,editor_change_surface,func,likely,"clears 0x984d4, then the pattern menu"
+0x272b7,editor_choose_pattern,func,high,surface.pcx or parallax.pcx; copies a 32x32 pattern
+0x27419,editor_redraw_item,func,high,C
+0x2741f,editor_change_floor,func,likely,"sets 0x984d4, then the pattern menu"
+0x2742e,editor_disk_options,func,high,load save delete install export
+0x2760b,editor_export_course,func,high,replaces the edited course; writes to x:\mm2cdat
+0x277f8,build_export_path,func,high,x:\mm2cdat\coursNNN.dat with the same number
+0x27840,clear_export_texts,func,high,both pages
+0x2786b,clear_export_texts_page,func,high,C
+0x2788c,ask_save_current,func,high,YES NO
+0x27950,editor_save_course,func,high,new number or overwrite
+0x27cc5,save_course_file,func,high,create write close; short writes not noticed
+0x27d73,clear_yes_no,func,high,C
+0x27d94,editor_delete_course,func,high,clears records and ghosts before the DOS delete
+0x27faa,editor_install_course,func,high,asks for a drive letter
+0x27fd5,ask_drive_letter,func,high,one letter then Enter
+0x280b1,draw_drive_cursor,func,high,C
+0x280e0,read_drive_letter_key,func,high,A to Z
+0x281e3,draw_delete_question,func,high,both pages
+0x28209,draw_delete_question_page,func,high,course name centred
+0x2827d,draw_disk_menu_texts,func,high,both pages
+0x282a3,draw_disk_menu_texts_page,func,high,six texts
+0x282df,draw_disk_menu_arrow,func,high,C
+0x2834b,draw_yes_no_arrow_near,func,high,C
+0x28370,clear_disk_menu,func,high,both pages
+0x2839b,clear_disk_menu_page,func,high,C
+0x283dd,draw_yes_no_a,func,high,C
+0x283f1,draw_yes_no_both_pages,func,high,C
+0x2841c,draw_yes_no_b,func,high,C
+0x28430,open_course_drive,func,high,"sets INT 24h, opens x:\andytest.tmp to test the drive, then lists its courses"
+0x2885c,draw_install_arrow,func,high,C
+0x28893,draw_install_choice,func,high,"NO, YES, QUIT"
+0x288be,draw_install_choice_page,func,high,C
+0x288dc,show_install_course,func,high,saves temp.jnk then loads a course header
+0x289fb,draw_course_map,func,high,"25 x 25 squares, 3 pixels apart"
+0x28a42,flush_menu_sprites,func,high,draws now to empty the queue
+0x28abf,install_course,func,high,copies one course; asks again if the name exists
+0x28d56,clear_course_prompt,func,high,both pages
+0x28d81,clear_course_prompt_page,func,high,C
+0x28d97,wait_name_in_use,func,high,message until a key
+0x28dd6,clear_drive_texts,func,high,both pages
+0x28e01,clear_drive_texts_page,func,high,C
+0x28e22,find_drive_courses,func,high,find-first on x:\mm2cdat\cours*.dat
+0x28f0f,load_drive_course,func,high,x:\\mm2cdat\\coursxxx.dat
+0x28f70,editor_attributes,func,high,speed acceleration grip weather
+0x2910c,draw_attribute_digit,func,high,C
+0x29135,update_attributes,func,high,keys and repeat of the attributes screen
+0x29297,change_attribute,label,high,limits 212-512; 1-9; 0-3
+0x2930b,draw_attribute_texts,func,high,both pages
+0x29331,draw_attribute_texts_page,func,high,C
+0x29359,open_editor_screen,func,high,numpls3 on intros2
+0x2939e,editor_new_course,func,likely,clears the course buffer and sets defaults
+0x29448,editor_load_course,func,likely,loads the course chosen by race_index
+0x294fa,clear_course_name,func,high,both pages
+0x29539,editor_course_name,func,high,name entry screen
+0x295af,read_course_name,func,high,loop of the name entry
+0x29600,draw_course_name_cursor,func,high,C
+0x2967b,read_name_key,func,high,INT 16h; A-Z 0-9 space
+0x297c4,editor_layout_item,func,high,C
+0x297cc,editor_menu,func,high,eight items
+0x2992a,draw_save_question,func,high,both pages
+0x2995f,draw_save_question_texts,func,high,C
+0x29973,draw_save_question_arrow,func,high,C
+0x29994,clear_editor_menu,func,high,C
+0x29a89,draw_editor_picture,func,high,C
+0x29a9e,editor_save_on_exit,func,high,save dialog before leaving
+0x29dbc,save_and_report,func,high,write-protect message
+0x29e17,clear_save_question,func,high,C
+0x29e43,clear_save_error,func,high,C
+0x29e6f,draw_editor_menu_arrow,func,high,C
+0x29ee4,open_editor_menu,func,high,loads numpls.pcx and draws the items
+0x29f53,draw_editor_menu_texts,func,high,both pages
+0x29f82,draw_editor_menu_texts_page,func,high,with the course name
+0x2a029,choose_custom_course,func,high,left and right through the courses on disk
+0x2a032,choose_course_loop,func,high,left and right change the course
+0x2a0ff,find_custom_courses,func,high,find-first on construc\cours*.dat
+0x2a180,load_custom_course,func,likely,builds a construc\cours*.dat name and loads it
+0x2a1c0,load_course_file,func,high,"reads the name only, the header or the whole course file, then unpacks"
+0x2a1c5,read_course_file,func,high,header only for 16 or 304Ch bytes; else also unpacks
+0x2a293,close_course_file,func,high,C
+0x2a33a,show_course_preview,func,high,C
+0x2a4a6,draw_preview_sprites,func,high,C
+0x2a611,set_preview_colours,func,high,surface and floor colours of the map
+0x2a6a2,copy_colour,func,high,3 bytes
+0x2a6aa,draw_preview_map,func,high,into the page once
+0x2a6c1,draw_preview_map_squares,func,high,C
+0x2a711,flush_preview_sprites,func,high,C
+0x2a721,open_course_preview,func,high,C
+0x2a766,draw_preview_pages,func,high,C
+0x2a794,draw_preview_texts,func,high,"speed, acceleration, grip, designer"
+0x2a871,draw_preview_digit,func,high,also the designer's texts
+0x2a8b4,draw_course_preview,func,high,draws the 48x62 preview picture of a course
+0x2a9a5,editor_vehicle,func,high,draws a 24x24 car; mirrored
+0x2abee,make_car_pictures,label,high,9 rotations and 6 falling pictures
+0x2ad66,mirror_car_x,func,high,swaps left and right
+0x2ad90,mirror_car_y,func,high,swaps top and bottom
+0x2adb7,remove_car_line,func,high,takes out one row and one column
+0x2aebb,paint_car_pixel,func,high,sets the point and its mirror image
+0x2b063,draw_car_pixel,func,high,all three pages
+0x2b088,draw_car_pixel_page,func,high,C
+0x2b18c,move_vehicle_pointer,func,high,2 pixels per frame
+0x2b1ff,rotate_car,func,high,angle 0x80d25 in steps of 11.25 degrees
+0x2b366,rotate_car_table,func,high,rotation by a table of targets
+0x2b4c0,draw_car_enlarged,func,high,"19 x 22, 4 pixels each"
+0x2b53a,choose_new_vehicle,func,high,ten cars from cargrp2.pcx
+0x2b630,choose_car_input,func,high,two rows of five
+0x2b7ad,ask_vehicle_graphics,func,high,edit existing or choose new
+0x2b892,draw_vehicle_arrow,func,high,C
+0x2b8b3,draw_vehicle_texts,func,high,C
+0x2b8d0,editor_redraw_blocks,func,high,block painting screen
+0x2bc75,move_block_pointer,func,high,1 pixel per frame; colour and brush marks
+0x2bd46,draw_block_all_pages,func,high,C
+0x2bd8e,draw_block_page,func,high,C
+0x2c02d,draw_enlarged_block,func,high,192 x 192
+0x2c0ff,paint_block,func,high,brush or flood fill
+0x2c34e,fill_push_x,func,high,flood fill stack
+0x2c35f,fill_push_y,func,high,flood fill stack
+0x2c370,fill_pop_x,func,high,flood fill stack
+0x2c381,fill_pop_y,func,high,flood fill stack
+0x2c392,fill_paint_pixel,func,high,C
+0x2c3ae,fill_test_pixel,func,high,inside the block and still the old colour
+0x2c445,fill_read_colour,func,high,stores the colour to replace
+0x2c482,paint_brush,func,high,screen and block picture
+0x2c5ab,make_clear_brush,func,likely,takes the brush pixels from the surface
+0x2c6f4,save_block_undo,func,high,copies the block to the undo buffer
+0x2c740,draw_brush,func,high,all three pages
+0x2c765,draw_brush_page,func,high,C
+0x2c871,swap_block_undo,func,high,exchanges block and undo buffer
+0x2c923,pack_course_picture,func,high,"run-length codes 0x52800 bytes as value, count"
+0x2c977,unpack_course_picture,func,high,reverse of pack_course_picture
+0x2c9a0,editor_pick_block,func,high,30 blocks; QUIT and USE
+0x2cd88,move_picker_pointer,func,high,2 pixels per frame
+0x2cdda,editor_edit_map,func,high,runs the map screen and clears race variables
+0x2ce0d,editor_map_loop,func,high,shows the map with the race drawing code
+0x2cfaa,editor_map_tick,func,high,moves the cursor and places the square
+0x2d292,build_map_tiles,func,high,small blocks as race tiles
+0x2d503,load_map_sprites,func,high,C
+0x2d5da,get_map_square,func,high,ESI is the word of the square at car_x car_y
+0x2d619,editor_course_layout,func,high,copies the grid out and back
+0x2d6c6,restore_all_pages,func,high,both pages from A9000h
+0x2d700,editor_test_course,func,high,check_course_route with messages and test drive
+0x2d704,check_course_route,func,high,follows the road from the start square; needs 30 to 174 squares
+0x2da99,show_check_result,func,high,message screen of the road check
+0x2db76,draw_check_message,func,high,by result code
+0x2dccf,race_custom_course,func,high,loads the course and races
+0x2dcfc,race_loaded_course,func,high,race without loading
+0x2ddf4,build_course_track,func,high,makes a 75x75 tile map and the car values from the course header
+0x2e928,build_course_positions,func,high,position lines along the road
+0x2ee15,add_up_down_squares,func,high,1 to 3 lines
+0x2eeb8,store_horizontal_line,func,high,8 bytes
+0x2eedc,add_left_right_squares,func,high,C
+0x2ef81,store_vertical_line,func,high,8 bytes
+0x2efa6,add_corner_a,func,high,C
+0x2f083,store_corner_a,func,high,10 bytes
+0x2f0ae,add_corner_b,func,high,C
+0x2f18b,store_corner_b,func,high,C
+0x2f1b6,add_corner_c,func,high,C
+0x2f293,store_corner_c,func,high,C
+0x2f2be,add_corner_d,func,high,C
+0x2f39b,store_corner_d,func,high,C
+0x2f3c6,lines_for_square,func,high,spreads 88 or 176 numbers over the road
+0x2f3fb,menu_mouse_input,func,high,48 units of movement are one key press
+0x2f517,menu_mouse_input_10,func,high,"two rows of five items, 96 units"
+0x2f660,sound_init,func,high,C; wrapper of sound_init_devices
+0x2f67c,sound_shutdown,func,high,C; called when the game ends
+0x2f6ac,song_title,func,high,C; song name string
+0x2f75c,song_ditty,func,high,C; song name string
+0x2f80c,song_get_ready,func,high,C; song name string
+0x2f8bc,song_get_ready_little,func,high,C; song name string
+0x2f96c,song_lost_life,func,high,C; song name string
+0x2fa24,song_game_over,func,high,C; song name string
+0x2fad4,song_playoff,func,high,C; song name string
+0x2fb84,song_winner,func,high,C; song name string
+0x2fc3c,song_bonus_level,func,high,C; song name string
+0x2fcec,song_win_game,func,high,C; song name string
+0x2fd54,set_effect_pitch,func,high,C; sets the period of an effect channel
+0x2fdac,load_race_sounds,func,high,"C; sound set 2, music\mm2.sfx"
+0x2fe40,load_bonus_sounds,func,high,C; sound set 3
+0x2fed4,load_video_sounds,func,high,"C; sound set 6, music\fmvcm.sfx"
+0x2ff2c,play_effect_sample,label,high,C; volume 10h with the large set or 40h with the small one
+0x30030,play_speech_sample,func,high,C; volume 3Fh; used by play_speech only
+0x301e8,play_song,func,high,C; song name and loop flag
+0x30408,load_sound_set,func,high,C; loads the .sfx and .mus file of a set
+0x30488,sound_init_devices,func,high,C; reads ULTRASND and BLASTER
+0x306bc,sound_reinit,func,likely,C; starts the sound system again
+0x30874,fade_song_out,func,likely,"song_fade_volume(0, 1000)"
+0x308b4,cd_play_track2,func,high,C; cd_play_track(2)
+0x30920,cd_play_track3,func,high,C; cd_play_track(3)
+0x3098c,cd_play_track4,func,high,C; cd_play_track(4)
+0x309f8,cd_play_track5,func,high,C; cd_play_track(5)
+0x30a64,cd_play_track6,func,high,C; cd_play_track(6)
+0x30ad0,cd_set_game_volume,func,high,C; cd_set_volume
+0x30b04,cd_stop_music,func,high,C; cd_stop
+0x30b34,cd_pause_music,func,high,C; cd_pause
+0x30b64,cd_resume_music,func,high,C; cd_resume
+0x30b94,malloc_wrapper,func,high,C; calls malloc_
+0x30be8,file_error_exit,func,high,"C; prints the DOS error, waits for a key and exits"
+0x30e70,collide_cars,func,high,checks each pair of active cars; skipped in a time trial
+0x30ee8,collide_cars_1_2,func,high,cars 1 and 2
+0x3102d,collide_cars_1_3,func,high,cars 1 and 3
+0x31178,collide_cars_1_4,func,high,cars 1 and 4
+0x312c3,collide_cars_2_3,func,high,cars 2 and 3
+0x31414,collide_cars_2_4,func,high,cars 2 and 4
+0x31565,collide_cars_3_4,func,high,cars 3 and 4
+0x316b6,resolve_car_collision,func,high,tests the corners of one car against the outline of the other; swaps their velocities and pushes them apart
+0x32067,play_collision_sound,func,high,random hit sound and speech
+0x320d2,surface_effects_p1,func,high,"acts on the surface code under car 1: ramps, holes, slippery patches and so on"
+0x3239d,shake_platform_1,func,high,surface 38h; not in time trials
+0x323cd,shake_platform_2,func,high,surface 39h
+0x323fd,shake_platform_3,func,high,surface 3Ah
+0x3242d,shake_platform_4,func,high,surface 3Bh
+0x3245d,play_platform_shake_sound,func,high,"sound 53h at the first contact, not on track 24"
+0x32475,play_launcher_sound,func,high,surface 3Eh; other sounds on tracks 24 and 36
+0x324bc,surface_effects_p2,func,high,same for car 2
+0x32778,surface_effects_p3,func,high,same for car 3
+0x32a43,surface_effects_p4,func,high,same for car 4
+0x32cff,play_slow_down_sound,func,likely,"sound 4Fh, called for surface 45h"
+0x32d14,play_ramp_sound,func,high,"sound 6Ah and speech, called for surface 23h"
+0x32d54,play_bump_sound,func,high,"sound 6Bh, called for surface 22h"
+0x32d69,play_slippery_sound,func,likely,called for surface 3Ch when the timer was 0
+0x32d9d,respawn_car_p1,func,likely,handles the end states of a crashed car 1
+0x3318c,place_car_p1,func,high,works out the respawn position of car 1 across the track
+0x33321,respawn_car_p2,func,likely,same for car 2
+0x333c5,place_car_p2,func,high,C
+0x33572,respawn_car_p3,func,likely,same for car 3
+0x33621,place_car_p3,func,high,C
+0x33783,respawn_car_p4,func,likely,same for car 4
+0x33827,place_car_p4,func,high,C
+0x33989,respawn_slot_offset,func,high,order rotates with every round
+0x33a1e,find_respawn_line,func,high,table 0x76770 by track
+0x33a8a,check_round_won,func,likely,"compares progress, drops cars left behind, sets round_over and round_winner"
+0x340d4,find_last_car_4p,func,high,"last of the cars off the screen, needs two of them"
+0x34216,get_wrapped_progress_4p,func,high,adds 180 when a car is past 139
+0x34511,find_last_car_3p,func,high,as find_last_car_4p
+0x3463d,get_wrapped_progress_3p,func,high,C
+0x347b8,update_laps_p1,func,high,counts a lap when all 4 checkpoint flags are set; works out the lap time
+0x34acb,update_laps_p2,func,high,"same for car 2, without lap time"
+0x34b68,update_laps_p3,func,high,"same for car 3, without lap time"
+0x34c05,update_laps_p4,func,high,"same for car 4, without lap time"
+0x34ca9,update_progress_p1,func,likely,finds the position of car 1 along the track
+0x34d9a,update_progress_p2,func,likely,same for car 2
+0x34e8b,update_progress_p3,func,likely,same for car 3
+0x34f7c,update_progress_p4,func,likely,same for car 4
+0x3506d,play_random_lap_speech,func,high,speech F5h to F8h
+0x3507f,find_track_position,func,likely,"searches the track table for the segment at BX, DX"
+0x35490,cpu_drive_p1,func,high,writes controls_p1; used in the demo
+0x35585,cpu_drive_p2,func,high,writes controls_p2
+0x356c6,cpu_drive_p3,func,high,same for car 3
+0x357d5,cpu_drive_p4,func,high,same for car 4
+0x358e4,cpu_choose_controls,func,high,turns the direction stored in the map into control bits
+0x35abb,get_map_direction,func,high,"reads the second byte layer of the 1plmaps file at pixel AX, BX"
+0x35aec,get_wall_angle,func,high,surface 20h and 24h to 37h to a wall angle in BX through a jump table
+0x35b55,get_surface_type,func,high,"reads the collision data at AX, BX"
+0x35bc0,record_controls,func,high,run-length records controls_p1
+0x35c26,play_recorded_controls,func,high,plays recorded controls into controls_p3
+0x35cb7,check_all_cars_out,func,likely,sets 0x8112d when every active car is in a crash state
+0x35d13,move_falling_car,func,high,"states 20h-23h, one pixel in one of eight directions"
+0x35e57,check_still_in_hole,func,high,surface 21h
+0x35e9a,angle_to_vector,func,high,"angle AX and length BX to EAX (right) and EBX (up), scaled by 2048"
+0x35f19,vector_to_angle_speed,func,high,velocity vector to car_travel_angle and car_speed; limits the speed to car_top_speed
+0x361da,arctan_lookup,func,high,binary search in arctan_table
+0x3622e,show_logo,func,high,"present\sslogo.fmv, with sound if on"
+0x3623e,play_logo_video,func,high,present\sslogo.fmv
+0x36394,sslogo_sounds,func,high,by frames left of sslogo.fmv
+0x3649a,play_logo_sound,func,high,channel 3
+0x364b8,draw_logo_frame,func,high,C
+0x3651e,unpack_first_logo_frame,func,high,PCX with colours
+0x3659d,unpack_logo_frame,func,high,PCX run lengths
+0x365f9,update_engine_sounds,func,high,"engine sound of each car, pitch from its speed"
+0x369d3,set_engine_pitch,func,high,C
+0x369ec,stop_engine_sound,func,high,C
+0x36a0d,stop_skid_sound,label,high,plays silence on the skid channel
+0x36a47,update_skid_sound,func,likely,plays when a fast car's heading and travel direction differ
+0x36db8,race_zoom_in,func,high,16 pictures
+0x36eca,draw_scaled_frame,func,high,C
+0x36fe4,copy_linear_to_planes,func,high,C
+0x3701a,draw_car_p1,func,likely,steps the crash animation and draws car 1
+0x3719a,draw_car_p2,func,likely,same for car 2
+0x37323,draw_car_p3,func,likely,same for car 3
+0x374cb,draw_car_p4,func,likely,same for car 4
+0x37662,play_crash_sound,func,high,sound and speech for each crash step in car_state
+0x378c8,draw_car,func,likely,called by the four functions above
+0x37d6b,check_race_finished,func,likely,tests laps left and sets race_result
+0x37f0c,update_race_timer,func,high,advances the race time digits
+0x38042,draw_lap_time,func,high,"minutes, seconds, hundredths"
+0x3818b,update_bonus_timer,func,high,counts down from 0:30
+0x3824b,update_wheel_smoke,func,likely,animates the list filled by add_wheel_smoke
+0x3832b,find_finish_order,func,high,sets the first to fourth car words
+0x3854c,queue_leader_mark,func,likely,beside the leading car
+0x385f1,draw_places_4p,func,high,C
+0x3876c,draw_places_3p,func,high,C
+0x38831,update_round_score,func,high,score changes for 3 and 4 players after a round
+0x38cae,copy_progress_to_all,func,high,all cars start the round alike
+0x3916a,draw_score_lights,func,likely,draws a column of lights for each player
+0x39c50,show_playoff_message,func,likely,plays the playoff tune and moves a banner
+0x39d1c,update_round_end,func,likely,runs while round_over is set; speech and timing
+0x3a12b,run_track_code_b,func,likely,jump table by track_number at 0x7ca44
+0x3a148,track_treemap3_4_platforms,func,high,"tracks 0 and 7; runs falling_platforms_1_2, then the same for pads 3Ah and 3Bh"
+0x3a25e,falling_platforms_1_2,func,high,"tracks 1 and 5; wooden discs on surfaces 38h and 39h: shake, shrink in 6 steps, then act as holes"
+0x3a36f,play_platform_break_sound,func,high,sound 54h
+0x3a37b,draw_falling_platform,func,high,four quarter sprites from platform_sprite_table; CX is the shrink step
+0x3a48d,track_decorat2_animate_tiles,func,high,two-frame animation of a 2 by 6 tile area
+0x3a507,track_decorat4_turn_delay,func,high,"turn delay 3, 4 or 5 depending on speed (below 200, below 400, above)"
+0x3a5fc,track_dining3_conveyors,func,high,"conveyor_speed 1, four animated belts and a flashing 4 by 4 tile block"
+0x3a6d1,animate_belt_tiles_dining3,func,likely,3 by 5 tiles at EBX; same as animate_belt_tiles_dining2 for a wider map
+0x3a777,track_dining2_conveyors,func,high,conveyor_speed 1 and two animated belts
+0x3a78f,animate_belt_tiles_dining2,func,likely,"3 by 5 tiles at EBX, four frames"
+0x3a823,track_dining1_lap_changes,func,high,swaps map tiles when a car starts its last two laps
+0x3a886,apply_dining1_patch,func,high,points ESI at the tile list 0x7cd04 and falls into apply_tile_patch
+0x3a88b,apply_tile_patch,func,high,list of tile word and position dword; ends at a negative word
+0x3a8ad,track_beach1_crumbling_edges,func,high,"draws 20 edge pieces, moves them inwards as cars pass, then changes the collision map"
+0x3aa27,crumble_edge_near_car,func,high,"AX, BX is a car position; every third frame inside an area moves the pieces"
+0x3ab3d,advance_edge_pieces,func,high,moves 4 pieces one pixel up to their own limit
+0x3ab7a,track_no_smoke,func,likely,tracks 14 and 40; sets the smoke angles so that smoke needs a slide of 90 degrees or more
+0x3ab8d,track_pooltab1_pockets,func,high,"pocket keeps a car 100 frames, then throws it out at 214, 1266"
+0x3b6c9,start_pocket_timers,func,high,cars on surface 38h get AX in pocket_timer unless it is running
+0x3b730,count_down_pocket_timers,func,high,used with more than one player
+0x3b7a1,hold_cars_in_pocket,func,high,keeps car_state at 2Ah while pocket_timer runs
+0x3b81a,draw_pool_ball_shadow,func,high,"sprite 73h at AX+8, BX+8"
+0x3b869,eject_first_pocket_car,func,likely,"first timer to end: cars still on the table are out (state 34h), waiting cars get a new time"
+0x3b92b,place_cars_after_pocket_win,func,likely,clears the timers and sets the two edge points used by place_car_p1 to 4
+0x3b9e1,track_pooltab3_pockets,func,high,"130 frames, exit at 1544, 1812"
+0x3c50b,track_pooltab4_pockets,func,high,"90 frames, exit at 246, 1124"
+0x3d059,track_music1_piano,func,high,40 keys go down and play when a car crosses them
+0x3d162,press_piano_key,func,high,"AX, BX is a car position; plays sound 0Ah plus the key number"
+0x3d1bf,track_music2_mallet_shadows,func,high,shadows of the two mallets; also updates a key list that nothing reads
+0x3d21e,touch_xylophone_key,func,likely,car 1 only; fills a list that only its own update reads
+0x3d297,draw_mallet_shadow,func,high,"sprites 72h and 73h, moved by the height"
+0x3d319,track_music3_record,func,high,turntable: carries cars on surface 38h around its centre and throws them off at speed 384
+0x3d9bf,car_to_record_polar,func,high,"car position to angle (512 steps) and radius around 1200, 208; keeps both while no key is held"
+0x3dc76,record_polar_to_position,func,high,"angle and radius to a position, 4 angle steps further"
+0x3de78,copter_height_after_cars,func,high,sets height and vertical speed of all cars back to 0
+0x3debb,track_rapids_water,func,high,"animates the water colours, conveyor_speed 3, minimum bounce speeds, river_current"
+0x3df36,animate_water_palette,func,high,copies two groups of 5 colours into the palette
+0x3df71,copy_five_colours,func,high,"15 bytes, then asks for a palette update"
+0x3dfae,track_kitchen1_hob,func,high,hot surface code and three glowing rings
+0x3dfee,update_hot_surface,func,high,"surface 44h: a sizzle every 4 frames, explosion after more than 20 frames"
+0x3e22d,add_sizzle,func,high,adds a small burst at a car in one of 8 slots; sound 85h
+0x3e263,animate_hob_ring,func,high,"2 by 6 tiles, 64-frame cycle"
+0x3e2f4,track_kitchen2,func,high,hot surface code and four slices of toast
+0x3e338,draw_toast,func,high,"sprite 78h, a slice in a toaster, moves one pixel every 8 frames"
+0x3e396,track_kitchen3_platform,func,high,a platform that carries cars across a gap
+0x3e41c,is_car_on_platform,func,high,100 by 128 pixels; result in AX
+0x3e450,move_kitchen_platform,func,high,"starts after 50 frames with a car on it, goes back when empty; cars in the gap fall"
+0x3e66f,draw_kitchen_platform,func,high,redraws the tiles at the new position; four corner sprites
+0x3e993,draw_platform_corner,func,high,"DX 10h, then draw_platform_corner_flip"
+0x3e997,draw_platform_corner_flip,func,high,"sprite CX at AX, BX if on screen"
+0x3e9d4,track_pinball1_hole,func,high,"hole keeps a car 100 frames, exit at 770, 2456. With 3 or 4 players, cars 2 and 4 are launched by the timer of car 1 instead of their own"
+0x3f55e,run_track_code_a,func,likely,jump table by track_number at 0x7c954
+0x3f57b,track_treemap4_rain,func,high,four random rain drops per frame and thunder sounds
+0x3f5eb,track_treemap3_wind,func,high,"wind force, wind sound with a stuck pitch, four flying leaves"
+0x3f7a5,track_pooltab1_ball_and_cue,func,high,"one rolling ball, started by the car position on the track, and one cue"
+0x3fbb3,hit_cars_with_cue_1,func,high,calls hit_car_with_cue_1 for all four cars
+0x3fcdc,hit_car_with_cue_1,func,high,turns the car around at speed 200 or more
+0x3fd5f,play_cue_hit_sound,func,high,"sound 60h, at most every 10 frames"
+0x3fda8,play_ball_hit_sound,func,high,"sound ACh and speech, at most every 10 frames"
+0x3fdfa,hit_cars_with_cue_2,func,high,same for the second cue of pooltab3
+0x3ff23,hit_car_with_cue_2,func,high,see hit_car_with_cue_1
+0x3ffab,hit_car_with_ball_1,func,high,random direction away from the ball at speed 448
+0x40029,hit_car_with_ball_2,func,high,same for the second ball
+0x400a7,track_pooltab3_cues,func,high,two cues
+0x40129,draw_and_move_cue_1,func,high,moves along cue_motion_table
+0x401a3,track_pooltab4_balls,func,high,two balls rolling up and down
+0x40564,track_decorat4_no_smoke,func,likely,sets the smoke angles once the countdown is over
+0x40570,set_no_smoke_angles,func,high,writes FF00h and 0100h to the two smoke limits
+0x40583,track_beach1_flags,func,high,11 flags and two sand ramps
+0x405b2,draw_sand_ramp,func,high,sprite 74h
+0x40605,draw_flags,func,high,"ECX flags from track_vars, four frames"
+0x40674,track_beach2_toes,func,high,"flags, sand ramps and ten wiggling toes"
+0x4076a,draw_small_toe,func,high,sprite 77h
+0x407ce,draw_big_toe,func,high,sprite 78h
+0x40832,track_beach3_whirlwinds,func,high,"two moving whirlwinds that lift and spin cars, flags, ramps and map changes by lap"
+0x40b28,lift_car_in_whirlwind,func,high,"vertical speed 25, speed 64, then 50 frames of spinning"
+0x40bb8,draw_whirlwind,func,high,"sprites 79h and 7Ah, four frames"
+0x40c49,patch_tiles_at_progress,func,high,applies the list at ESI when a car has progress AX and BX laps left
+0x40cac,track_beach4_flag,func,high,one flag
+0x40cc6,track_beach5,func,high,only sets two display flags
+0x40cd7,track_worksho1_vices,func,high,"two vices, started when a car reaches a set position"
+0x40e11,move_vice,func,high,"closes and opens in 94 steps of 4 frames; draws jaw, screw and handle"
+0x40f1a,push_car_from_vice,func,high,sets direction and speed 256
+0x40fd7,track_worksho2_drills,func,high,two drills moving left and right
+0x41126,draw_drill,func,high,"AX, BX; counts visible drills for the sound"
+0x41271,hit_car_with_drill,func,high,"turns the car around, speed plus 32, small jump"
+0x41321,track_worksho3_chainsaws,func,high,draws the running chains of two chainsaws and flying chips; the damage comes from the surface codes
+0x4148f,draw_saw_chain_left,func,high,sprites 70h to 73h
+0x414a6,draw_saw_chain_right,func,high,sprites 74h to 77h
+0x414b8,draw_saw_chain_piece,func,high,two sprites; counts visible pieces for the sound
+0x4154a,draw_world_sprite,func,high,"DX 0, then draw_world_sprite_flip"
+0x4154d,draw_world_sprite_flip,func,high,"sprite CX at map position AX, BX with flip bits DX if on screen"
+0x41598,track_cellar1_steam,func,high,steam from eight cracks in pipes
+0x4161a,track_music2_mallets,func,high,two mallets play a tune and hit cars
+0x41799,hit_car_with_mallet_2,func,high,loads the second mallet and joins hit_car_with_mallet_1
+0x417a9,hit_car_with_mallet_1,func,high,"within 22 pixels when the mallet is down: jump, random direction, speed 200"
+0x417fe,move_mallet,func,high,follows a list of moves and pauses; sound chosen by the key it hits
+0x41929,draw_mallet,func,high,"sprites 70h, 71h and 74h"
+0x419c3,track_music3_tone_arm,func,high,"arm and head of the record player, flashing light"
+0x41a15,track_garage1_crossings,func,high,two crossings with traffic lights and four slot cars each
+0x41bbd,hit_car_with_slot_car,func,high,a moving slot car throws the car off in a random direction at speed 384
+0x41d4c,move_slot_cars_2,func,high,second crossing; they stop while traffic_light_2 is not 0
+0x41f24,move_slot_cars_1,func,high,first crossing
+0x420fc,draw_slot_car,func,high,sprites 78h to 7Bh
+0x4213f,play_slot_car_sound,func,high,random choice of four sounds
+0x42185,draw_garage_machine,func,high,"two frames, sprites 70h and 71h"
+0x421df,draw_traffic_lights_2,func,high,step to light colours through traffic_light_table
+0x4229e,draw_traffic_lights_1,func,high,first crossing
+0x42358,draw_traffic_light_side,func,high,uses the light for the slot cars or the road held in 0x80d2b
+0x42361,draw_traffic_light_front,func,high,uses the light held in 0x80d29
+0x423c0,track_copter_rotors,func,high,"height 6 for all cars before they are updated, then draws the rotors"
+0x424a2,draw_rotor,func,high,"four frames, placed by car direction"
+0x424e1,track_rapids_leaves,func,high,five leaves at fixed places
+0x4254a,track_construction_weather,func,high,"value 2 gives wind and leaves, value 3 rain"
+0x42630,video_next_bits,func,high,C
+0x42638,decode_video_frame,func,high,decodes one frame of a .zlo file; format tested with all 171 frames
+0x42775,video_block_pattern,func,likely,C
+0x42e60,cd_send_request,func,likely,C; sends a request block to the CD driver through DPMI
+0x42f00,cd_split_msf,func,high,"C; frame, second, minute of a packed address"
+0x42f30,cd_msf_to_sector,func,high,C; minutes x 4500 + seconds x 75 + frames - 150
+0x42fa0,real_far_pointer,func,high,C; linear address below 1 MB to segment:offset
+0x42fb0,cd_get_position,func,likely,C; IOCTL read used by cd_pause
+0x43050,cd_read_volume,func,high,C; IOCTL input 4
+0x43100,cd_write_volume,func,high,C; IOCTL output 3
+0x431b0,cd_read_disc_info,func,high,C; IOCTL input 0Ah: first and last track and lead-out
+0x432a0,cd_read_track_info,func,high,C; IOCTL input 0Bh: start and control byte of a track
+0x43370,cd_request_play,func,high,C; driver command 84h
+0x433d0,cd_request_stop,func,high,C; driver command 85h
+0x43410,cd_play_range,func,likely,C; play from start to end
+0x43440,cd_stop_play,func,likely,C; stop request to the driver
+0x43460,cd_check_mscdex,func,high,C; INT 2Fh AX=1500h
+0x43510,cd_lock_door,func,high,C; IOCTL output 1
+0x43590,cd_read_disc_info_retry,func,high,C; up to 500 tries
+0x435e0,cd_alloc_dos_memory,func,high,C; DPMI function 100h
+0x43630,cd_init,func,high,C; allocates driver request blocks
+0x437e0,cd_play_track,func,high,C; track number
+0x438f0,cd_pause,func,high,C; saves the position and stops
+0x43920,cd_resume,func,high,C; plays from the saved position
+0x43950,cd_stop,func,high,C
+0x43970,cd_set_volume,func,high,C; 0 to 255
+0x439d0,sound_unpack_spl2,func,high,4-bit delta decoder with the step table at 0x7d254
+0x43a30,dma_program_single,func,likely,C; programs a DMA channel
+0x43ab0,dma_program_auto,func,likely,C; same with auto-init
+0x43b30,dma_read_address,func,likely,C
+0x43b70,dma_mask_channel,func,likely,C
+0x43bb0,gus_mixer_set_song_callback,func,likely,C
+0x43bc0,gus_mixer_clear_song_callback,func,likely,C
+0x43bd0,gus_mixer_set_period,func,high,C
+0x43bf0,gus_mixer_set_volume,func,high,C
+0x43c10,gus_mixer_change_voice,func,high,C
+0x43c30,gus_mixer_play,func,high,C
+0x43c70,gus_mixer_open,func,high,C; volume table and callback for software mixing on a GUS
+0x43cc0,gus_mixer_close,func,high,C
+0x43cd0,sb_mixer_set_song_callback,func,high,C; stores 0x17f4c0
+0x43ce0,sb_mixer_clear_song_callback,func,high,C
+0x43cf0,sb_mixer_set_period,func,high,C
+0x43d10,sb_mixer_set_volume,func,high,C
+0x43d30,sb_mixer_change_voice,func,high,C
+0x43d50,sb_mixer_play,func,high,C
+0x43d90,sb_mixer_open,func,high,C; volume table and callback for software mixing on a Sound Blaster
+0x43de0,sb_mixer_close,func,high,C
+0x43de8,mix_voice_first,func,high,assembly; self-modifying resampling loop that stores
+0x43ec9,mix_voice_add,func,high,assembly; same loop but adds to the buffer
+0x44210,mixer_set_border_colour,func,high,"debug aid, only when 0x186f7c is set"
+0x44240,mixer_clear_voice,func,high,C
+0x442a0,mixer_init,func,high,C
+0x442d0,mixer_set_period,func,high,C; clamps to 113-856 and sets the step
+0x44330,mixer_set_volume,func,high,C; clamps to 0-64
+0x44360,mixer_change_sample,func,likely,C; new sample without a restart
+0x44400,mixer_start_voice,func,high,C
+0x444d0,mixer_play_sample,func,high,C; sample number to sample record
+0x44520,mixer_make_volume_table,func,high,C; 33 levels x 256
+0x44610,mixer_advance_voice,func,high,C; end of sample or loop
+0x44680,mixer_fill_buffer,func,high,C; song ticks and mixing
+0x447a0,mixer_extend_loop,func,high,C; 400h bytes of loop behind the sample
+0x447e0,sound_load_sample_mixer,func,likely,loads a sample chunk to main memory for software mixing
+0x449c0,mixer_forget_samples,func,high,C
+0x44a10,timer_set_border_colour,func,high,debug aid
+0x44a40,timer_wait_retrace,func,high,C
+0x44a90,timer_interrupt_tasks,func,high,C; calls up to 16 timed functions
+0x44bf0,timer_add_task,func,high,C
+0x44c30,timer_remove_task,func,high,C
+0x44c90,timer_install,func,high,C; IRQ 0 at 200 Hz
+0x44d10,timer_restore,func,high,C
+0x44d40,timer_open,func,high,C; counts users
+0x44d70,timer_close,func,high,C; counts users
+0x44e80,gus_reset_memory,func,high,C
+0x44ea0,gus_clear_voices,func,high,C
+0x44f10,gus_start_song_timer,func,high,C
+0x44f30,gus_read_volume,func,high,C; register 89h
+0x44f70,gus_set_volume_step,func,likely,C
+0x44f90,gus_write_volume,func,high,C; register 9
+0x44fd0,gus_ramp_volume,func,high,C
+0x45020,gus_stop_song_timer,func,high,C
+0x45050,gus_delay,func,high,C; seven port reads
+0x45070,gus_poke,func,high,C; registers 43h and 44h
+0x450b0,gus_poke_block,func,high,C
+0x450d0,gus_peek,func,high,C
+0x45110,gus_memory_size,func,high,C; in steps of 1 KB up to 1 MB
+0x451c0,gus_test_memory,func,high,C; AAh and 55h
+0x45250,gus_detect,func,high,C; reset and memory test
+0x45290,gus_ramp_rate,func,likely,C
+0x45320,gus_stop_ramp,func,high,C
+0x45370,gus_start_ramp,func,high,C
+0x45460,gus_scan_ports,func,high,C; port list at 0x7df18
+0x455d0,gus_reset,func,high,C
+0x457e0,gus_set_pan,func,high,C; register 0Ch
+0x45830,gus_set_frequency,func,high,C; register 1
+0x45880,gus_line_out_on,func,likely,C
+0x458a0,gus_line_out_off,func,likely,C
+0x458c0,gus_line_in_on,func,likely,C
+0x458e0,gus_line_in_off,func,likely,C
+0x45900,gus_mic_on,func,likely,C
+0x45920,gus_mic_off,func,likely,C
+0x45940,gus_set_irq_dma,func,high,C; latches in register 0Bh
+0x45a80,gus_start,func,high,C
+0x45af0,gus_shutdown,func,high,C
+0x45b60,gus_open,func,high,C; 14 to 32 voices
+0x45cb0,gus_stop_voice,func,high,C
+0x45d40,gus_close,func,high,C
+0x45d70,gus_start_voice,func,high,C
+0x45f10,gus_voice_period,func,high,C
+0x45f80,gus_voice_volume,func,high,C
+0x45ff0,gus_set_period,func,high,C
+0x46030,gus_set_volume,func,high,C
+0x46070,gus_play,func,high,C; two hardware voices per channel used in turn
+0x46170,gus_change_voice,func,high,C
+0x46180,gus_read_ultrasnd,func,high,C; environment variable ULTRASND
+0x461c0,gus_set_stereo,func,high,C
+0x46240,gus_memory_bank,func,high,C; 256 KB banks
+0x46250,gus_bank_address,func,high,C
+0x46260,gus_alloc,func,high,C
+0x462c0,gus_start_play_dma,func,high,C; register 41h
+0x462f0,gus_start_record_dma,func,high,C; register 49h
+0x46320,gus_next_dma_part,func,likely,C
+0x463d0,gus_dma_program,func,likely,C
+0x46550,gus_set_vector,func,high,C
+0x46570,gus_get_vector,func,high,C
+0x46590,gus_restore_vectors,func,high,C
+0x465e0,gus_enable_irq,func,high,C
+0x46700,gus_disable_irq,func,high,C
+0x46770,gus_dma_interrupt,func,high,C
+0x46850,gus_voice_interrupt,func,high,C
+0x46980,gus_interrupt,func,high,C
+0x46ad0,gus_irq_handler_1,func,high,"acknowledges, then gus_interrupt"
+0x46b10,gus_irq_handler_2,func,high,C
+0x46b50,gus_install_vectors,func,high,C
+0x46be0,gus_wait_dma,func,high,C
+0x46c10,gus_start_upload,func,high,DMA to card memory
+0x46d10,gus_upload_split,func,high,splits at 256 KB banks
+0x46db0,gus_upload,func,likely,C
+0x46dd0,gus_upload_file,func,high,"reads and pokes in parts, unpacks 4-bit data"
+0x46e90,gus_ramp_sample_start,func,high,fades in 128 bytes
+0x46ee0,gus_ramp_sample_end,func,high,fades out 128 bytes
+0x46f30,sound_load_sample_gus,func,high,"loads a sample chunk into Gravis Ultrasound memory (GF1 registers 43h, 44h)"
+0x47140,gus_silence_all,func,high,C
+0x471a0,gus_switch_input,func,high,"line out, line in, microphone"
+0x47220,gus_read_position,func,high,registers 8Ah and 8Bh
+0x475c0,gus_stream_set_callback,func,high,C
+0x475d0,gus_stream_open,func,high,C; one voice loops over a double buffer in GUS memory
+0x476e0,beep_clear_voice,func,high,C
+0x47710,beep_play,func,high,C
+0x477c0,beep_set_volume,func,high,C
+0x47800,beep_set_period,func,high,C
+0x47840,speaker_set_frequency,func,high,C; timer channel 2
+0x47870,speaker_on,func,high,C; port 61h
+0x47880,beep_step,func,high,C
+0x47980,beep_open,func,high,C
+0x479d0,beep_close,func,high,C
+0x479e0,speaker_off,func,high,C
+0x479f0,sound_load_beep,func,high,loads a BEEP chunk
+0x47b10,beep_silence_all,func,high,C
+0x47b60,sound_pool_create,func,high,C; malloc and lock
+0x47bf0,sound_pool_alloc,func,high,C; multiples of 4 bytes
+0x47c30,sound_pool_reset,func,high,C
+0x47c40,sound_clear_channel_map,func,high,C
+0x47c90,sound_start_device,func,high,C
+0x47d60,sound_set_period,func,high,C; channel and period
+0x47dc0,sound_set_volume,func,high,C; channel and volume
+0x47e60,sound_play_from,func,high,C; channel sample start volume period
+0x47ee0,sound_change_voice,func,high,C
+0x47f40,sound_play,func,high,C; sound_play_from at start 0
+0x47f60,sound_detect,func,high,C; returns the devices not found
+0x48090,sound_quality_to_rate,func,high,C; 8000 12000 16000 22000 44000
+0x480c0,sound_open,func,high,C; returns the devices not opened
+0x48440,sound_close,func,high,C
+0x48500,sound_load_file,func,high,"reads the SONG, SMPL, SPL2 and BEEP chunks of a file"
+0x48760,song_prepare,func,high,C
+0x48780,song_start_wrapper,func,high,C
+0x48790,song_stop_wait,func,high,C; song_stop_and_wait if a device runs
+0x487a0,song_stop_wrapper,func,high,C
+0x487b0,song_set_volume_wrapper,func,high,C
+0x487d0,song_fade_volume,func,likely,C
+0x48850,sound_set_stereo,func,likely,C; stereo for a GUS or Sound Blaster
+0x48910,sound_set_channels,func,high,C
+0x489f0,sound_set_block_rate,func,high,C
+0x48aa0,sound_unload_all,func,high,C
+0x48b50,song_map_channel_wrapper,func,high,C
+0x48b70,sound_map_channel,func,high,C
+0x48c10,sound_set_mixer_volume,func,high,C
+0x48c40,sound_set_quality,func,high,C
+0x48d50,sound_add_sample_name,func,high,C; at most 384
+0x48de0,sound_find_sample,func,high,C
+0x48e30,sound_add_song_name,func,high,C; at most 48
+0x48ec0,sound_find_song,func,high,C
+0x48fa0,sound_next_sample_name,func,high,32-byte names from 0x183974
+0x49060,sound_set_option,func,likely,codes 100h and 200h
+0x49140,gus_set_mixer_volume,func,likely,code 100h only
+0x49260,sb_set_border_colour,func,high,debug aid
+0x49290,sb_delay,func,high,C
+0x492d0,sb_read_dsp,func,high,C
+0x49310,sb_read_mixer,func,high,C
+0x49340,sb_write_mixer,func,high,C
+0x49380,sb_stereo_on,func,high,C; sets bit 1 of mixer register 0Eh
+0x493c0,sb_stereo_off,func,high,C; clears bit 1 of mixer register 0Eh
+0x493f0,sb_speaker_on,func,high,C; DSP D1h
+0x49400,sb_speaker_off,func,high,C; DSP D3h
+0x49410,sb_write_dsp,func,high,C; waits without limit
+0x494a0,sb_read_version,func,high,C; DSP E1h
+0x495e0,sb_reset,func,high,C; expects AAh
+0x49680,sb_set_volumes,func,high,C
+0x49750,sb_set_rate,func,high,C; time constant
+0x497a0,sb_set_block_size,func,high,C
+0x497d0,sb_start_single,func,high,C
+0x49820,sb_start_auto_dma,func,high,C
+0x49840,sb_dma_position,func,likely,C
+0x49850,sb_halt,func,high,C
+0x49870,sb_shutdown,func,high,C
+0x49900,shift_right_16,func,high,C
+0x49910,sb_fill_silence,func,high,80h in both buffers
+0x49940,sb_alloc_buffer,func,likely,C; inside one 64 KB page
+0x499a0,sb_prepare_buffer,func,likely,C
+0x499d0,sb_set_block_rate,func,high,C; 1 to 280
+0x499f0,sb_set_fill_callback,func,high,C
+0x49a00,sb_fill_block,func,high,C; silence without a callback
+0x49a20,sb_start,func,high,C; IRQ below 8 and DMA below 4 only
+0x49c70,sb_interrupt_single,func,high,C; DSP 1
+0x49d30,sb_interrupt_auto,func,high,C; DSP 2 and later
+0x49de0,sb_test_irq_dma,func,high,C; plays short blocks and counts interrupts
+0x49f60,sb_block_interrupt,func,high,C
+0x4a000,sb_read_blaster,func,high,C; environment variable BLASTER
+0x4a100,sb_detect,func,high,C; asks the mixer on DSP 4 or tries the lists
+0x4a750,get_interrupt_vector,func,high,C
+0x4a7a0,set_interrupt_vector,func,high,C
+0x4a860,lock_memory,func,high,C; DPMI
+0x4a8b0,alloc_dos_memory,func,high,C
+0x4a900,shift_right_16_b,func,high,C
+0x4a910,alloc_dma_buffer,func,likely,C
+0x4a960,pic_read_mask,func,high,C
+0x4a980,pic_write_mask,func,high,C
+0x4a9a0,timer_divisor,func,high,C; 1193180 / rate
+0x4aa00,timer_set_divisor,func,high,C
+0x4aa90,timer_wait_tick,func,likely,C
+0x4aaf0,song_set_border_colour,func,high,debug aid
+0x4ab20,song_map_channel,func,high,C
+0x4acb0,song_read_event,func,high,reads the next event of one channel when its wait is over
+0x4af90,song_find_note,func,high,C; period to note number
+0x4afd0,song_slide_to_note,func,high,C
+0x4b040,song_tremolo,func,high,C
+0x4b080,song_vibrato,func,high,C
+0x4b0e0,song_volume_slide,func,high,C
+0x4b170,song_channel_effects,func,high,runs the effects of one channel between rows
+0x4b3b0,song_tick,func,high,"one player tick: loop or end, new row or effects"
+0x4b590,song_silence,func,high,C
+0x4b680,sound_load_song,func,high,loads a SONG chunk; at most 32 channels
+0x4b780,song_set_volume,func,high,C; 0 to 64
+0x4b7a0,song_get_volume,func,high,C
+0x4b7b0,song_reset_stack,func,high,C
+0x4b7d0,song_stop,func,high,C
+0x4b7f0,song_stop_and_wait,label,high,C
+0x4b820,song_start,func,high,C; finds the 31 samples by name
+0x4b8a0,song_push,func,high,C; 8 levels
+0x4b8f0,song_pop,func,high,C
+0x600bc,track_list,data,high,27 track numbers; order of the track selection
+0x600d8,rookie_race_list,data,high,five tracks then FFh
+0x600de,mega_mix_race_list,data,high,five times 80h (random) then FFh
+0x600e4,pro_race_list,data,high,five tracks then FFh
+0x6024c,vehicle_table,data,high,16 bytes per track; first pointer is the sprite file
+0x6358c,demo_list,data,high,12 entries read by start_demo
+0x65c98,draw_page,data,high,address of the page being drawn
+0x65c9c,draw_camera_x,data,high,halved on small scale tracks
+0x65ca0,draw_camera_y,data,high,
+0x65ca4,small_scale,data,high,copy of small_scale_track
+0x65ca8,pattern_fixed,data,high,1: the background pattern does not move
+0x65cac,screen_width,data,high,used by set_modex
+0x65cb0,screen_height,data,high,used by set_modex
+0x65d0c,shown_camera_x,data,high,camera of the finished frame; not reset between races
+0x65d10,shown_camera_y,data,high,camera of the finished frame; not reset between races
+0x65d1c,vga_start_address,data,high,written by timer_isr
+0x65d1e,vga_panning,data,high,written by timer_isr
+0x65d23,late_panning,data,high,result of page_flip_test_menu
+0x65d30,sound_enabled,data,high,from control.bin
+0x65d34,effect_channels,data,high,6
+0x65d38,sound_device,data,high,1 speaker or 4 GUS or 10h Sound Blaster; 0 none
+0x65d3c,current_sound_set,data,high,load_sound_set
+0x65d40,sample_channel,data,high,play_sample
+0x65d44,sample_number,data,high,play_sample
+0x65d48,sample_period,data,high,pitch of the next effect; mixer step checked in the live game
+0x65d4c,music_file_table,data,high,8 file names
+0x65d6c,sfx_file_table,data,high,8 file names
+0x74980,pixel_step_table,data,high,64 pairs for moving 1 pixel along an angle
+0x74a80,sine_table,data,high,"256 sine and cosine pairs for a quarter circle, 2048 = 1.0"
+0x74e80,mallet_height_table,data,high,height for each frame of a hit
+0x74ea2,mallet_1_tune,data,high,"byte pairs: move, frames"
+0x74f58,mallet_2_tune,data,high,"byte pairs: move, frames"
+0x75090,arctan_table,data,high,used by arctan_lookup
+0x75290,speed_dither_table,data,high,spreads the part of the speed below 64 over 8 ticks
+0x75818,traffic_light_table,data,high,"word pairs: road light, slot car light (0 red, 1 amber, 2 green)"
+0x75b08,small_scale_table,data,high,one byte per track; 1 for tracks 19 30 and 50
+0x75b44,start_position_table,data,high,"8 bytes per track: X, Y, X, Y"
+0x75e50,track_vars_init_table,data,high,pointer per track; words copied to track_vars up to FFFFh
+0x76770,respawn_line_table,data,high,by track; 14 bytes per line
+0x771cc,sfx_table_small,data,high,"6 bytes per sound: channel, sample, period"
+0x77622,sfx_table_large,data,high,"same, used when large_sound_set is 1"
+0x77dd2,league_race_table,data,high,4 divisions of 4 races; 14 bytes each
+0x77eb2,challenge_race_table,data,high,25 rows of 14 bytes; first word is the track
+0x78010,head_to_head_cpu_params,data,high,25 entries of 18 bytes
+0x78aae,vehicle_params_table,data,high,"pointer per track to acceleration, drag, grip, top speed, turn delay, then engine sounds"
+0x78fa8,height_step_table,data,high,"height change per tick for each vertical speed, at most 8"
+0x78fe8,slope_table,data,high,push on slopes by direction
+0x7ab4c,track_sprite_table,data,high,pointer per track to a sprite sheet and a sprite list
+0x7ba6a,track_graphics_table,data,high,file name per track
+0x7bc7a,track_map_table,data,high,file name per track
+0x7c528,track_names,data,high,60 texts with a length byte; index is the track number
+0x7c954,track_code_a_table,data,high,60 code pointers used by run_track_code_a
+0x7ca44,track_code_b_table,data,high,60 code pointers used by run_track_code_b
+0x7cb34,platform_sprite_table,data,high,32 bytes per shrink step
+0x7ce48,cue_motion_table,data,high,64 words; also used by the drills
+0x7cec8,ball_motion_table,data,high,"speed of the pooltab1 ball, 6 down to 0"
+0x7d1c0,early_win_times,data,high,10 first-lap times of 5 digits for challenge races 1 to 10
+0x7d254,spl2_steps,data,high,16 signed bytes
+0x7df4c,sb_channels,data,high,10: 4 for music and 6 for effects
+0x7dfc0,sb_block_size,data,high,226 bytes live
+0x7e048,song_sine_table,data,high,64 words
+0x7e0c8,song_period_table,data,high,16 fine tunes x 36 notes
+0x7e548,song_state,data,high,pointer to the running song
+0x7e54c,song_volume,data,high,0 to 64; the game sets 32
+0x7f680,sprite_shapes,data,high,8 bytes per shape: address; width / 8; height
+0x7fe80,sprite_list,data,high,12 bytes per entry
+0x80680,sprite_list_size,data,high,in bytes
+0x806a6,race_frame,data,high,counts unpaused race frames
+0x806b6,controls_p1,data,high,"bits: 4 left, 8 right, 10h accelerate, 40h brake"
+0x806b7,controls_p2,data,high,as controls_p1
+0x806b8,controls_p3,data,high,as controls_p1
+0x806b9,controls_p4,data,high,as controls_p1
+0x806c4,random_state,data,high,E7190345h at every race start
+0x806c8,random_state_sound,data,high,
+0x80705,palette_now,data,high,6 bits per colour
+0x80a05,palette_target,data,high,
+0x80d05,sprite_car_colour,data,high,0 to 3 or FFFFh; stored in the sprite list
+0x80d09,team_score,data,high,shared score with 2 players or teams; starts at 4
+0x80d0b,player_scores,data,high,four words; score lights with 3 or 4 players
+0x80d69,map_width,data,high,set by load_track_map
+0x80d6d,map_height,data,high,set by load_track_map
+0x80d99,camera_x,data,high,subtracted from X when drawing
+0x80d9b,camera_y,data,high,subtracted from Y when drawing
+0x80db3,car_active,data,likely,one word per car
+0x80dc5,car_x,data,high,one word per car
+0x80dd7,car_y,data,high,one word per car
+0x80de9,car_direction,data,high,"one word per car; 0 to 31 clockwise, 0 = up"
+0x80dfb,car_state,data,high,one word per car; 0 to 31 the direction shown on screen; from 20h a crash or respawn step
+0x80e0d,car_travel_angle,data,high,"one word per car; 0 to 1023, 0 = up"
+0x80e1f,car_speed,data,high,one word per car
+0x80e43,car_turn_counter,data,high,one word per car; counts to car_turn_delay
+0x80e55,car_turn_delay,data,high,one word per car; ticks per steering step
+0x80e67,car_top_speed,data,high,one word per car
+0x80e79,car_acceleration,data,high,one word per car
+0x80e8b,car_drag,data,high,one word per car
+0x80e9d,car_grip,data,high,one word per car
+0x80eaf,car_slide_angle,data,high,one word per car; follows car_direction with a delay
+0x80ec1,car_progress,data,high,"one word per car; low byte is the position along the track, bits 8 to 10 the respawn direction in 45 degree steps"
+0x80ed3,car_height,data,high,one word per car
+0x80ee5,car_vertical_speed,data,high,one word per car
+0x80ef7,car_laps_left,data,high,one word per car
+0x80f09,car_checkpoints,data,high,four flag bytes per car
+0x80f75,car_on_screen,data,high,one word per car; sounds play only when it is 1
+0x80f99,car_surface,data,high,"one byte per car, 2 apart; surface code under the car"
+0x80fcf,cpu_wanted_direction,data,high,value of the direction map; 1 to 32
+0x80fd1,cpu_last_error,data,high,one word per car; steering error of the last tick
+0x80ff3,pocket_timer,data,high,one word per car; frames left in a pocket
+0x81005,car_spin_timer,data,high,one word per car; beach3 turns the car one step per frame
+0x81017,garage2_spin_angle,data,high,one word per car; written on surface 3Eh of track 30 only; never read
+0x81029,garage2_spin_speed,data,high,one word per car; written on surface 3Eh of track 30 only; never read
+0x8103b,hot_surface_frames,data,high,"one word per car, counted on surface 44h"
+0x8104d,record_angle,data,high,one word per car
+0x81057,record_frames,data,high,one word per car; frames on the record
+0x81063,record_radius,data,high,one word per car
+0x8106d,finish_first,data,high,car number of the winner
+0x8106f,finish_second,data,high,car number
+0x81071,finish_third,data,high,car number
+0x81073,finish_fourth,data,high,car number; tested without flags at 0x24c03
+0x8108d,car_slippery_timer,data,high,one word per car; ticks of reduced grip left
+0x81127,camera_target_x,data,high,
+0x81129,camera_target_y,data,high,
+0x8112b,camera_arrived,data,high,
+0x8112f,new_round_pending,data,high,
+0x81139,start_countdown,data,high,cars are held until it reaches 0
+0x8113b,effect_channel,data,high,last channel used for a channel-5 sound
+0x811e3,track_vars,data,high,"256 words, meaning differs per track; filled from track_vars_init_table"
+0x815f1,race_time_digits,data,high,update_race_timer
+0x8161b,round_over,data,likely,non-zero after a round is won; counts up
+0x8161d,round_winner,data,likely,car number from 0
+0x8161f,round_first_out,data,high,car number from 1
+0x81621,round_last_car,data,high,car number from 1 of the winner
+0x81623,round_second_out,data,high,car number from 1
+0x81625,round_third_out,data,high,car number from 1
+0x81627,round_start_wait,data,high,frames without the left-behind rule
+0x81629,camera_max_speed,data,high,pixels per frame: 16; 3 after a round; 32 in the editor map
+0x8162d,race_result,data,likely,set by check_race_finished
+0x8162f,track_number,data,high,index of the track tables
+0x81635,paused,data,high,toggled by handle_pause
+0x8164b,team_mode,data,high,4 player teams
+0x8166b,num_players,data,high,cars in the race
+0x8166d,smoke_angle_low,data,likely,slide angle limits for wheel smoke
+0x8166f,smoke_angle_high,data,likely,slide angle limits for wheel smoke
+0x81671,wind_x,data,high,"times car_speed, added to the movement vector; the speed itself is kept"
+0x81675,wind_y,data,high,as wind_x
+0x81679,river_current,data,high,"1 on the rapids; every tick a constant push of 1 pixel down the map is added to the movement, car_speed and car_travel_angle are kept"
+0x8169b,conveyor_speed,data,high,added to Y on surface 3Dh
+0x816a5,cpu_error,data,high,wanted minus current direction; 1024 per circle
+0x816b1,cpu_brake_from,data,high,one word per CPU car
+0x816b9,cpu_brake_limit,data,high,one word per CPU car
+0x816c1,cpu_bend_speed,data,high,one word per CPU car
+0x816c9,cpu_steering_limit,data,high,one word per CPU car
+0x816cf,cpu_params,data,high,pointer to 9 words for each of the 3 CPU cars
+0x816d3,vehicle_params,data,high,pointer taken from vehicle_params_table
+0x816d7,pocket_busy,data,high,a car is waiting in a pocket
+0x816d9,challenge_level,data,high,row of challenge_race_table
+0x816dd,small_scale_track,data,high,from small_scale_table
+0x816ed,bonus_targets_hit,data,high,30 wins
+0x816ef,bonus_next_target,data,high,
+0x816f3,bonus_start_wait,data,high,200 frames
+0x816f5,early_win,data,high,race won by a fast first lap; then counts frames
+0x81701,map_wraps_x,data,high,from 0x75acc by track
+0x81703,map_wraps_y,data,high,from 0x75acc by track
+0x81705,min_bounce_speed,data,likely,"lowest speed after a wall hit, 60"
+0x81711,time_trial_mode,data,high,set by run_time_trial; no car collisions
+0x81715,head_to_head_vs_cpu,data,high,set by mode_head_to_head
+0x8172d,ghost_loaded,data,high,1 after a ghost file was read
+0x81737,ghost_playback,data,high,400h bytes of key and duration pairs
+0x81b3b,ghost_recording,data,high,400h bytes of key and duration pairs
+0x82645,engine_sound_ids,data,high,one word per car from the vehicle table
+0x8264d,engine_sound_on,data,high,one word per car
+0x82655,cpu_stun_timer,data,high,one word per CPU car; set by collisions
+0x8265b,cpu_stun_ticks,data,high,8 or 16 in head to head
+0x8267b,menu_item_count,data,high,
+0x8267f,menu_last_item,data,high,
+0x826a5,menu_selection,data,high,chosen menu item
+0x826a7,menu_selected,data,high,1 after Enter
+0x826ad,old_menu_keys,data,high,
+0x826b9,podium_drivers,data,high,driver numbers in finish order
+0x82757,player_driver,data,high,"6 bytes per player: driver number, wins"
+0x8277b,font_size,data,high,"2 = 8 x 16, otherwise 8 x 8"
+0x82781,lives,data,likely,challenge mode
+0x82789,league_division,data,high,division of the player minus 1
+0x8278b,league_table,data,high,16 drivers: number and points
+0x8283b,encoded_text,data,high,
+0x82a3b,falling_sprites,data,high,"16 x picture, x, y"
+0x82ab3,cursor_x,data,high,
+0x82ab5,cursor_y,data,high,first item
+0x82abb,menu_animation,data,high,32 words
+0x82b03,time_trial_laps,data,high,1 or 3
+0x82b05,track_list_index,data,high,index into track_list or the course list
+0x82b2f,league_seasons,data,high,stops at 99
+0x82bd1,menu_idle_count,data,high,one per 64 frames; demo at 24
+0x82bf5,demo_mode,data,high,set by start_demo; mutes sound
+0x82c09,wind_pitch_rising,data,high,track_treemap3_wind
+0x82c0b,wind_pitch,data,high,track_treemap3_wind; stays at 198 in the live game
+0x82c0d,skid_sound_on,data,high,one skid sound at a time
+0x82c0f,skid_channel,data,high,update_skid_sound
+0x82c11,skid_car,data,high,update_skid_sound
+0x82c41,bonus_level,data,likely,next bonus race
+0x82c43,wins_in_a_row,data,high,3 gives a bonus race
+0x82c65,early_win_allowed,data,high,set only for challenge races
+0x82c73,water_track,data,likely,holes use the splash crash sequence
+0x82ca7,respawn_order,data,high,rotates with every round
+0x82cab,race_won_early,data,high,CPU cars brake
+0x82cad,respawn_max_width,data,high,140
+0x82cc5,race_tick,data,high,advanced by timer_isr
+0x82ccf,hide_sprites,data,high,1 during extra logic steps; the list is thrown away
+0x82cd1,continue_race,data,high,race_frame_loop repeats while it is 1
+0x82cd9,course_length,data,high,squares
+0x82ced,ticks_per_frame,data,high,from the screen size test: 1 = 60 pictures per second and 2 = 30; below 3 the start zoom is shown
+0x82cf7,escape_pressed,data,high,check_escape
+0x82cfb,speech_delay,data,high,frames until the next speech
+0x82d23,quit_game,data,high,1 leaves main_menu_loop
+0x82d26,menu_tick,data,high,one per menu frame
+0x82d3a,menu_picture_palette,data,high,
+0x8303a,menu_picture_pixels,data,high,320 x 224
+0x9703a,menu_page,data,high,0 draw to A4800h; 1 A9000h; other A0000h
+0x97046,menu_sprite_count,data,high,
+0x97048,mask_area_count,data,high,
+0x97050,sheet_bytes_used,data,high,
+0x97054,font_bytes_used,data,high,
+0x97064,menu_sprite_queue,data,high,"8 bytes: sprite, x, y, type; checked live"
+0x97464,sheet_records,data,high,"8 bytes: width, height, offset"
+0x97864,font_records,data,high,same layout
+0x98464,mask_areas,data,high,"x, y, width, height"
+0x984be,editor_mode,data,high,"0 in the normal menus, 1 to 3 in the construction kit"
+0x98540,race_zoom,data,high,0 off; steps of 10000000h
+0x98610,saved_data,data,high,"0x410 bytes, stored in nvrfile.dat"
+0x98618,track_unlock_level,data,high,highest level reached; set to 22 on entering time trials
+0x986da,driver_names,data,high,16 names of 6 letters
+0x98a48,sheet_pixels,data,high,
+0xa5b4c,surface_data,data,high,"collisN.dat; 16 surface codes per map tile, one for each 8x8 pixels"
+0xfc780,font_pixels,data,high,
+0x162a44,tick_count,data,high,advanced by timer_isr
+0x162a60,shadow_colours,data,high,256 bytes; ground colours to greys
+0x162b60,tile_masks,data,high,128 bytes per tile; a set bit is a hole
+0x17eb60,tile_kinds,data,high,0 mixed; 1 no holes; 2 empty
+0x17eee0,key_state,data,high,one byte per scan code; E0 keys at +60h
+0x17efa0,speech_on,data,high,toggled by the SPEECH ON / SPEECH OFF menu item
+0x17efa4,cd_volume,data,high,cd_set_game_volume
+0x17efa8,want_large_pool,data,high,4630000 bytes; else 1060000
+0x17efac,want_large_set,data,high,always 1
+0x17efb0,cd_volume_level,data,high,saved in nvrfile.dat
+0x17efb4,cd_music_on,data,high,CD music or songs in races
+0x17efb8,running_under_windows,data,high,check_windows
+0x17efc4,music_channels,data,high,4
+0x17efc8,cd_available,data,high,set when cd_init works
+0x17efcc,large_sound_set,data,likely,1 selects sfx_table_large
+0x17f2f0,sb_mixer,data,high,voices from +0Ch; 28 bytes each
+0x17f4bc,sb_volume_table,data,high,pointer; 33 x 256 bytes
+0x17f4c4,mixer_samples,data,high,384 pointers
+0x18395c,open_sound_devices,data,high,bit mask
+0x186f7c,sound_show_timing,data,high,colours the screen border while the sound code runs; never set by the game
+0x186f80,sound_channel_map,data,high,device and voice for 64 channels
