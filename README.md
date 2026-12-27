@@ -8,9 +8,9 @@ Reverse engineering of **Micro Machines 2: Turbo Tournament** (DOS, 1995), and a
 | [`docs/tools/compiler/recreated/`](docs/tools/compiler/recreated) | C and C++ source for the compiled part of the game: 354 of 354 functions compile to the original bytes |
 | [`webport/`](webport/README.md) | The whole game in Rust, for the browser (WebAssembly) and as a native program (Bevy), with an asset viewer and a track editor |
 
-**[Play it in the browser](https://vorticoncmdr.github.io/re-mm2/)** with your own copy of the game. There are also an
-[asset viewer](https://vorticoncmdr.github.io/re-mm2/viewer.html) and a
-[track editor](https://vorticoncmdr.github.io/re-mm2/editor.html).
+**[Play it in the browser](https://www.decompile.tools/re-mm2/)** with your own copy of the game. There are also an
+[asset viewer](https://www.decompile.tools/re-mm2/viewer.html) and a
+[track editor](https://www.decompile.tools/re-mm2/editor.html).
 
 **The original game is not in this repository, nor on that page.** This is a fan project, not connected to the makers or
 owners of Micro Machines.
@@ -19,7 +19,7 @@ owners of Micro Machines.
 
 ### On the web page
 
-Open the [page](https://vorticoncmdr.github.io/re-mm2/) and choose the folder where the DOS game is installed (the one
+Open the [page](https://www.decompile.tools/re-mm2/) and choose the folder where the DOS game is installed (the one
 with `_MM2_.EXE` in it), or drop the folder or a `.zip` of it there. With the CD image (`.cue` and `.bin`) inside you also
 get the CD music. The files stay in your browser, which keeps them for the next visit. Nothing is uploaded.
 
