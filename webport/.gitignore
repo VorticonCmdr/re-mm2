@@ -1,0 +1,14 @@
+# Rust
+/target
+**/target
+
+# node / vite
+web/node_modules
+web/dist
+
+# generated wasm (produced by `npm run wasm`)
+web/wasm
+
+# never commit original game data (bring-your-own)
+assets/*
+!assets/.gitkeep

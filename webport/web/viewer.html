@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101115" />
+    <title>Asset Viewer · Micro Machines 2</title>
+  </head>
+  <body>
+    <aside>
+      <div id="brand"><strong>MM2</strong><small>Asset Viewer</small></div>
+      <nav></nav>
+      <footer><a href="./" id="game">Game port</a></footer>
+    </aside>
+    <div id="shade"></div>
+    <main>
+      <header>
+        <button id="menu" aria-label="Toggle navigation"></button>
+        <label id="search"
+          ><input
+            type="search"
+            placeholder="Search all assets…"
+            aria-label="Search all assets"
+            autocomplete="off"
+          /><kbd>/</kbd></label
+        >
+        <div class="space"></div>
+        <button id="keys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"></button>
+        <button id="open" class="primary">Open folder</button>
+        <input hidden type="file" webkitdirectory multiple id="folder" />
+        <input hidden type="file" multiple id="files" />
+      </header>
+      <div id="scroll">
+        <section id="toolbar" hidden>
+          <div class="row heading">
+            <h1></h1>
+            <span id="count"></span>
+            <div class="space"></div>
+            <label id="sort"
+              ><select aria-label="Sort assets">
+                <option value="default">Default order</option>
+                <option value="name">Name A–Z</option>
+                <option value="file">Filename</option>
+                <option value="size">Largest first</option>
+              </select></label
+            >
+            <div class="switch">
+              <button id="grid" aria-label="Grid view" title="Grid view"></button
+              ><button id="list" aria-label="List view" title="List view"></button>
+            </div>
+          </div>
+          <div id="filters"></div>
+        </section>
+        <div id="gallery"></div>
+        <div id="notice" role="status">Opening library…</div>
+      </div>
+    </main>
+    <dialog id="detail"></dialog>
+    <dialog id="help"></dialog>
+    <script type="module" src="/src/viewer/main.ts"></script>
+  </body>
+</html>

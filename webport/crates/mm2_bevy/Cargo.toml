@@ -1,0 +1,36 @@
+[package]
+name = "mm2_bevy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# The native host shell: implements the five `mm2_core::platform` traits against the
+# desktop (files / keyboard / cpal audio / a Bevy window) and drives
+# `HostApp::step_frame` at 70 Hz.
+[dependencies]
+mm2_core = { path = "../mm2_core" }
+# Audio output device. We ring-buffer the mixer's i16 mono samples and resample them to
+# the device's native format/rate in the output callback.
+cpal = "0.15"
+
+# Bevy with a trimmed feature set: windowing + 2D sprite rendering + asset (for the
+# framebuffer `Image`) only. We deliberately drop PBR/gltf/text/ui/gizmos/scene/picking
+# and `bevy_audio` (audio goes straight to `cpal`), which keeps the dependency graph and
+# build far smaller than the default feature set while still giving a real GPU window.
+[dependencies.bevy]
+version = "0.16"
+default-features = false
+features = [
+    "std",
+    "async_executor",
+    "multi_threaded",
+    "bevy_winit",
+    "bevy_sprite",
+    "bevy_asset",
+    "bevy_gilrs",
+]
+
+[[bin]]
+name = "mm2"
+path = "src/main.rs"

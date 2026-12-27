@@ -1,0 +1,11 @@
+# Only our own work belongs in here. The original game, its CD, the compiler and the
+# Ghidra project (which contains the program) stay on the local disk.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/webport/
+
+.DS_Store
+__pycache__/
+*.pyc

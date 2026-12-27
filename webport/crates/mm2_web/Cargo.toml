@@ -1,0 +1,20 @@
+[package]
+name = "mm2_web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# Thin wasm-bindgen boundary between the browser (vite/TS) and the pure deterministic
+# core. Keeps mm2_core free of web deps. Grows into the full host as phases land; for now
+# it proves the npm+vite+wasm pipeline end to end.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mm2_core = { path = "../mm2_core" }
+wasm-bindgen = "0.2"
+
+[dependencies.web-sys]
+version = "0.3"
+features = ["console"]

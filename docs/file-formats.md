@@ -263,6 +263,10 @@ position.
 5. One pass of one half: 4 bytes for the first line, then 23 lines. Every pixel is found from the pixel
    **above** it: that colour selects the table entry, whose code number says how to go on.
 
+The frames go to three pages of video memory in turn (`0x1acba`, `0x1adb5`), and an unchanged block is not
+copied. It therefore shows what its page showed three frames before. The files allow for this almost
+everywhere; two frames of `SCI.ZLO` keep a few old pixels (72 and 8) near the upper edge.
+
 The 51 codes are short bit patterns with these results: `A` same as above, `L` read a new byte,
 `1`/`2`/`3` that extra byte of the entry. The full list is `CODES` in `mm2_formats.py`, taken from the
 program.

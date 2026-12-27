@@ -1,0 +1,1193 @@
+addr,name,region,subsystem,disposition,reason,rust_path,parity_test,status
+0x10010,mem_alloc,asm_low,memory,REPLACE,DOS memory alloc: Rust allocator,,,todo
+0x1001e,restore_interrupts,asm_low,timer,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x10044,restore_keyboard_isr,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x10054,install_keyboard_isr,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x1007e,check_windows,asm_low,system,REPLACE,Windows detection: N/A in browser,,,todo
+0x100c6,game_init_and_run,asm_low,game_logic,PORT,,crates/mm2_core/src/fileio/control.rs,control_bin_decodes,wip
+0x1033f,game_main,asm_low,game_logic,PORT,,crates/mm2_core/src/front/intro.rs::game_main,,wip
+0x1056f,wait_next_tick,asm_low,timer,REPLACE,PIT/timer: host drives the 70Hz tick,,,todo
+0x1057f,list_course_names,asm_low,tracks,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x105fa,load_track,asm_low,tracks,REPLACE,DOS asset load + VGA upload (course decode ported in coursefs),,,todo
+0x10634,make_shadow_colours_and_screen,asm_low,graphics,PORT,,crates/mm2_core/src/render/shadow.rs::build_shadow_colours,shadow_table_identity_above_128_and_grey_below,wip
+0x10719,load_collision_data,asm_low,physics,PORT,,crates/mm2_core/src/sim/surface_more.rs,,wip
+0x1072d,load_file_to_collision_buffer,asm_low,physics,PORT,,crates/mm2_core/src/sim/surface_more.rs,,wip
+0x107a0,load_race_sprites,asm_low,graphics,REPLACE,DOS asset load + VGA upload,,,todo
+0x107af,load_track_map,asm_low,tracks,PORT,,crates/mm2_core/src/fileio/wrd.rs,fileio::wrd::tests + real_files,wip
+0x10833,load_track_graphics,asm_low,tracks,REPLACE,DOS asset load + VGA upload,,,todo
+0x108e3,build_planar_tiles,asm_low,graphics,PORT,,crates/mm2_core/src/sim/course_track.rs,,wip
+0x10a67,timer_isr,asm_low,game_logic,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x10c1e,keyboard_isr,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x10c98,fatal_exit,asm_low,game_logic,REPLACE,DOS process exit (INT 21h 4C00h); host shutdown,,,todo
+0x10cad,critical_error_handler,asm_low,game_logic,REPLACE,DOS INT 24h critical-error handler; host error handling,,,todo
+0x10cbf,set_modex,asm_low,game_logic,REPLACE,VGA mode-13h/X register programming; wasm/Bevy framebuffer replaces it,,,todo
+0x10e13,present_frame,asm_low,game_logic,PORT,,crates/mm2_core/src/render/race_picture.rs,,wip
+0x10e31,update_frame_counters,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/race.rs::update_race_impl,,wip
+0x10e93,draw_background,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,,wip
+0x10fb9,draw_background_full,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,,wip
+0x110e6,draw_background_small,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,,wip
+0x11117,draw_small_tiles,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,,wip
+0x111d8,fill_ax_from_al,asm_low,game_logic,PORT,,crates/mm2_core/src/render/raster.rs,,wip
+0x11217,draw_shadow_shape,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,render::sprite::tests (plain_sprite_depth_draws_over_lower_ground;index_zero_is_transparent_in_front_mode;car_colour_is_ored_in;horizontal_and_vertical_flip;shadow_filters_through_table;clipping_at_all_four_edges;queue_helpers_set_kind_and_fields;type1_corner_matches_raster_placement),wip
+0x1169c,draw_sprite_shape,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,render::sprite::tests (plain_sprite_depth_draws_over_lower_ground;index_zero_is_transparent_in_front_mode;car_colour_is_ored_in;horizontal_and_vertical_flip;shadow_filters_through_table;clipping_at_all_four_edges;queue_helpers_set_kind_and_fields;type1_corner_matches_raster_placement),wip
+0x11da2,shift_pattern_down,asm_low,game_logic,PORT,,crates/mm2_core/src/render/raster.rs::move_pattern,,wip
+0x11dd7,shift_pattern_up,asm_low,game_logic,PORT,,crates/mm2_core/src/render/raster.rs::move_pattern,,wip
+0x11e0c,shift_pattern_right,asm_low,game_logic,PORT,,crates/mm2_core/src/render/raster.rs::move_pattern,,wip
+0x11e5f,shift_pattern_left,asm_low,game_logic,PORT,,crates/mm2_core/src/render/raster.rs::move_pattern,,wip
+0x11eb2,draw_tile_column,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,,wip
+0x1218f,draw_half_tile_column,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,,wip
+0x123e3,draw_small_tile_column,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,,wip
+0x12607,load_file_to_work_buffer,asm_low,fileio,REPLACE,DOS INT 21h file read; caller supplies bytes,,,todo
+0x1266c,load_file,asm_low,fileio,REPLACE,DOS INT 21h file read; caller supplies bytes,,,todo
+0x126d6,decode_pcx,asm_low,fileio,PORT,,crates/mm2_core/src/fileio/pcx.rs,fileio::pcx::tests + real_files (149 files),wip
+0x12756,set_video_mode,asm_low,video,REPLACE,VGA mode-set (INT 10h / register program),,,todo
+0x12759,set_palette_from_rgb,asm_low,graphics,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x127cd,play_sample_if_sound_on,asm_low,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_request,,wip
+0x127dc,flush_keyboard_buffer,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x127f0,fn_127f0,asm_low,game_logic,PORT,,crates/mm2_core/src/front/modes.rs::main_loop,,wip
+0x12b6e,load_construction_records,asm_low,menus,PORT,,crates/mm2_core/src/fileio/conrecs.rs,conrecs_matches_oracle_invariants,wip
+0x12bbb,dispatch_menu_choice,asm_low,menus,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x1317a,update_race_statistics,asm_low,gameflow,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x1351d,add_game_played,asm_low,game_logic,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x13569,add_driver_points,asm_low,cpu_ai,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x13589,mode_party_play,asm_low,game_logic,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x13689,mode_one_player,asm_low,menus,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x1374d,mode_challenge,asm_low,game_logic,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x13d06,select_track,asm_low,tracks,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x13da8,run_race,asm_low,gameflow,PORT,,crates/mm2_core/src/sim/race.rs,catch_up_draws_once_per_frame;deterministic_sequence_two_runs_match,wip
+0x13e2a,race_start,asm_low,gameflow,PORT,,crates/mm2_core/src/sim/race.rs,,wip
+0x13ef5,race_frame_loop,asm_low,gameflow,PORT,,crates/mm2_core/src/sim/race.rs,sim::tests (frame-loop catch-up),wip
+0x13ff2,update_race,asm_low,gameflow,PORT,,crates/mm2_core/src/sim/race.rs,update_race_call_order;cpu_runs_before_move_for_computer_cars;start_freeze_counts_down_and_opens_line;tiny_race_moves_a_car_with_physics,wip
+0x148f5,draw_sprite_list,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,,wip
+0x14975,reset_race_state,asm_low,gameflow,PORT,,crates/mm2_core/src/sim/race.rs,,wip
+0x149d0,run_bonus_race,asm_low,gameflow,PORT,,crates/mm2_core/src/host/bonus.rs,,wip
+0x149fa,bonus_race_loop,asm_low,gameflow,PORT,,crates/mm2_core/src/host/bonus.rs,,wip
+0x14bb1,update_bonus_race,asm_low,gameflow,PORT,,crates/mm2_core/src/host/bonus.rs,,wip
+0x14f4b,draw_bonus_counter,asm_low,graphics,PORT,,crates/mm2_core/src/host/bonus.rs,,wip
+0x1502b,draw_bonus_targets,asm_low,graphics,PORT,,crates/mm2_core/src/host/bonus.rs,,wip
+0x1505a,draw_bonus_target,asm_low,graphics,PORT,,crates/mm2_core/src/host/bonus.rs,,wip
+0x15139,reset_menu_state,asm_low,menus,PORT,,crates/mm2_core/src/host/mod.rs::end_race_sound,,wip
+0x151ce,read_controls,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/player_keys.rs::read_controls,one_player_maps_default_keyboard;one_player_nothing_pressed_is_zero,wip
+0x152e6,read_controls_2p,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/player_keys.rs,,wip
+0x15325,read_controls_3p,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/player_keys.rs,three_players_auto_accelerate;three_players_accel_key_is_brake,wip
+0x153f5,read_controls_4p,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/player_keys.rs,four_players_rotation_routes_each_player;four_players_p1_device_isolated_after_rotation,wip
+0x154e8,read_joystick_p1,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x15531,read_keyboard_p1,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x15582,read_joystick_p2,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x155cb,read_keys_qopa_p2,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/player_keys.rs,,wip
+0x1561c,read_keys_left_p1,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/player_keys.rs,reader_assembles_bits;two_players_independent_keys,wip
+0x1566d,read_keys_o_l_p2,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/player_keys.rs,,wip
+0x156be,read_keys_f_c_p1,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/player_keys.rs,,wip
+0x1570f,read_keys_right_p2,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/player_keys.rs,,wip
+0x15760,read_keys_p3,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/player_keys.rs,three_players_accel_key_is_brake;four_players_rotation_routes_each_player,wip
+0x1579d,wait_tick,asm_low,timer,REPLACE,PIT/timer: host drives the 70Hz tick,,,todo
+0x157ab,update_car_p1,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/car_update.rs,update_car_drives_a_normal_car,wip
+0x15a0b,update_car_p2,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/car_update.rs,update_car_drives_a_normal_car,wip
+0x15c57,update_car_p3,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/car_update.rs,update_car_drives_a_normal_car,wip
+0x15ea3,update_car_p4,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/car_update.rs,update_car_drives_a_normal_car,wip
+0x160ef,update_car_height,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/car_update.rs,height_arcs_a_jump_and_lands,wip
+0x16210,update_car_motion,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/physics.rs,integrate_ground_forces;integrate_air_forces;step_slide_angle;accel_under_power_gains_accel_minus_drag;coasting_loses_drag;braking_loses_drag_plus_three_quarter_accel,wip
+0x16b38,move_car,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/physics.rs,move_car_pixels;straight_up_moves_in_negative_y;walk_stops_and_bounces_on_wall,wip
+0x16b60,move_car_pixels,asm_low,graphics,PORT,,crates/mm2_core/src/sim/physics.rs,straight_up_moves_in_negative_y;straight_right_moves_in_positive_x;diagonal_step_moves_both_axes_equally;high_car_ignores_walls,wip
+0x1732d,check_wall_left,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/car_update.rs,,wip
+0x17625,check_wall_right,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/car_update.rs,,wip
+0x1791d,check_wall_up,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/car_update.rs,,wip
+0x17c15,check_wall_down,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/car_update.rs,,wip
+0x17f0d,play_wall_hit_sound,asm_low,sound,PORT,,crates/mm2_core/src/sim/race.rs::car_noise,,wip
+0x17f20,check_turn_blocked,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/car_update.rs,,wip
+0x180b0,is_wall_surface,asm_low,physics,PORT,,crates/mm2_core/src/sim/surface_more.rs,is_wall_code_classifies_samples,wip
+0x180f0,measure_screen_sizes,asm_low,graphics,REPLACE,VGA/vblank timing calibration,,,todo
+0x18200,race_setup,asm_low,gameflow,PORT,,crates/mm2_core/src/host/mod.rs::default,,wip
+0x18dbd,add_wheel_smoke,asm_low,game_logic,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x18e25,load_common_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/render/race_picture.rs,,wip
+0x18f3f,read_sprite_shapes,asm_low,graphics,PORT,,crates/mm2_core/src/render/race_picture.rs,render::shapes::tests (decodes_pointer_width_and_height;stops_at_terminator_and_appends;empty_list_is_just_a_terminator),wip
+0x18f9a,load_track_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/render/race_picture.rs,,wip
+0x19080,load_vehicle_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/render/race_picture.rs,,wip
+0x190a7,build_shifted_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/sim/course_track.rs,,wip
+0x19262,clear_race_variables,asm_low,gameflow,PORT,,crates/mm2_core/src/sim/race.rs,,wip
+0x19289,clear_all_variables,asm_low,game_logic,PORT,,crates/mm2_core/src/host/race.rs::build,,wip
+0x192b0,play_track_speech,asm_low,tracks,REPLACE,CD/sound-device speech playback,,,todo
+0x198b2,play_speech,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/race.rs::show,,wip
+0x19954,play_sfx,asm_low,game_logic,PORT,,crates/mm2_core/src/front/mod.rs::sfx,,wip
+0x19a43,play_music,asm_low,sound,PORT,,crates/mm2_core/src/front/mod.rs::music,play_music_dispatches_each_id_to_its_song;playoff_plays_no_song_on_the_large_set,wip
+0x19ab7,stop_sounds,asm_low,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::stop_sounds,,wip
+0x19b2a,stop_effect_channel,asm_low,game_logic,PORT,,crates/mm2_core/src/sound/game_sound.rs::stop_effect_channel,,wip
+0x19b49,queue_sprite,asm_low,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,render::sprite::tests (plain_sprite_depth_draws_over_lower_ground;index_zero_is_transparent_in_front_mode;car_colour_is_ored_in;horizontal_and_vertical_flip;shadow_filters_through_table;clipping_at_all_four_edges;queue_helpers_set_kind_and_fields;type1_corner_matches_raster_placement),wip
+0x19b7d,queue_sprite_type1,asm_low,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,render::sprite::tests (plain_sprite_depth_draws_over_lower_ground;index_zero_is_transparent_in_front_mode;car_colour_is_ored_in;horizontal_and_vertical_flip;shadow_filters_through_table;clipping_at_all_four_edges;queue_helpers_set_kind_and_fields;type1_corner_matches_raster_placement),wip
+0x19bb1,queue_shadow,asm_low,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,render::sprite::tests (plain_sprite_depth_draws_over_lower_ground;index_zero_is_transparent_in_front_mode;car_colour_is_ored_in;horizontal_and_vertical_flip;shadow_filters_through_table;clipping_at_all_four_edges;queue_helpers_set_kind_and_fields;type1_corner_matches_raster_placement),wip
+0x19be5,draw_sprite,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,render::sprite::tests (plain_sprite_depth_draws_over_lower_ground;index_zero_is_transparent_in_front_mode;car_colour_is_ored_in;horizontal_and_vertical_flip;shadow_filters_through_table;clipping_at_all_four_edges;queue_helpers_set_kind_and_fields;type1_corner_matches_raster_placement),wip
+0x19c73,draw_sprite_type1,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,render::sprite::tests (plain_sprite_depth_draws_over_lower_ground;index_zero_is_transparent_in_front_mode;car_colour_is_ored_in;horizontal_and_vertical_flip;shadow_filters_through_table;clipping_at_all_four_edges;queue_helpers_set_kind_and_fields;type1_corner_matches_raster_placement),wip
+0x19d19,draw_sprite_type2,asm_low,graphics,PORT,,crates/mm2_core/src/render/raster.rs,render::sprite::tests (plain_sprite_depth_draws_over_lower_ground;index_zero_is_transparent_in_front_mode;car_colour_is_ored_in;horizontal_and_vertical_flip;shadow_filters_through_table;clipping_at_all_four_edges;queue_helpers_set_kind_and_fields;type1_corner_matches_raster_placement),wip
+0x19dbf,random_byte,asm_low,gameflow,PORT,,crates/mm2_core/src/rng.rs,,wip
+0x19dc2,random,asm_low,gameflow,PORT,,crates/mm2_core/src/rng.rs,rng::tests (golden from disasm @0x19dc2),done
+0x19df9,random_or_zero,asm_low,gameflow,PORT,,crates/mm2_core/src/rng.rs,rng::tests::time_trial_is_zero_and_does_not_advance,done
+0x19e08,random_for_sound,asm_low,sound,PORT,,crates/mm2_core/src/sim/track_code/mod.rs,random_for_sound_matches_disassembly_step;random_for_sound_is_deterministic_sequence,wip
+0x19e3f,handle_pause,asm_low,game_logic,PORT,,crates/mm2_core/src/host/pause.rs,pause_toggles_with_esc_and_f1,wip
+0x1a01e,update_camera_target,asm_low,graphics,PORT,,crates/mm2_core/src/sim/camera.rs,,wip
+0x1a08e,move_camera,asm_low,graphics,PORT,,crates/mm2_core/src/sim/camera.rs,,wip
+0x1a5c9,camera_right,asm_low,graphics,PORT,,crates/mm2_core/src/sim/camera.rs,single_pixel_moves_and_edge_hold,wip
+0x1a692,camera_left,asm_low,graphics,PORT,,crates/mm2_core/src/sim/camera.rs,single_pixel_moves_and_edge_hold,wip
+0x1a735,camera_down,asm_low,graphics,PORT,,crates/mm2_core/src/sim/camera.rs,single_pixel_moves_and_edge_hold,wip
+0x1a80a,camera_up,asm_low,graphics,PORT,,crates/mm2_core/src/sim/camera.rs,single_pixel_moves_and_edge_hold,wip
+0x1ab53,init_map_pointers,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_track.rs,,wip
+0x1aba4,play_codemasters_video,asm_low,video,PORT,,crates/mm2_core/src/fileio/video.rs,zlo_videos_decode decodes_an_all_unchanged_frame,wip
+0x1acdf,play_scc_video,asm_low,video,PORT,,crates/mm2_core/src/front/intro.rs,,wip
+0x1ace6,play_scg_video,asm_low,video,PORT,,crates/mm2_core/src/front/intro.rs,,wip
+0x1aced,play_sci_video,asm_low,video,PORT,,crates/mm2_core/src/fileio/video.rs,zlo_videos_decode decodes_an_all_unchanged_frame,wip
+0x1adea,show_credits,asm_low,game_logic,PORT,,crates/mm2_core/src/front/intro.rs::credits,,wip
+0x1aea7,credits_frame,asm_low,game_logic,PORT,,crates/mm2_core/src/front/intro.rs::credits_frame,,wip
+0x1aed1,start_demo,asm_low,game_logic,PORT,,crates/mm2_core/src/front/intro.rs::start_demo,,wip
+0x1b031,save_construction_records,asm_low,menus,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x1b04a,create_construction_records,asm_low,menus,PORT,,crates/mm2_core/src/front/records.rs,,wip
+0x1b08e,create_game_data,asm_low,game_logic,PORT,,crates/mm2_core/src/front/records.rs::reset_game,,wip
+0x1b0e4,save_game_data,asm_low,menus,PORT,,crates/mm2_core/src/fileio/saves.rs,,wip
+0x1b160,reset_game_data,asm_low,game_logic,PORT,,crates/mm2_core/src/front/records.rs::reset_game,,wip
+0x1b27f,load_game_data,asm_low,fileio,PORT,,crates/mm2_core/src/fileio/nvrfile.rs,nvrfile_matches_oracle_invariants,wip
+0x1b2fd,close_construction_records,asm_low,menus,OMIT,never called by the game: only closes the DOS file (INT 21h 3Eh); nothing to see,,,todo
+0x1b311,show_life_lost,asm_low,game_logic,PORT,,crates/mm2_core/src/front/results.rs::show_life_lost,,wip
+0x1b3cd,draw_life_lost,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::show_life_lost,,wip
+0x1b514,tournament_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs::tournament_menu,,wip
+0x1b6e7,draw_tournament_menu,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::draw_tournament_menu,,wip
+0x1b7eb,set_tournament_colours,asm_low,game_logic,PORT,,crates/mm2_core/src/front/menus.rs::tournament_colours,,wip
+0x1b838,reopen_tournament_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1b843,open_tournament_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs::open_tournament_menu,,wip
+0x1b921,draw_tournament_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1b956,draw_tournament_types_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1b97d,one_player_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs::one_player_menu,,wip
+0x1ba67,draw_one_player_menu,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::draw_one_player_menu,,wip
+0x1bbd6,init_falling_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::init_falling,,wip
+0x1bc1c,draw_falling_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::draw_falling,,wip
+0x1bc65,draw_spinning_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::draw_spinning,,wip
+0x1bc80,draw_spinning_sprite,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::draw_spinning_one,,wip
+0x1bd3e,draw_select_game_text,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::draw_select_game,,wip
+0x1bd4c,reopen_one_player_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1bd57,open_one_player_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs::open_one_player_menu,,wip
+0x1be43,draw_one_player_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1be74,begin_escape_check,asm_low,game_logic,REPLACE,BIOS keyboard/timer hook,,,todo
+0x1be8a,check_escape,asm_low,game_logic,REPLACE,BIOS keyboard poll,,,todo
+0x1beb8,reopen_kit_main_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs::main_menu,,wip
+0x1bec2,main_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs::main_menu,,wip
+0x1c22d,draw_main_menu_picture,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::draw_main_picture,,wip
+0x1c572,draw_construction_picture,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1c5de,draw_extra_options,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1c5e8,clear_menu_area,asm_low,menus,REPLACE,VGA page-rect clear,,,todo
+0x1c640,draw_kit_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::main_or_race_texts,,wip
+0x1ca95,draw_options_picture,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1caaa,draw_options_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::extra_options,,wip
+0x1cb61,draw_options_arrow_small,asm_low,graphics,OMIT,"never called by the game: only call 0x1ca27, taken when [0x17efac]==0; that variable is only ever written 1 (0x30ce5)",,,todo
+0x1cbaa,clear_options_area,asm_low,menus,REPLACE,VGA page-rect clear,,,todo
+0x1cc00,draw_options_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::options_texts,,wip
+0x1ccbb,count_down_animation,asm_low,game_logic,PORT,,crates/mm2_core/src/front/menus.rs::count_down,,wip
+0x1ccd7,check_menu_select,asm_low,menus,PORT,,crates/mm2_core/src/front/mod.rs::check_select,,wip
+0x1cd44,move_menu_cursor,asm_low,menus,PORT,,crates/mm2_core/src/front/mod.rs::cursor,,wip
+0x1cd5e,draw_menu_cursor,asm_low,graphics,PORT,,crates/mm2_core/src/front/mod.rs::draw_cursor_rows,,wip
+0x1cddd,draw_main_menu_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1ce27,draw_kit_menu_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1ce6e,draw_kit_race_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1ce98,draw_one_player_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1ced1,draw_tournament_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1cef0,draw_yes_no_arrow_at,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,,wip
+0x1cef5,draw_yes_no_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/front/drivers.rs,,wip
+0x1cf13,draw_party_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1cf22,draw_tournament_types_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1cf4e,clear_menu_animation,asm_low,menus,REPLACE,VGA page-rect clear,,,todo
+0x1cf5f,open_menu_screen,asm_low,graphics,PORT,,crates/mm2_core/src/front/mod.rs::open_screen,,wip
+0x1cfde,reopen_main_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1cfe9,reopen_kit_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1cff7,reopen_kit_race_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1d005,open_main_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/menus.rs::open_main_menu,,wip
+0x1d15d,draw_main_menu_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1d1b6,draw_kit_menu_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs,,wip
+0x1d1f1,draw_kit_race_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::kit_race_texts,,wip
+0x1d222,draw_kit_time_trial_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/menus.rs::kit_race_texts,,wip
+0x1d25c,black_dac,asm_low,game_logic,REPLACE,VGA DAC blackout (port 0x3c8/0x3c9),,,todo
+0x1d270,fade_out,asm_low,game_logic,PORT,,crates/mm2_core/src/front/mod.rs::fade_out,,wip
+0x1d275,fade_out_palette,asm_low,graphics,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x1d2a4,blank_palette,asm_low,graphics,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x1d2cd,upload_palette,asm_low,graphics,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x1d325,fade_in_step,asm_low,game_logic,PORT,,crates/mm2_core/src/front/screen.rs::frame,,wip
+0x1d38d,mask_menu_areas,asm_low,menus,REPLACE,VGA page-rect mask,,,todo
+0x1d42c,menu_frame,asm_low,menus,REPLACE,VGA page flip + vblank wait,,,todo
+0x1d4bc,draw_menu_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::draw_queue,,wip
+0x1d58a,clear_video_memory,asm_low,video,REPLACE,VGA memory clear; framebuffer reset replaces it,,,todo
+0x1d59b,load_background_picture,asm_low,fileio,PORT,,crates/mm2_core/src/front/mod.rs::background,,wip
+0x1d5b3,copy_background_picture,asm_low,gameflow,REPLACE,VGA page copy,,,todo
+0x1d5e5,load_menu_picture,asm_low,menus,PORT,,crates/mm2_core/src/front/mod.rs::picture,,wip
+0x1d5fd,copy_menu_picture,asm_low,menus,REPLACE,VGA page copy of decoded picture,,,todo
+0x1d637,load_menu_pcx,asm_low,menus,REPLACE,DOS file read + PCX upload to VGA (decode ported in fileio::pcx),,,todo
+0x1d6b5,set_flag_984ba,asm_low,game_logic,OMIT,"never called by the game: called by many menus, but only sets the flag 0x984ba; its only reader 0x1d6bf returns either way: no effect in the origi",,,todo
+0x1d6bf,empty_menu_hook,asm_low,menus,OMIT,never called by the game: returns on both paths; the code behind it never runs,,,todo
+0x1d7dd,set_picture_palette,asm_low,graphics,PORT,,crates/mm2_core/src/gfx.rs,gfx::tests (6-bit DAC quantisation),wip
+0x1d812,load_main_menu_sheets,asm_low,menus,REPLACE,DOS asset load + VGA upload (decode ported),,,todo
+0x1d84a,load_car_choice_sheets,asm_low,fileio,REPLACE,DOS asset load + VGA upload,,,todo
+0x1d882,load_course_menu_sheets,asm_low,tracks,REPLACE,DOS asset load + VGA upload,,,todo
+0x1d8ba,load_editor_menu_sheets,asm_low,menus,REPLACE,DOS asset load + VGA upload,,,todo
+0x1d8fc,load_one_player_sheet,asm_low,fileio,REPLACE,DOS asset load + VGA upload,,,todo
+0x1d920,load_tournament_sheets,asm_low,fileio,REPLACE,DOS asset load + VGA upload,,,todo
+0x1d962,load_life_lost_sheets,asm_low,fileio,REPLACE,DOS asset load + VGA upload,,,todo
+0x1d9a5,load_pre_race_sheets,asm_low,fileio,REPLACE,DOS asset load + VGA upload,,,todo
+0x1d9de,load_standings_sheets,asm_low,fileio,REPLACE,DOS asset load + VGA upload,,,todo
+0x1da3d,load_game_over_sheets,asm_low,fileio,REPLACE,DOS asset load + VGA upload,,,todo
+0x1da95,load_win_game_sheets,asm_low,fileio,REPLACE,DOS asset load + VGA upload,,,todo
+0x1dae2,load_driver_select_sheets,asm_low,cpu_ai,REPLACE,DOS asset load + VGA upload,,,todo
+0x1db49,load_edit_name_sheets,asm_low,fileio,REPLACE,DOS asset load + VGA upload,,,todo
+0x1db96,load_podium_sheets,asm_low,fileio,REPLACE,DOS asset load + VGA upload,,,todo
+0x1dbd9,load_track_intro_sheets,asm_low,tracks,REPLACE,DOS asset load + VGA upload,,,todo
+0x1dc36,load_course_preview_sheets,asm_low,tracks,REPLACE,DOS asset load + VGA upload,,,todo
+0x1dc8e,load_time_trial_sheets,asm_low,fileio,REPLACE,DOS asset load + VGA upload,,,todo
+0x1dd0a,load_league_sheet,asm_low,menus,REPLACE,DOS asset load + VGA upload,,,todo
+0x1dd33,load_arrow_sheet,asm_low,fileio,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1dd57,load_knockout_sheet,asm_low,fileio,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x1dd6f,load_driver_picture,asm_low,cpu_ai,REPLACE,DOS asset load + VGA upload,,,todo
+0x1ddb8,load_name_tags,asm_low,fileio,PORT,,crates/mm2_core/src/front/mod.rs,,wip
+0x1ddc8,load_sprite_sheet,asm_low,graphics,REPLACE,DOS asset load + VGA upload,,,todo
+0x1ddd5,cut_sprite_sheet,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::cut,,wip
+0x1de8f,draw_sprite_mirrored,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs,,wip
+0x1df17,draw_sprite_upside_down,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs,,wip
+0x1df90,draw_sprite_turned,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs,,wip
+0x1e024,draw_sprite_no_restore,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::draw_sprite,,wip
+0x1e137,draw_sprite_normal,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::draw_sprite,,wip
+0x1e166,gfx_fn_1e166,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs,,wip
+0x1e25f,add_dirty_area_0,asm_low,game_logic,REPLACE,VGA dirty-rect bookkeeping,,,todo
+0x1e2aa,add_dirty_area_1,asm_low,game_logic,REPLACE,VGA dirty-rect bookkeeping,,,todo
+0x1e2f4,restore_page_0,asm_low,game_logic,REPLACE,VGA page restore from backing,,,todo
+0x1e32c,restore_page_1,asm_low,game_logic,REPLACE,VGA page restore from backing,,,todo
+0x1e364,restore_area,asm_low,game_logic,REPLACE,VGA page-rect restore,,,todo
+0x1e41e,load_menu_font,asm_low,menus,REPLACE,DOS asset load + VGA upload,,,todo
+0x1e442,draw_text_at,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::blinking_text,,wip
+0x1e46e,draw_text,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::text,,wip
+0x1e47e,clear_text,asm_low,game_logic,PORT,,crates/mm2_core/src/front/screen.rs::clear_text,,wip
+0x1e48d,make_blank_text,asm_low,game_logic,PORT,,crates/mm2_core/src/front/screen.rs,,wip
+0x1e4ae,encode_text,asm_low,game_logic,PORT,,crates/mm2_core/src/front/screen.rs::encode,,wip
+0x1e604,draw_encoded_text,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::draw_codes,,wip
+0x1e76e,screen_size_menu,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs::screen_size_menu,,wip
+0x1e7c2,screen_size_menu_loop,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs::sizes_menu,,wip
+0x1e981,draw_screen_size_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1ea52,make_hz_text,asm_low,game_logic,PORT,,crates/mm2_core/src/front/setup_menus.rs::sizes_menu,,wip
+0x1ea80,draw_screen_size_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1ea96,controls_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/setup_menus.rs::controls_menu,,wip
+0x1ef84,draw_controls_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs::controls_texts,,wip
+0x1f338,draw_one_player_keys,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1f369,draw_one_player_choice,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs::controls_menu,,wip
+0x1f3b3,draw_controls_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs::controls_menu,,wip
+0x1f3d7,draw_controls_arrow_1p,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs::controls_menu,,wip
+0x1f3fb,draw_controls_arrow_2p,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1f419,draw_controls_arrow_3p,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1f437,draw_controls_arrow_4p,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1f455,draw_controls_cursor,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs::controls_menu,,wip
+0x1f4db,draw_controls_choice_2p,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1f597,draw_controls_choice_3p,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1f653,draw_controls_choice_4p,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1f6e7,page_flip_test_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1f7e0,draw_flip_test_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1f812,parse_config_sys,asm_low,game_logic,REPLACE,DOS CONFIG.SYS file read,,,todo
+0x1f9ab,draw_emm_warning,asm_low,graphics,OMIT,"never called by the game: only from parse_config_sys (0x1f812), which reads C:\CONFIG.SYS for EMM386: DOS memory manager only",,,todo
+0x1fa22,joystick_calibration_menu,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x1fb64,draw_calibration_left_1,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1fb82,draw_calibration_right_1,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1fb96,draw_calibration_left_2,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1fbaa,draw_calibration_right_2,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1fbbe,party_player_count_menu,asm_low,menus,PORT,,crates/mm2_core/src/front/setup_menus.rs::party_count_menu,,wip
+0x1fce7,draw_party_counts,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs::draw_party_counts,,wip
+0x1fd75,draw_party_count,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1fe10,draw_all_party_counts,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1fe95,draw_party_count_line,asm_low,graphics,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x1fe9f,run_party_play,asm_low,menus,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x20163,show_knockout_table,asm_low,game_logic,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x201fb,draw_knockout_names,asm_low,graphics,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x20312,draw_knockout_column,asm_low,graphics,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x20417,draw_knockout_lines,asm_low,graphics,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x204f6,draw_knockout_line_column,asm_low,graphics,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x20531,draw_knockout_name,asm_low,graphics,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x20566,get_knockout_draw,asm_low,graphics,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x205e3,reset_track_intro,asm_low,tracks,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x205f5,track_intro_screen,asm_low,graphics,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x2070f,draw_track_intro,asm_low,graphics,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x20874,open_track_intro,asm_low,tracks,REPLACE,VGA draw of intro screen,,,todo
+0x208b3,open_track_intro_full,asm_low,tracks,REPLACE,VGA draw of intro screen,,,todo
+0x20965,draw_track_title,asm_low,graphics,PORT,,crates/mm2_core/src/kit/courses.rs::draw_course_title,,wip
+0x20c44,copy_title_text,asm_low,game_logic,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x20c6d,put_race_number,asm_low,gameflow,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x20c75,put_number,asm_low,game_logic,PORT,,crates/mm2_core/src/front/modes.rs,,wip
+0x20c9e,show_podium,asm_low,game_logic,PORT,,crates/mm2_core/src/front/results.rs::show_podium,,wip
+0x20fe7,animate_podium,asm_low,game_logic,PORT,,crates/mm2_core/src/front/results.rs::animate_podium,,wip
+0x210b4,draw_podium_driver,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::draw_podium_driver,,wip
+0x21263,draw_podium_blocks,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::draw_podium_blocks,,wip
+0x212e0,bounce_podium_driver,asm_low,physics,PORT,,crates/mm2_core/src/front/results.rs::bounce,,wip
+0x212f4,count_podium_drivers,asm_low,cpu_ai,PORT,,crates/mm2_core/src/front/results.rs::show_podium,,wip
+0x21331,view_statistics,asm_low,game_logic,PORT,,crates/mm2_core/src/front/drivers.rs::view_statistics,,wip
+0x21399,keep_record_text,asm_low,menus,PORT,,crates/mm2_core/src/front/drivers.rs,,wip
+0x213b9,select_driver,asm_low,cpu_ai,PORT,,crates/mm2_core/src/front/drivers.rs::select_driver,,wip
+0x213c2,run_driver_select,asm_low,cpu_ai,PORT,,crates/mm2_core/src/front/drivers.rs::run_driver_select,,wip
+0x21998,driver_select_input,asm_low,input,PORT,,crates/mm2_core/src/front/drivers.rs::select_input,,wip
+0x21a77,scroll_drivers,asm_low,graphics,PORT,,crates/mm2_core/src/front/drivers.rs::scroll_drivers,,wip
+0x21b53,draw_driver_select,asm_low,graphics,PORT,,crates/mm2_core/src/front/drivers.rs::draw_driver_select,,wip
+0x21e9d,draw_champion_mark,asm_low,graphics,PORT,,crates/mm2_core/src/front/drivers.rs,,wip
+0x21eb2,centre_champion_text,asm_low,game_logic,PORT,,crates/mm2_core/src/front/drivers.rs::draw_driver_select,,wip
+0x21edf,open_driver_select,asm_low,cpu_ai,PORT,,crates/mm2_core/src/front/drivers.rs::open_driver_select,,wip
+0x22043,show_win_game,asm_low,game_logic,PORT,,crates/mm2_core/src/front/results.rs::show_win_game,,wip
+0x22170,draw_win_game,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::show_win_game,,wip
+0x22354,draw_title_letter,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs,,wip
+0x22365,draw_title_letter_at,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::title_letter,,wip
+0x223a3,show_game_over,asm_low,game_logic,PORT,,crates/mm2_core/src/front/results.rs::show_game_over,,wip
+0x225eb,draw_game_over,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::draw_game_over,,wip
+0x22698,show_standings,asm_low,game_logic,PORT,,crates/mm2_core/src/front/results.rs::show_standings,,wip
+0x2286b,draw_race_again,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::draw_race_again,,wip
+0x22914,draw_standings_texts,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::standings_texts,,wip
+0x22ac6,draw_standings,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::draw_standings,,wip
+0x22c5a,split_number,asm_low,game_logic,PORT,,crates/mm2_core/src/front/results.rs::draw_number,,wip
+0x22cd6,draw_number,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::draw_number,,wip
+0x22d6a,get_standings_places,asm_low,game_logic,PORT,,crates/mm2_core/src/front/results.rs,,wip
+0x22d6f,skip_to_player_count,asm_low,game_logic,PORT,,crates/mm2_core/src/front/results.rs::places_for,,wip
+0x22d97,show_pre_race_screen,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::show_pre_race,,wip
+0x22da8,run_pre_race_screen,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::pre_race,,wip
+0x231e4,swap_drivers_3_and_4,asm_low,cpu_ai,PORT,,crates/mm2_core/src/front/results.rs::swap_3_and_4,,wip
+0x23209,draw_pre_race,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs::draw_pre_race,,wip
+0x2334b,mouse_init,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x23365,draw_mouse_pointer,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x23383,set_mouse_position,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x233af,read_mouse,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x23473,ask_manual_symbol,asm_low,game_logic,OMIT,"never called by the game: copy protection question: no call, jump or pointer to it in the program",,,todo
+0x23693,pick_manual_location,asm_low,game_logic,OMIT,"never called by the game: only caller is 0x23473, which nothing calls",,,todo
+0x236d7,draw_manual_symbol,asm_low,graphics,OMIT,"never called by the game: copy protection: root ask_manual_symbol 0x23473 has no call, jump or pointer in the program (searched code and binary); ",,,todo
+0x2371f,draw_manual_texts,asm_low,graphics,REPLACE,both-pages variant of draw_manual_texts_page,,,todo
+0x2374a,draw_manual_texts_page,asm_low,graphics,OMIT,"never called by the game: copy protection: root ask_manual_symbol 0x23473 has no call, jump or pointer in the program (searched code and binary); ",,,todo
+0x2376b,draw_manual_incorrect,asm_low,graphics,REPLACE,both-pages manual text; single surface,,,todo
+0x23789,draw_incorrect_texts,asm_low,graphics,OMIT,"never called by the game: copy protection: root ask_manual_symbol 0x23473 has no call, jump or pointer in the program (searched code and binary); ",,,todo
+0x237b0,draw_manual_correct,asm_low,graphics,REPLACE,both-pages manual text; single surface,,,todo
+0x237c7,draw_correct_text,asm_low,graphics,OMIT,"never called by the game: copy protection: root ask_manual_symbol 0x23473 has no call, jump or pointer in the program (searched code and binary); ",,,todo
+0x237d1,draw_manual_question,asm_low,graphics,OMIT,"never called by the game: copy protection: root ask_manual_symbol 0x23473 has no call, jump or pointer in the program (searched code and binary); ",,,todo
+0x2388f,run_time_trial,asm_low,game_logic,PORT,,crates/mm2_core/src/front/trial.rs::time_trial,,wip
+0x23c4b,clear_race_time,asm_low,gameflow,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x23c6c,clear_lap_time,asm_low,game_logic,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x23c8d,open_time_trial_screen,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs::open_trial_screen,,wip
+0x23dac,show_time_trial_screen,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs::time_trial_screen,,wip
+0x2412d,store_time_trial_record,asm_low,menus,PORT,,crates/mm2_core/src/front/trial.rs::store_trial_record,,wip
+0x2428a,update_time_trial_panel,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs::trial_panel,,wip
+0x2450a,draw_time_trial_cursor_2,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x24548,draw_time_trial_cursor_3,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x24561,draw_time_trial_driver,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs::draw_trial_driver,,wip
+0x24616,draw_best_time_labels,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x2462a,load_ghost_faces,asm_low,menus,REPLACE,DOS asset load + VGA upload,,,todo
+0x24651,clear_time_trial_panel,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs::clear_panel,,wip
+0x24680,check_panel_select,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x246a0,check_panel_key,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x246bc,draw_record_time_both_pages,asm_low,graphics,REPLACE,both-pages record-time; single surface,,,todo
+0x246de,draw_record_time,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x246ec,draw_time,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs::draw_time,,wip
+0x24740,put_digits,asm_low,game_logic,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x2474b,draw_empty_record_text,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x2478a,draw_text_both_pages,asm_low,graphics,REPLACE,back-page text draw; single-surface duplicate,,,todo
+0x247b0,draw_podium_name,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs::draw_trial_title,,wip
+0x24891,queue_title_box,asm_low,game_logic,PORT,,crates/mm2_core/src/front/trial.rs::queue_title_box,,wip
+0x24908,queue_sprite_row,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x2491f,draw_podium_marker,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs::draw_marker,,wip
+0x249d5,add_8_per_step,asm_low,game_logic,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x249dd,run_super_league,asm_low,menus,PORT,,crates/mm2_core/src/front/league.rs::super_league,,wip
+0x24d8c,clear_league_points,asm_low,menus,PORT,,crates/mm2_core/src/front/league.rs::clear_points,,wip
+0x24da1,end_league_season,asm_low,menus,PORT,,crates/mm2_core/src/front/league.rs::season_end,,wip
+0x24f40,draw_league_result,asm_low,graphics,PORT,,crates/mm2_core/src/front/league.rs::draw_league_result,,wip
+0x250c1,animate_league_drivers,asm_low,cpu_ai,PORT,,crates/mm2_core/src/front/league.rs::move_league_driver,,wip
+0x2528a,draw_league_banner,asm_low,graphics,PORT,,crates/mm2_core/src/front/league.rs,,wip
+0x25297,draw_league_banner_at,asm_low,graphics,PORT,,crates/mm2_core/src/front/league.rs::draw_season_question,,wip
+0x25315,show_league_table,asm_low,menus,PORT,,crates/mm2_core/src/front/league.rs::league_table_screen,,wip
+0x253e4,update_league_points,asm_low,menus,PORT,,crates/mm2_core/src/front/league.rs::update_points,,wip
+0x254c6,add_league_race_points,asm_low,menus,PORT,,crates/mm2_core/src/front/league.rs::update_points,,wip
+0x254fc,sort_league_division,asm_low,menus,PORT,,crates/mm2_core/src/front/league.rs::sort_division,,wip
+0x25520,sort_next_pair,asm_low,game_logic,PORT,,crates/mm2_core/src/front/league.rs,,wip
+0x25526,sort_pair,asm_low,game_logic,PORT,,crates/mm2_core/src/front/league.rs,,wip
+0x2554e,draw_league_headings,asm_low,graphics,PORT,,crates/mm2_core/src/front/league.rs::league_table_screen,,wip
+0x25576,draw_league_table,asm_low,graphics,PORT,,crates/mm2_core/src/front/league.rs::draw_league_table,,wip
+0x255ec,draw_league_points,asm_low,graphics,PORT,,crates/mm2_core/src/front/league.rs,,wip
+0x25649,draw_text_keep_registers,asm_low,graphics,PORT,,crates/mm2_core/src/front/league.rs,,wip
+0x2565d,store_tick_806c4,asm_low,timer,REPLACE,timer tick store: host clock,,,todo
+0x25669,random_drivers,asm_low,cpu_ai,PORT,,crates/mm2_core/src/front/league.rs::random_drivers,,wip
+0x256e8,load_driver_faces,asm_low,cpu_ai,REPLACE,DOS asset load + VGA upload,,,todo
+0x2576a,load_name_letters,asm_low,fileio,PORT,,crates/mm2_core/src/front/mod.rs,,wip
+0x257a8,draw_name_in_first_tag,asm_low,graphics,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x257d7,draw_name_tag,asm_low,graphics,PORT,,crates/mm2_core/src/front/mod.rs::draw_tag,,wip
+0x2581a,draw_all_name_tags,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::write_tag,,wip
+0x258a1,queue_name_shine,asm_low,game_logic,PORT,,crates/mm2_core/src/front/drivers.rs,,wip
+0x258a9,queue_sprite_up_left,asm_low,graphics,PORT,,crates/mm2_core/src/front/results.rs,,wip
+0x258b1,queue_sprite_keep_registers,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs,,wip
+0x258c1,centre_name_tag,asm_low,game_logic,PORT,,crates/mm2_core/src/front/mod.rs::tag_shift,,wip
+0x2590d,draw_sprite_clipped_x,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::draw_sprite,,wip
+0x25a6b,draw_sprite_60_lines,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::draw_sprite,,wip
+0x25ab0,draw_sprite_clipped_y,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::draw_sprite,,wip
+0x25b7f,queue_menu_sprite,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::queue,,wip
+0x25bc7,vga_copy_mode_on,asm_low,graphics,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x25beb,vga_copy_mode_off,asm_low,graphics,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x25c00,set_menu_colours,asm_low,menus,PORT,,crates/mm2_core/src/front/setup_menus.rs,,wip
+0x25c05,set_menu_colours_from,asm_low,menus,PORT,,crates/mm2_core/src/front/mod.rs::colours,,wip
+0x25c1b,set_background_colours,asm_low,gameflow,PORT,,crates/mm2_core/src/front/mod.rs,,wip
+0x25c20,set_background_colours_from,asm_low,gameflow,PORT,,crates/mm2_core/src/front/mod.rs::background_colours,,wip
+0x25c36,load_menu_background,asm_low,menus,REPLACE,DOS asset load + VGA upload,,,todo
+0x25c3b,load_menu_background_named,asm_low,menus,REPLACE,DOS asset load + VGA upload,,,todo
+0x25c59,load_big_faces,asm_low,fileio,PORT,,crates/mm2_core/src/front/drivers.rs,,wip
+0x25c79,cut_big_faces,asm_low,game_logic,PORT,,crates/mm2_core/src/front/drivers.rs,,wip
+0x25cb0,copy_big_face,asm_low,game_logic,PORT,,crates/mm2_core/src/front/drivers.rs,,wip
+0x25cd2,animate_select_frame,asm_low,game_logic,PORT,,crates/mm2_core/src/front/drivers.rs::draw_select_frame,,wip
+0x25d0c,queue_frame_corners,asm_low,game_logic,PORT,,crates/mm2_core/src/front/drivers.rs::draw_select_frame,,wip
+0x25d89,draw_sprite_opaque,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::draw_sprite,,wip
+0x25ea2,draw_face_tile,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::draw_sprite,,wip
+0x2602a,draw_driver_points,asm_low,graphics,PORT,,crates/mm2_core/src/front/drivers.rs::make_points_text,,wip
+0x26286,count_value_digits,asm_low,game_logic,PORT,,crates/mm2_core/src/front/drivers.rs,,wip
+0x262d2,read_menu_keys,asm_low,menus,REPLACE,INT 16h keyboard poll,,,todo
+0x26377,rename_driver,asm_low,cpu_ai,PORT,,crates/mm2_core/src/front/drivers.rs::rename_driver,,wip
+0x263bc,edit_driver_name,asm_low,cpu_ai,PORT,,crates/mm2_core/src/front/drivers.rs::edit_name,,wip
+0x264f1,edit_name_key,asm_low,game_logic,PORT,,crates/mm2_core/src/front/drivers.rs::name_key,,wip
+0x26668,draw_edit_name,asm_low,graphics,PORT,,crates/mm2_core/src/front/drivers.rs::draw_edit_name,,wip
+0x2673e,format_time,asm_low,game_logic,PORT,,crates/mm2_core/src/fileio/nvrfile.rs,,wip
+0x267f7,unpack_letter,asm_low,fileio,PORT,,crates/mm2_core/src/front/records.rs,,wip
+0x26844,pack_empty_record,asm_low,menus,PORT,,crates/mm2_core/src/fileio/saves.rs,pack_builds_the_documented_empty_record,wip
+0x26849,pack_record,asm_low,menus,PORT,,crates/mm2_core/src/front/records.rs::pack,,wip
+0x26948,count_driver_records,asm_low,cpu_ai,PORT,,crates/mm2_core/src/front/drivers.rs::draw_statistics,,wip
+0x269ca,compare_record_owner,asm_low,menus,PORT,,crates/mm2_core/src/front/drivers.rs,,wip
+0x269f1,draw_record_statistic,asm_low,graphics,PORT,,crates/mm2_core/src/front/drivers.rs,,wip
+0x26a0e,draw_plain_statistic,asm_low,graphics,PORT,,crates/mm2_core/src/front/drivers.rs::plain_statistic,,wip
+0x26a20,draw_statistic,asm_low,graphics,PORT,,crates/mm2_core/src/front/drivers.rs::plain_statistic,,wip
+0x26b38,draw_statistics_labels,asm_low,graphics,REPLACE,all-pages variant of draw_statistics_labels_page,,,todo
+0x26b68,draw_statistics_labels_page,asm_low,graphics,PORT,,crates/mm2_core/src/front/drivers.rs,,wip
+0x26bb8,draw_text_highlighted,asm_low,graphics,PORT,,crates/mm2_core/src/front/screen.rs::text_highlighted,,wip
+0x26d28,delete_course_ghosts,asm_low,tracks,PORT,,crates/mm2_core/src/kit/courses.rs,,wip
+0x26d74,dos_delete_file,asm_low,system,REPLACE,DOS file delete: Storage seam,,,todo
+0x26d7c,clear_course_records,asm_low,tracks,PORT,,crates/mm2_core/src/fileio/saves.rs,,wip
+0x26e39,save_course_ghost,asm_low,tracks,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x26e8b,save_ghost,asm_low,menus,PORT,,crates/mm2_core/src/front/trial.rs::ghost_file,,wip
+0x26f7f,load_course_ghost,asm_low,tracks,PORT,,crates/mm2_core/src/front/trial.rs,,wip
+0x26ffb,load_ghost,asm_low,menus,PORT,,crates/mm2_core/src/front/trial.rs::load_ghost,,wip
+0x27140,editor_course_graphics,asm_low,tracks,REPLACE,DOS asset load + VGA upload,,,todo
+0x2723e,draw_graphics_menu_texts,asm_low,graphics,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x27266,draw_graphics_menu_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/kit/graphics.rs::course_graphics,,wip
+0x272ae,editor_change_surface,asm_low,physics,PORT,,crates/mm2_core/src/sim/surface_more.rs,,wip
+0x272b7,editor_choose_pattern,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x27419,editor_redraw_item,asm_low,graphics,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2741f,editor_change_floor,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2742e,editor_disk_options,asm_low,menus,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x2760b,editor_export_course,asm_low,tracks,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x277f8,build_export_path,asm_low,game_logic,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x27840,clear_export_texts,asm_low,game_logic,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x2786b,clear_export_texts_page,asm_low,game_logic,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x2788c,ask_save_current,asm_low,menus,PORT,,crates/mm2_core/src/kit/disk.rs::ask_save,,wip
+0x27950,editor_save_course,asm_low,tracks,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x27cc5,save_course_file,asm_low,tracks,PORT,,crates/mm2_core/src/fileio/course_io.rs,course_save_then_load,wip
+0x27d73,clear_yes_no,asm_low,game_logic,REPLACE,VGA page-rect clear,,,todo
+0x27d94,editor_delete_course,asm_low,tracks,REPLACE,DOS file delete + prompt (coursefs CourseStorage/CourseView seam),,,todo
+0x27faa,editor_install_course,asm_low,tracks,REPLACE,DOS file copy + prompt (coursefs seam),,,todo
+0x27fd5,ask_drive_letter,asm_low,game_logic,REPLACE,BIOS key input loop,,,todo
+0x280b1,draw_drive_cursor,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x280e0,read_drive_letter_key,asm_low,game_logic,REPLACE,BIOS keyboard poll,,,todo
+0x281e3,draw_delete_question,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x28209,draw_delete_question_page,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x2827d,draw_disk_menu_texts,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x282a3,draw_disk_menu_texts_page,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x282df,draw_disk_menu_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x2834b,draw_yes_no_arrow_near,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x28370,clear_disk_menu,asm_low,menus,REPLACE,VGA page-rect clear,,,todo
+0x2839b,clear_disk_menu_page,asm_low,menus,REPLACE,VGA page-rect clear,,,todo
+0x283dd,draw_yes_no_a,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x283f1,draw_yes_no_both_pages,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x2841c,draw_yes_no_b,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x28430,open_course_drive,asm_low,tracks,REPLACE,DOS drive select + critical-error handler,,,todo
+0x2885c,draw_install_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x28893,draw_install_choice,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x288be,draw_install_choice_page,asm_low,graphics,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x288dc,show_install_course,asm_low,tracks,REPLACE,DOS install flow + prompt draw,,,todo
+0x289fb,draw_course_map,asm_low,graphics,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x28a42,flush_menu_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/kit/courses.rs,,wip
+0x28abf,install_course,asm_low,tracks,REPLACE,DOS file copy + prompt,,,todo
+0x28d56,clear_course_prompt,asm_low,tracks,REPLACE,VGA page-rect clear,,,todo
+0x28d81,clear_course_prompt_page,asm_low,tracks,REPLACE,VGA page-rect clear,,,todo
+0x28d97,wait_name_in_use,asm_low,game_logic,REPLACE,DOS dir scan + key wait,,,todo
+0x28dd6,clear_drive_texts,asm_low,game_logic,REPLACE,VGA page-rect clear,,,todo
+0x28e01,clear_drive_texts_page,asm_low,game_logic,REPLACE,VGA page-rect clear,,,todo
+0x28e22,find_drive_courses,asm_low,tracks,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x28f0f,load_drive_course,asm_low,tracks,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x28f70,editor_attributes,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x2910c,draw_attribute_digit,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x29135,update_attributes,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x2930b,draw_attribute_texts,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x29331,draw_attribute_texts_page,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x29359,open_editor_screen,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x2939e,editor_new_course,asm_low,tracks,PORT,,crates/mm2_core/src/editor/model.rs,new_blank_matches_editor_new_course,wip
+0x29448,editor_load_course,asm_low,tracks,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x294fa,clear_course_name,asm_low,tracks,PORT,,crates/mm2_core/src/kit/disk.rs,tools/parity/kit (compared with the running original),wip
+0x29539,editor_course_name,asm_low,tracks,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x295af,read_course_name,asm_low,tracks,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x29600,draw_course_name_cursor,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x2967b,read_name_key,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x297c4,editor_layout_item,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/map.rs,tools/parity/kit (compared with the running original),wip
+0x297cc,editor_menu,asm_low,menus,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x2992a,draw_save_question,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x2995f,draw_save_question_texts,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x29973,draw_save_question_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x29994,clear_editor_menu,asm_low,menus,REPLACE,VGA page-rect clear,,,todo
+0x29a89,draw_editor_picture,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x29a9e,editor_save_on_exit,asm_low,menus,PORT,,crates/mm2_core/src/kit/menus.rs::save_on_exit,,wip
+0x29dbc,save_and_report,asm_low,menus,PORT,,crates/mm2_core/src/kit/menus.rs::save_and_report,,wip
+0x29e17,clear_save_question,asm_low,menus,REPLACE,VGA page-rect clear,,,todo
+0x29e43,clear_save_error,asm_low,menus,REPLACE,VGA page-rect clear,,,todo
+0x29e6f,draw_editor_menu_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x29ee4,open_editor_menu,asm_low,menus,REPLACE,VGA draw + asset load of editor menu backdrop,,,todo
+0x29f53,draw_editor_menu_texts,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x29f82,draw_editor_menu_texts_page,asm_low,graphics,PORT,,crates/mm2_core/src/kit/menus.rs,tools/parity/kit (compared with the running original),wip
+0x2a029,choose_custom_course,asm_low,tracks,PORT,,crates/mm2_core/src/kit/courses.rs,,wip
+0x2a032,choose_course_loop,asm_low,tracks,PORT,,crates/mm2_core/src/coursefs/select.rs,,wip
+0x2a0ff,find_custom_courses,asm_low,tracks,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a180,load_custom_course,asm_low,tracks,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a1c0,load_course_file,asm_low,tracks,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a1c5,read_course_file,asm_low,tracks,PORT,,crates/mm2_core/src/kit/courses.rs,fileio::course::tests + real_files (3 courses),wip
+0x2a293,close_course_file,asm_low,tracks,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a33a,show_course_preview,asm_low,tracks,REPLACE,VGA draw of course preview,,,todo
+0x2a4a6,draw_preview_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/kit/courses.rs::draw_preview_sprites,,wip
+0x2a611,set_preview_colours,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a6a2,copy_colour,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a6aa,draw_preview_map,asm_low,graphics,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a6c1,draw_preview_map_squares,asm_low,graphics,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a711,flush_preview_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/kit/courses.rs,,wip
+0x2a721,open_course_preview,asm_low,tracks,REPLACE,VGA draw of course preview,,,todo
+0x2a766,draw_preview_pages,asm_low,graphics,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a794,draw_preview_texts,asm_low,graphics,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a871,draw_preview_digit,asm_low,graphics,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a8b4,draw_course_preview,asm_low,graphics,PORT,,crates/mm2_core/src/kit/courses.rs,tools/parity/kit (compared with the running original),wip
+0x2a9a5,editor_vehicle,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2ad66,mirror_car_x,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2ad90,mirror_car_y,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2adb7,remove_car_line,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2aebb,paint_car_pixel,asm_low,graphics,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x2b063,draw_car_pixel,asm_low,graphics,REPLACE,VGA mode-X page pixel stamp; linear-framebuffer plot replaces it,,,todo
+0x2b088,draw_car_pixel_page,asm_low,graphics,REPLACE,VGA back-page pixel stamp; single-surface model,,,todo
+0x2b18c,move_vehicle_pointer,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2b1ff,rotate_car,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2b366,rotate_car_table,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2b4c0,draw_car_enlarged,asm_low,graphics,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2b53a,choose_new_vehicle,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2b630,choose_car_input,asm_low,input,PORT,,crates/mm2_core/src/kit/vehicle.rs::choose_car_input,,wip
+0x2b7ad,ask_vehicle_graphics,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2b892,draw_vehicle_arrow,asm_low,graphics,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2b8b3,draw_vehicle_texts,asm_low,graphics,PORT,,crates/mm2_core/src/kit/vehicle.rs,tools/parity/kit (compared with the running original),wip
+0x2b8d0,editor_redraw_blocks,asm_low,graphics,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2bc75,move_block_pointer,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2bd46,draw_block_all_pages,asm_low,graphics,REPLACE,VGA multi-page block stamp; single surface,,,todo
+0x2bd8e,draw_block_page,asm_low,graphics,REPLACE,VGA page block stamp; pixel rule ported as composite_block_pixels,,,todo
+0x2c02d,draw_enlarged_block,asm_low,graphics,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c0ff,paint_block,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c34e,fill_push_x,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c35f,fill_push_y,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c370,fill_pop_x,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c381,fill_pop_y,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c392,fill_paint_pixel,asm_low,graphics,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c3ae,fill_test_pixel,asm_low,graphics,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c445,fill_read_colour,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c482,paint_brush,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c5ab,make_clear_brush,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c6f4,save_block_undo,asm_low,menus,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c740,draw_brush,asm_low,graphics,REPLACE,VGA mode-X brush stamp; linear framebuffer replaces it,,,todo
+0x2c765,draw_brush_page,asm_low,graphics,REPLACE,VGA back-page brush stamp; single surface,,,todo
+0x2c871,swap_block_undo,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/graphics.rs,tools/parity/kit (compared with the running original),wip
+0x2c923,pack_course_picture,asm_low,tracks,PORT,,crates/mm2_core/src/fileio/course_io.rs,,wip
+0x2c977,unpack_course_picture,asm_low,tracks,PORT,,crates/mm2_core/src/fileio/course_io.rs,,wip
+0x2c9a0,editor_pick_block,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/map.rs,tools/parity/kit (compared with the running original),wip
+0x2cd88,move_picker_pointer,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/map.rs,tools/parity/kit (compared with the running original),wip
+0x2cdda,editor_edit_map,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/map.rs,tools/parity/kit (compared with the running original),wip
+0x2ce0d,editor_map_loop,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/map.rs,tools/parity/kit (compared with the running original),wip
+0x2cfaa,editor_map_tick,asm_low,timer,PORT,,crates/mm2_core/src/kit/map.rs,tools/parity/kit (compared with the running original),wip
+0x2d292,build_map_tiles,asm_low,graphics,PORT,,crates/mm2_core/src/kit/map.rs,tools/parity/kit (compared with the running original),wip
+0x2d503,load_map_sprites,asm_low,graphics,PORT,,crates/mm2_core/src/kit/map.rs,tools/parity/kit (compared with the running original),wip
+0x2d5da,get_map_square,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/map.rs,tools/parity/kit (compared with the running original),wip
+0x2d619,editor_course_layout,asm_low,tracks,PORT,,crates/mm2_core/src/kit/map.rs,tools/parity/kit (compared with the running original),wip
+0x2d6c6,restore_all_pages,asm_low,game_logic,REPLACE,VGA page restore,,,todo
+0x2d700,editor_test_course,asm_low,tracks,PORT,,crates/mm2_core/src/kit/map.rs,tools/parity/kit (compared with the running original),wip
+0x2d704,check_course_route,asm_low,tracks,PORT,,crates/mm2_core/src/editor/route.rs,stored_length_is_ffff_unless_legal,wip
+0x2da99,show_check_result,asm_low,game_logic,PORT,,crates/mm2_core/src/kit/map.rs::show_check_result,,wip
+0x2db76,draw_check_message,asm_low,graphics,PORT,,crates/mm2_core/src/kit/map.rs::draw_check_message,,wip
+0x2dccf,race_custom_course,asm_low,tracks,PORT,,crates/mm2_core/src/kit/race.rs,tools/parity/kit (compared with the running original),wip
+0x2dcfc,race_loaded_course,asm_low,tracks,PORT,,crates/mm2_core/src/kit/race.rs,tools/parity/kit (compared with the running original),wip
+0x2ddf4,build_course_track,asm_low,tracks,PORT,,crates/mm2_core/src/sim/course_track.rs,seeds_the_race_rng_to_the_race_seed,wip
+0x2e928,build_course_positions,asm_low,tracks,PORT,,crates/mm2_core/src/editor/route.rs,position_line_count_threshold,wip
+0x2ee15,add_up_down_squares,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,up_down_squares_emit_horizontal_lines,wip
+0x2eeb8,store_horizontal_line,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,up_down_squares_emit_horizontal_lines,wip
+0x2eedc,add_left_right_squares,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,left_right_squares_emit_vertical_lines,wip
+0x2ef81,store_vertical_line,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,left_right_squares_emit_vertical_lines,wip
+0x2efa6,add_corner_a,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,four_corners_emit_four_corner_kinds,wip
+0x2f083,store_corner_a,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,four_corners_emit_four_corner_kinds,wip
+0x2f0ae,add_corner_b,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,corner_kinds_match_turn_directions,wip
+0x2f18b,store_corner_b,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,corner_kinds_match_turn_directions,wip
+0x2f1b6,add_corner_c,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,four_corners_emit_four_corner_kinds,wip
+0x2f293,store_corner_c,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,four_corners_emit_four_corner_kinds,wip
+0x2f2be,add_corner_d,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,corner_kinds_match_turn_directions,wip
+0x2f39b,store_corner_d,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,corner_kinds_match_turn_directions,wip
+0x2f3c6,lines_for_square,asm_low,game_logic,PORT,,crates/mm2_core/src/sim/course_build.rs,lines_for_square_distributes_the_budget,wip
+0x2f3fb,menu_mouse_input,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x2f517,menu_mouse_input_10,asm_low,input,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x2f660,sound_init,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs,,wip
+0x2f67c,sound_shutdown,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs,,wip
+0x2f6ac,song_title,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_music,song_title_large_set_reuses_set_5_without_reloading;play_music_dispatches_each_id_to_its_song,wip
+0x2f75c,song_ditty,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_music,,wip
+0x2f80c,song_get_ready,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_music,,wip
+0x2f8bc,song_get_ready_little,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_music,,wip
+0x2f96c,song_lost_life,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_music,,wip
+0x2fa24,song_game_over,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_music,,wip
+0x2fad4,song_playoff,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_music,playoff_plays_no_song_on_the_large_set;playoff_plays_on_the_small_set_after_loading_set_2,wip
+0x2fb84,song_winner,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_music,,wip
+0x2fc3c,song_bonus_level,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_music,,wip
+0x2fcec,song_win_game,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_music,,wip
+0x2fd54,set_effect_pitch,c_game,gameflow,PORT,,crates/mm2_core/src/sound/game_sound.rs::set_effect_pitch,play_speech_sample_uses_volume_63;update_engine_starts_once_then_pitches_and_stops,wip
+0x2fdac,load_race_sounds,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::load_race_sounds,,wip
+0x2fe40,load_bonus_sounds,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::load_bonus_sounds,load_bonus_sounds / load_sound_set tests,wip
+0x2fed4,load_video_sounds,c_game,video,PORT,,crates/mm2_core/src/sound/game_sound.rs::load_video_sounds,,wip
+0x30030,play_speech_sample,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::say,,wip
+0x301e8,play_song,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_song,,wip
+0x30408,load_sound_set,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::load_set,load_sound_set_loads_sfx_then_music_off_speaker;load_sound_set_on_speaker_loads_only_sfx,wip
+0x30488,sound_init_devices,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs,,wip
+0x306bc,sound_reinit,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs,,wip
+0x30874,fade_song_out,c_game,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::fade_song_out,fade_song_out (DispatchBackend seam),wip
+0x308b4,cd_play_track2,c_game,cd,PORT,,crates/mm2_core/src/sound/cd.rs,play_track2_plays_track_2_at_level_1_volume,wip
+0x30920,cd_play_track3,c_game,cd,PORT,,crates/mm2_core/src/sound/cd.rs,play_track_does_nothing_when_unavailable,wip
+0x3098c,cd_play_track4,c_game,cd,PORT,,crates/mm2_core/src/sound/cd.rs,stop_music_clears_state,wip
+0x309f8,cd_play_track5,c_game,cd,PORT,,crates/mm2_core/src/sound/cd.rs,play_track6_runs_to_leadout_at_level_3_volume,wip
+0x30a64,cd_play_track6,c_game,cd,PORT,,crates/mm2_core/src/sound/cd.rs,play_track6_runs_to_leadout_at_level_3_volume,wip
+0x30ad0,cd_set_game_volume,c_game,cd,PORT,,crates/mm2_core/src/sound/cd.rs,play_track2_plays_track_2_at_level_1_volume,wip
+0x30b04,cd_stop_music,c_game,cd,PORT,,crates/mm2_core/src/sound/cd.rs,stop_music_clears_state,wip
+0x30b34,cd_pause_music,c_game,cd,PORT,,crates/mm2_core/src/sound/cd.rs,pause_stores_position_and_resume_plays_to_end,wip
+0x30b64,cd_resume_music,c_game,cd,PORT,,crates/mm2_core/src/sound/cd.rs,pause_stores_position_and_resume_plays_to_end,wip
+0x30b94,malloc_wrapper,c_game,memory,REPLACE,DOS malloc wrapper: Rust allocator,,,todo
+0x30be8,file_error_exit,c_game,fileio,REPLACE,DOS terminate (INT 21h AX=4Cxx),,,todo
+0x30e70,collide_cars,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/surface.rs,collision_disabled_in_time_trial;race_steps_with_real_seams_two_cars_collide,wip
+0x30ee8,collide_cars_1_2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/surface.rs,rear_end_swaps_and_pushes;collision_gates_reject_non_overlap_crash_and_height,wip
+0x3102d,collide_cars_1_3,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/surface.rs,collision_gates_reject_non_overlap_crash_and_height,wip
+0x31178,collide_cars_1_4,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/surface.rs,collision_gates_reject_non_overlap_crash_and_height,wip
+0x312c3,collide_cars_2_3,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/surface.rs,collision_gates_reject_non_overlap_crash_and_height,wip
+0x31414,collide_cars_2_4,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/surface.rs,collision_gates_reject_non_overlap_crash_and_height,wip
+0x31565,collide_cars_3_4,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/surface.rs,collision_gates_reject_non_overlap_crash_and_height,wip
+0x316b6,resolve_car_collision,asm_high,physics,PORT,,crates/mm2_core/src/sim/surface.rs,rear_end_swaps_and_pushes;head_on_swaps_velocities;collision_gates_reject_non_overlap_crash_and_height,wip
+0x32067,play_collision_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/race.rs::surface_at,collision_picks_from_table_and_advances_speech;collision_zero_severity_is_silent,wip
+0x320d2,surface_effects_p1,asm_high,physics,PORT,,crates/mm2_core/src/sim/surface.rs,hole_starts_the_car_falling;bump_sets_vertical_speed_capped_at_8;ramp_sets_vertical_speed_capped_at_32;launcher_sets_speed_and_vertical;slippery_arms_timer_50_or_5_on_track_14;conveyor_pushes_car_down;speed_limit_clamps_to_64,wip
+0x3239d,shake_platform_1,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x323cd,shake_platform_2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x323fd,shake_platform_3,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3242d,shake_platform_4,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3245d,play_platform_shake_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x32475,play_launcher_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/race.rs::surface_sound,,wip
+0x324bc,surface_effects_p2,asm_high,physics,PORT,,crates/mm2_core/src/sim/surface.rs,hole_starts_the_car_falling;bump_sets_vertical_speed_capped_at_8,wip
+0x32778,surface_effects_p3,asm_high,physics,PORT,,crates/mm2_core/src/sim/surface.rs,hole_starts_the_car_falling;ramp_sets_vertical_speed_capped_at_32,wip
+0x32a43,surface_effects_p4,asm_high,physics,PORT,,crates/mm2_core/src/sim/surface.rs,hole_starts_the_car_falling;launcher_sets_speed_and_vertical,wip
+0x32cff,play_slow_down_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/race.rs::surface_sound,,wip
+0x32d14,play_ramp_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/race.rs::surface_sound,,wip
+0x32d54,play_bump_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/race.rs::surface_sound,,wip
+0x32d69,play_slippery_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/race.rs::surface_sound,,wip
+0x32d9d,respawn_car_p1,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/rounds.rs,a_round_starts_again_when_all_cars_are_away_and_the_camera_is_there,wip
+0x3318c,place_car_p1,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/respawn.rs,cars_share_the_line_and_swap_places_each_round,wip
+0x33321,respawn_car_p2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/rounds.rs,a_round_starts_again_when_all_cars_are_away_and_the_camera_is_there,wip
+0x333c5,place_car_p2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/respawn.rs,cars_share_the_line_and_swap_places_each_round,wip
+0x33572,respawn_car_p3,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/rounds.rs,a_round_starts_again_when_all_cars_are_away_and_the_camera_is_there,wip
+0x33621,place_car_p3,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/respawn.rs,cars_share_the_line_and_swap_places_each_round,wip
+0x33783,respawn_car_p4,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/rounds.rs,a_round_starts_again_when_all_cars_are_away_and_the_camera_is_there,wip
+0x33827,place_car_p4,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/respawn.rs,cars_share_the_line_and_swap_places_each_round,wip
+0x33989,respawn_slot_offset,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/respawn.rs,cars_share_the_line_and_swap_places_each_round,wip
+0x33a1e,find_respawn_line,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/respawn.rs,cars_share_the_line_and_swap_places_each_round,wip
+0x33a8a,check_round_won,asm_high,gameflow,PORT,,crates/mm2_core/src/sim/rounds.rs,two_players_the_car_in_front_wins;four_players_go_out_one_by_one;a_team_wins_when_the_other_has_no_car_left,wip
+0x340d4,find_last_car_4p,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/rounds.rs,four_players_go_out_one_by_one,wip
+0x34216,get_wrapped_progress_4p,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/rounds.rs,four_players_go_out_one_by_one,wip
+0x34511,find_last_car_3p,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/rounds.rs,four_players_go_out_one_by_one,wip
+0x3463d,get_wrapped_progress_3p,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/rounds.rs,near_the_finish_line_a_car_that_is_behind_can_win,wip
+0x347b8,update_laps_p1,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/finish.rs,,wip
+0x34acb,update_laps_p2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/finish.rs,,wip
+0x34b68,update_laps_p3,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/finish.rs,,wip
+0x34c05,update_laps_p4,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/finish.rs,,wip
+0x34ca9,update_progress_p1,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/surface.rs,track_position_commits_small_forward_move;track_position_skip_explodes_car;track_position_detect_disabled_always_commits;track_position_round_over_noop,wip
+0x34d9a,update_progress_p2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/surface.rs,track_position_commits_small_forward_move;track_position_skip_explodes_car,wip
+0x34e8b,update_progress_p3,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/surface.rs,track_position_commits_small_forward_move;track_position_skip_explodes_car,wip
+0x34f7c,update_progress_p4,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/surface.rs,track_position_commits_small_forward_move;track_position_skip_explodes_car,wip
+0x3506d,play_random_lap_speech,asm_high,gameflow,REPLACE,CD/sound-device speech playback,,,todo
+0x3507f,find_track_position,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_position.rs,,wip
+0x35490,cpu_drive_p1,asm_high,cpu_ai,PORT,,crates/mm2_core/src/sim/cpu.rs,sim::cpu::tests (stun_presses_nothing_then_drives),wip
+0x35585,cpu_drive_p2,asm_high,cpu_ai,PORT,,crates/mm2_core/src/sim/cpu.rs,sim::cpu::tests (stun_presses_nothing_then_drives),wip
+0x356c6,cpu_drive_p3,asm_high,cpu_ai,PORT,,crates/mm2_core/src/sim/cpu.rs,sim::cpu::tests (stun_presses_nothing_then_drives),wip
+0x357d5,cpu_drive_p4,asm_high,cpu_ai,PORT,,crates/mm2_core/src/sim/cpu.rs,sim::cpu::tests (stun_presses_nothing_then_drives),wip
+0x358e4,cpu_choose_controls,asm_high,cpu_ai,PORT,,crates/mm2_core/src/sim/cpu.rs,sim::cpu::tests,wip
+0x35abb,get_map_direction,asm_high,tracks,PORT,,crates/mm2_core/src/fileio/direction_map.rs,fileio::direction_map::tests + real_files,wip
+0x35aec,get_wall_angle,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/car_update.rs,,wip
+0x35b55,get_surface_type,asm_high,physics,PORT,,crates/mm2_core/src/sim/surface_more.rs,,wip
+0x35bc0,record_controls,asm_high,menus,PORT,,crates/mm2_core/src/host/race_extra.rs::next,,wip
+0x35c26,play_recorded_controls,asm_high,menus,PORT,,crates/mm2_core/src/host/race_extra.rs::new,,wip
+0x35cb7,check_all_cars_out,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/rounds.rs,a_round_starts_again_when_all_cars_are_away_and_the_camera_is_there,wip
+0x35d13,move_falling_car,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/race_logic.rs,falling_car_drifts_one_pixel_while_in_hole,wip
+0x35e57,check_still_in_hole,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/race_logic.rs,still_in_hole_requires_state_and_surface,wip
+0x35e9a,angle_to_vector,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/physics.rs,converters_round_trip_cardinals;unit_vector_cardinals,wip
+0x35f19,vector_to_angle_speed,asm_high,physics,PORT,,crates/mm2_core/src/sim/physics.rs,converters_round_trip_cardinals;zero_vector_keeps_facing;speed_clamped_to_top_speed,wip
+0x361da,arctan_lookup,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/race_logic.rs,,wip
+0x3622e,show_logo,asm_high,game_logic,PORT,,crates/mm2_core/src/front/intro.rs,,wip
+0x3623e,play_logo_video,asm_high,video,PORT,,crates/mm2_core/src/fileio/logo.rs,sslogo_matches_oracle_invariants,wip
+0x36394,sslogo_sounds,asm_high,video,REPLACE,sound-device dispatch during logo,,,todo
+0x3649a,play_logo_sound,asm_high,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::play_logo_sound,,wip
+0x364b8,draw_logo_frame,asm_high,graphics,REPLACE,linear copy of decoded FMV frame; framebuffer blit replaces it,,,todo
+0x3651e,unpack_first_logo_frame,asm_high,fileio,PORT,,crates/mm2_core/src/video/mod.rs,unpack_first_logo_frame_decodes_picture_and_palette,wip
+0x3659d,unpack_logo_frame,asm_high,fileio,PORT,,crates/mm2_core/src/video/mod.rs,unpack_logo_frame_decodes_picture_without_palette,wip
+0x365f9,update_engine_sounds,asm_high,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::engine,update_engine_starts_once_then_pitches_and_stops;update_engine_blocked_does_nothing;engine_period_matches_the_formula,wip
+0x369d3,set_engine_pitch,asm_high,game_logic,PORT,,crates/mm2_core/src/sound/game_sound.rs::set_effect_pitch,,wip
+0x369ec,stop_engine_sound,asm_high,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::stop_effect_channel,,wip
+0x36a47,update_skid_sound,asm_high,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs::skid,update_skid_starts_one_and_then_stops_it;skid_trigger_thresholds;skid_wrap_bug_triggers_on_straddling_zero;update_skid_disabled_is_silent,wip
+0x36db8,race_zoom_in,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_picture.rs,screenshots of a running race,wip
+0x36eca,draw_scaled_frame,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_picture.rs,screenshots of a running race,wip
+0x36fe4,copy_linear_to_planes,asm_high,game_logic,REPLACE,VGA planar (mode-X) upload,,,todo
+0x3701a,draw_car_p1,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x3719a,draw_car_p2,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x37323,draw_car_p3,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x374cb,draw_car_p4,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x37662,play_crash_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/speech.rs::crash,play_crash_sound (disasm branch port; untested-gated),wip
+0x378c8,draw_car,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x37d6b,check_race_finished,asm_high,gameflow,PORT,,crates/mm2_core/src/sim/rounds.rs,two_players_with_equal_score_get_a_play_off,wip
+0x37f0c,update_race_timer,asm_high,gameflow,PORT,,crates/mm2_core/src/sim/race.rs,,wip
+0x38042,draw_lap_time,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x3818b,update_bonus_timer,asm_high,game_logic,PORT,,crates/mm2_core/src/host/bonus.rs,,wip
+0x3824b,update_wheel_smoke,asm_high,game_logic,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x3832b,find_finish_order,asm_high,game_logic,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x3854c,queue_leader_mark,asm_high,game_logic,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x385f1,draw_places_4p,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x3876c,draw_places_3p,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x38831,update_round_score,asm_high,gameflow,PORT,,crates/mm2_core/src/sim/rounds.rs,the_score_decides_the_race,wip
+0x38cae,copy_progress_to_all,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/rounds.rs,four_players_go_out_one_by_one,wip
+0x3916a,draw_score_lights,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_queue.rs,tools/parity/queue/emu.py,wip
+0x39c50,show_playoff_message,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/rounds.rs,two_players_with_equal_score_get_a_play_off,wip
+0x39d1c,update_round_end,asm_high,gameflow,PORT,,crates/mm2_core/src/sim/rounds.rs,the_winner_of_a_race_is_shown_longer,wip
+0x3a12b,run_track_code_b,asm_high,tracks,PORT,,crates/mm2_core/src/sim/race.rs,sim::track::tests::dispatch_maps_tracks_to_mechanisms,wip
+0x3a148,track_treemap3_4_platforms,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3a25e,falling_platforms_1_2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,sim::track::tests::platform_breaks_at_counter_9_then_shrinks + platform_counter_falls_every_four_frames,wip
+0x3a36f,play_platform_break_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3a37b,draw_falling_platform,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3a48d,track_decorat2_animate_tiles,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3a507,track_decorat4_turn_delay,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3a5fc,track_dining3_conveyors,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3a6d1,animate_belt_tiles_dining3,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3a777,track_dining2_conveyors,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3a78f,animate_belt_tiles_dining2,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3a823,track_dining1_lap_changes,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3a886,apply_dining1_patch,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3a88b,apply_tile_patch,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3a8ad,track_beach1_crumbling_edges,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3aa27,crumble_edge_near_car,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3ab3d,advance_edge_pieces,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3ab7a,track_no_smoke,asm_high,tracks,PORT,,crates/mm2_core/src/render/race_queue.rs::show,,wip
+0x3ab8d,track_pooltab1_pockets,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,sim::track::tests::pocket_single_player_pooltabs + pocket_pooltab1_four_player_launch_all_cars + pocket_pooltab_three_player_round_does_not_end_bug,wip
+0x3b6c9,start_pocket_timers,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,sim::track::tests::pocket_single_player_pinball1,wip
+0x3b730,count_down_pocket_timers,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,sim::track::tests::pocket_pinball1_four_player_launch_bug,wip
+0x3b7a1,hold_cars_in_pocket,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,sim::track::tests::pocket_pinball1_three_player_round_ends_correctly,wip
+0x3b81a,draw_pool_ball_shadow,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x3b869,eject_first_pocket_car,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,sim::track::tests::pocket_pinball1_three_player_round_ends_correctly,wip
+0x3b92b,place_cars_after_pocket_win,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,sim::track::tests::pocket_pinball1_three_player_round_ends_correctly,wip
+0x3b9e1,track_pooltab3_pockets,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,sim::track::tests::pocket_single_player_pooltabs + pocket_pooltab_three_player_round_does_not_end_bug,wip
+0x3c50b,track_pooltab4_pockets,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,sim::track::tests::pocket_single_player_pooltabs + pocket_pooltab_three_player_round_does_not_end_bug,wip
+0x3d059,track_music1_piano,asm_high,sound,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3d162,press_piano_key,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3d1bf,track_music2_mallet_shadows,asm_high,sound,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3d21e,touch_xylophone_key,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3d297,draw_mallet_shadow,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3d319,track_music3_record,asm_high,sound,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,sim::track::tests::record_player_turns_and_flings_on_leave + record_full_turn_is_128_frames,wip
+0x3d9bf,car_to_record_polar,asm_high,physics,PORT,,crates/mm2_core/src/sim/surface_more.rs,,wip
+0x3dc76,record_polar_to_position,asm_high,menus,PORT,,crates/mm2_core/src/sim/track_code/group3.rs::position,,wip
+0x3de78,copter_height_after_cars,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,sim::track::tests::helicopter_height_six_during_zero_after,wip
+0x3debb,track_rapids_water,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x3df36,animate_water_palette,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_picture.rs,screenshots of a running race,wip
+0x3df71,copy_five_colours,asm_high,game_logic,PORT,,crates/mm2_core/src/render/race_picture.rs,,wip
+0x3dfae,track_kitchen1_hob,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3dfee,update_hot_surface,asm_high,physics,PORT,,crates/mm2_core/src/sim/race.rs::show,sim::track::tests::hot_surface_explodes_on_frame_21 + hot_surface_leaving_resets_count,wip
+0x3e22d,add_sizzle,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3e263,animate_hob_ring,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3e2f4,track_kitchen2,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3e338,draw_toast,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3e396,track_kitchen3_platform,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3e41c,is_car_on_platform,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3e450,move_kitchen_platform,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3e66f,draw_kitchen_platform,asm_high,graphics,PORT,,crates/mm2_core/src/render/race_picture.rs,,wip
+0x3e993,draw_platform_corner,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3e997,draw_platform_corner_flip,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x3e9d4,track_pinball1_hole,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,sim::track::tests::pocket_single_player_pinball1 + pocket_pinball1_four_player_launch_bug + pocket_pinball1_three_player_round_ends_correctly,wip
+0x3f55e,run_track_code_a,asm_high,tracks,PORT,,crates/mm2_core/src/sim/race.rs,sim::track::tests::dispatch_maps_tracks_to_mechanisms,wip
+0x3f57b,track_treemap4_rain,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3f5eb,track_treemap3_wind,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group1.rs,,wip
+0x3f7a5,track_pooltab1_ball_and_cue,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x3fbb3,hit_cars_with_cue_1,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x3fcdc,hit_car_with_cue_1,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x3fd5f,play_cue_hit_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x3fda8,play_ball_hit_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x3fdfa,hit_cars_with_cue_2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x3ff23,hit_car_with_cue_2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x3ffab,hit_car_with_ball_1,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x40029,hit_car_with_ball_2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x400a7,track_pooltab3_cues,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x40129,draw_and_move_cue_1,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x401a3,track_pooltab4_balls,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group2.rs,,wip
+0x40564,track_decorat4_no_smoke,asm_high,tracks,PORT,,crates/mm2_core/src/render/race_queue.rs,,wip
+0x40570,set_no_smoke_angles,asm_high,game_logic,PORT,,crates/mm2_core/src/render/race_queue.rs::show,,wip
+0x40583,track_beach1_flags,asm_high,tracks,PORT,,crates/mm2_core/src/render/race_picture.rs::place,,wip
+0x405b2,draw_sand_ramp,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x40605,draw_flags,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x40674,track_beach2_toes,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x4076a,draw_small_toe,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x407ce,draw_big_toe,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x40832,track_beach3_whirlwinds,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x40b28,lift_car_in_whirlwind,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x40bb8,draw_whirlwind,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x40c49,patch_tiles_at_progress,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x40cac,track_beach4_flag,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x40cc6,track_beach5,asm_high,tracks,PORT,,crates/mm2_core/src/render/race_picture.rs,,wip
+0x40cd7,track_worksho1_vices,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,sim::track::tests::vice_pushes_car_to_speed_256 + vice_ignores_distant_car,wip
+0x40e11,move_vice,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x40f1a,push_car_from_vice,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,sim::track::tests::vice_pushes_car_to_speed_256,wip
+0x40fd7,track_worksho2_drills,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x41126,draw_drill,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x41271,hit_car_with_drill,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x41321,track_worksho3_chainsaws,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x4148f,draw_saw_chain_left,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x414a6,draw_saw_chain_right,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x414b8,draw_saw_chain_piece,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x4154a,draw_world_sprite,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x4154d,draw_world_sprite_flip,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x41598,track_cellar1_steam,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x4161a,track_music2_mallets,asm_high,sound,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x41799,hit_car_with_mallet_2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x417a9,hit_car_with_mallet_1,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x417fe,move_mallet,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x41929,draw_mallet,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group3.rs,,wip
+0x419c3,track_music3_tone_arm,asm_high,sound,PORT,,crates/mm2_core/src/sim/course_track.rs,,wip
+0x41a15,track_garage1_crossings,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x41bbd,hit_car_with_slot_car,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x41d4c,move_slot_cars_2,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x41f24,move_slot_cars_1,asm_high,game_logic,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x420fc,draw_slot_car,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x4213f,play_slot_car_sound,asm_high,sound,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x42185,draw_garage_machine,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x421df,draw_traffic_lights_2,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x4229e,draw_traffic_lights_1,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x42358,draw_traffic_light_side,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x42361,draw_traffic_light_front,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x423c0,track_copter_rotors,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,sim::track::tests::helicopter_height_six_during_zero_after,wip
+0x424a2,draw_rotor,asm_high,graphics,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x424e1,track_rapids_leaves,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/group4.rs,,wip
+0x4254a,track_construction_weather,asm_high,tracks,PORT,,crates/mm2_core/src/sim/track_code/mod.rs::run_a,,wip
+0x42630,video_next_bits,asm_high,video,PORT,,crates/mm2_core/src/fileio/video.rs,zlo_videos_decode decodes_a_single_changed_block,wip
+0x42638,decode_video_frame,asm_high,video,PORT,,crates/mm2_core/src/fileio/video.rs,zlo_videos_decode decodes_a_single_changed_block,wip
+0x42775,video_block_pattern,asm_high,video,PORT,,crates/mm2_core/src/fileio/video.rs,zlo_videos_decode decodes_a_single_changed_block,wip
+0x42e60,cd_send_request,cpp_lib,cd,REPLACE,MSCDEX INT 2F dispatch; browser plays CD audio via host CdDevice,,,todo
+0x42f00,cd_split_msf,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,split_msf_round_trips_through_pack,wip
+0x42f30,cd_msf_to_sector,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,msf_to_sector_pregap_is_150_frames,wip
+0x42fa0,real_far_pointer,cpp_lib,system,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x42fb0,cd_get_position,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,pause_stores_position_and_resume_plays_to_end,wip
+0x43050,cd_read_volume,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,,wip
+0x43100,cd_write_volume,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,set_volume_writes_both_channels_and_clamps,wip
+0x431b0,cd_read_disc_info,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,disc_info_retry_clamps_many_tracks,wip
+0x432a0,cd_read_track_info,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,data_track_is_rejected,wip
+0x43370,cd_request_play,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,,wip
+0x433d0,cd_request_stop,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,,wip
+0x43410,cd_play_range,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,play_range_repeats_until_busy,wip
+0x43440,cd_stop_play,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,stop_music_clears_state,wip
+0x43460,cd_check_mscdex,cpp_lib,cd,REPLACE,MSCDEX AX=1500 probe; N/A in browser,,,todo
+0x43510,cd_lock_door,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,play_track2_plays_track_2_at_level_1_volume,wip
+0x43590,cd_read_disc_info_retry,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,disc_info_retry_clamps_many_tracks,wip
+0x435e0,cd_alloc_dos_memory,cpp_lib,cd,REPLACE,DOS DPMI allocation; N/A in browser,,,todo
+0x43630,cd_init,cpp_lib,cd,REPLACE,DOS/MSCDEX setup; host provides CD audio,,,todo
+0x43750,cd_is_playing,cpp_lib,cd,REPLACE,MSCDEX CD audio status (INT 2Fh),,,todo
+0x43760,cd_set_drive,cpp_lib,cd,REPLACE,MSCDEX drive select; N/A in browser,,,todo
+0x437c0,cd_set_subunit,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,,wip
+0x437e0,cd_play_track,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,play_track2_plays_track_2_at_level_1_volume,wip
+0x438b0,cd_replay,cpp_lib,cd,OMIT,"never called by the game: only jumped to by cd_replay_wrapper 0x491b0, which has no caller",,,todo
+0x438f0,cd_pause,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,pause_stores_position_and_resume_plays_to_end,wip
+0x43920,cd_resume,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,pause_stores_position_and_resume_plays_to_end,wip
+0x43950,cd_stop,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,stop_music_clears_state,wip
+0x43970,cd_set_volume,cpp_lib,cd,PORT,,crates/mm2_core/src/sound/cd.rs,set_volume_writes_both_channels_and_clamps,wip
+0x439b0,cd_get_volume,cpp_lib,cd,OMIT,"never called by the game: only jumped to by cd_get_volume_wrapper 0x491f0, which has no caller",,,todo
+0x439d0,sound_unpack_spl2,cpp_lib,sound,PORT,,crates/mm2_core/src/fileio/music.rs,,wip
+0x43a30,dma_program_single,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x43ab0,dma_program_auto,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x43b30,dma_read_address,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x43b70,dma_mask_channel,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x43b90,dma_unmask_channel,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x43bb0,gus_mixer_set_song_callback,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43bc0,gus_mixer_clear_song_callback,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43bd0,gus_mixer_set_period,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43bf0,gus_mixer_set_volume,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43c10,gus_mixer_change_voice,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43c30,gus_mixer_play,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43c50,gus_mixer_fill,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43c70,gus_mixer_open,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43cc0,gus_mixer_close,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43cd0,sb_mixer_set_song_callback,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43ce0,sb_mixer_clear_song_callback,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43cf0,sb_mixer_set_period,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43d10,sb_mixer_set_volume,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43d30,sb_mixer_change_voice,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43d50,sb_mixer_play,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43d70,sb_mixer_fill,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43d90,sb_mixer_open,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43de0,sb_mixer_close,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x43de8,mix_voice_first,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x43ec9,mix_voice_add,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x44180,mixer_sample_ms,cpp_lib,sound,OMIT,"never called by the game: only called by sound_sample_time 0x47e20, which has no caller",,,todo
+0x44210,mixer_set_border_colour,cpp_lib,sound,REPLACE,mixer border-colour debug: no gameplay effect,,,todo
+0x44240,mixer_clear_voice,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x442a0,mixer_init,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x442d0,mixer_set_period,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x44330,mixer_set_volume,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x44360,mixer_change_sample,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x44400,mixer_start_voice,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x444d0,mixer_play_sample,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x44520,mixer_make_volume_table,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x445f0,mixer_init_silence,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs::cleared,,wip
+0x44610,mixer_advance_voice,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x44680,mixer_fill_buffer,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x447a0,mixer_extend_loop,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x447e0,sound_load_sample_mixer,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x449c0,mixer_forget_samples,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/mixer.rs,,wip
+0x449e4,timer_irq_entry,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x44a02,timer_call_old_vector,cpp_lib,sound,REPLACE,timer ISR old-vector chain: N/A,,,todo
+0x44a10,timer_set_border_colour,cpp_lib,sound,REPLACE,timer border-colour debug: no gameplay effect,,,todo
+0x44a40,timer_wait_retrace,cpp_lib,graphics,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x44a90,timer_interrupt_tasks,cpp_lib,timer,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x44b80,timer_set_polled_time,cpp_lib,sound,REPLACE,timer polled-time: host clock,,,todo
+0x44b90,timer_poll_tasks,cpp_lib,sound,REPLACE,timer task poll: host loop drives steps,,,todo
+0x44bf0,timer_add_task,cpp_lib,sound,REPLACE,timer task queue: host loop,,,todo
+0x44c30,timer_remove_task,cpp_lib,sound,REPLACE,timer task queue: host loop,,,todo
+0x44c90,timer_install,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x44d10,timer_restore,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x44d40,timer_open,cpp_lib,sound,REPLACE,timer device open: host clock,,,todo
+0x44d70,timer_close,cpp_lib,sound,REPLACE,timer device close: host clock,,,todo
+0x44db0,timer_set_rate,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x44df0,timer_set_counted_rate,cpp_lib,sound,REPLACE,PIT rate set: host clock,,,todo
+0x44e00,timer_set_retrace_sync,cpp_lib,graphics,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x44e20,timer_reset_rate,cpp_lib,sound,REPLACE,PIT rate reset: host clock,,,todo
+0x44e38,gus_irq_entry_1,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x44e55,gus_irq_entry_2,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x44e80,gus_reset_memory,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x44ea0,gus_clear_voices,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x44ef0,gus_song_tick,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x44f10,gus_start_song_timer,cpp_lib,sound,REPLACE,song timer start: host clock,,,todo
+0x44f30,gus_read_volume,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x44f70,gus_set_volume_step,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x44f90,gus_write_volume,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x44fd0,gus_ramp_volume,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x45020,gus_stop_song_timer,cpp_lib,sound,REPLACE,song timer stop: host clock,,,todo
+0x45050,gus_delay,cpp_lib,sound,REPLACE,hardware delay spin: N/A,,,todo
+0x45070,gus_poke,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x450b0,gus_poke_block,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x450d0,gus_peek,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x45110,gus_memory_size,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x451c0,gus_test_memory,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45250,gus_detect,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x45290,gus_ramp_rate,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x45320,gus_stop_ramp,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45370,gus_start_ramp,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45460,gus_scan_ports,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x455d0,gus_reset,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x457e0,gus_set_pan,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x45830,gus_set_frequency,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x45880,gus_line_out_on,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x458a0,gus_line_out_off,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x458c0,gus_line_in_on,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x458e0,gus_line_in_off,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45900,gus_mic_on,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45920,gus_mic_off,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45940,gus_set_irq_dma,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x45a80,gus_start,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45af0,gus_shutdown,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45b60,gus_open,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45cb0,gus_stop_voice,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45d40,gus_close,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45d70,gus_start_voice,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x45f10,gus_voice_period,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x45f80,gus_voice_volume,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x45ff0,gus_set_period,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46030,gus_set_volume,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46070,gus_play,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x46170,gus_change_voice,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x46180,gus_read_ultrasnd,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x461c0,gus_set_stereo,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46240,gus_memory_bank,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x46250,gus_bank_address,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x46260,gus_alloc,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x462c0,gus_start_play_dma,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x462f0,gus_start_record_dma,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x46320,gus_next_dma_part,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x463d0,gus_dma_program,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46550,gus_set_vector,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46570,gus_get_vector,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46590,gus_restore_vectors,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x465e0,gus_enable_irq,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46700,gus_disable_irq,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46770,gus_dma_interrupt,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46850,gus_voice_interrupt,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46980,gus_interrupt,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46ad0,gus_irq_handler_1,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46b10,gus_irq_handler_2,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46b50,gus_install_vectors,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x46be0,gus_wait_dma,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x46c10,gus_start_upload,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x46d10,gus_upload_split,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x46db0,gus_upload,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x46dd0,gus_upload_file,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x46e90,gus_ramp_sample_start,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46ee0,gus_ramp_sample_end,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x46f30,sound_load_sample_gus,cpp_lib,sound,REPLACE,GUS GF1 DMA sample load; Web Audio buffers replace it,,,todo
+0x47140,gus_silence_all,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x471a0,gus_switch_input,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x47220,gus_read_position,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x472c0,gus_stream_service,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x475c0,gus_stream_set_callback,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x475d0,gus_stream_open,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x476c0,gus_address_16bit,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x476e0,beep_clear_voice,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x47710,beep_play,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x477c0,beep_set_volume,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x47800,beep_set_period,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x47840,speaker_set_frequency,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x47850,beep_set_divisor,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x47870,speaker_on,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x47880,beep_step,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x47930,beep_tick,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x47980,beep_open,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x479d0,beep_close,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x479e0,speaker_off,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x479f0,sound_load_beep,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x47b10,beep_silence_all,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x47b60,sound_pool_create,cpp_lib,sound,REPLACE,sample memory pool: Rust-managed,,,todo
+0x47bb0,sound_pool_set,cpp_lib,sound,REPLACE,sample memory pool: Rust-managed,,,todo
+0x47bd0,sound_pool_free,cpp_lib,sound,REPLACE,sample memory pool: Rust-managed,,,todo
+0x47bf0,sound_pool_alloc,cpp_lib,sound,REPLACE,sample memory pool: Rust-managed,,,todo
+0x47c30,sound_pool_reset,cpp_lib,sound,REPLACE,sample memory pool: Rust-managed,,,todo
+0x47c40,sound_clear_channel_map,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/dispatch.rs,,wip
+0x47c90,sound_start_device,cpp_lib,sound,REPLACE,installs card mixer ISR; browser audio callback replaces it,,,todo
+0x47d60,sound_set_period,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/dispatch.rs,,wip
+0x47dc0,sound_set_volume,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/dispatch.rs,,wip
+0x47e20,sound_sample_time,cpp_lib,sound,REPLACE,device-gated sample-time dispatch,,,todo
+0x47e60,sound_play_from,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/dispatch.rs,,wip
+0x47ee0,sound_change_voice,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/dispatch.rs,,wip
+0x47f40,sound_play,cpp_lib,sound,REPLACE,cli/sti card ISR play path,,,todo
+0x47f60,sound_detect,cpp_lib,sound,REPLACE,GUS/SB port+env detection,,,todo
+0x48090,sound_quality_to_rate,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs,,wip
+0x480c0,sound_open,cpp_lib,sound,REPLACE,SB/GUS DMA bring-up,,,todo
+0x48440,sound_close,cpp_lib,sound,REPLACE,SB/GUS teardown,,,todo
+0x48500,sound_load_file,cpp_lib,sound,PORT,,crates/mm2_core/src/fileio/music.rs,music_files_match_oracle_invariants,wip
+0x48730,song_get_depth_wrapper,cpp_lib,sound,OMIT,"never called by the game: called only at 0x3028e, in a function without caller",,,todo
+0x48750,song_pop_wrapper,cpp_lib,sound,OMIT,"never called by the game: called only at 0x3026f, in a function without caller",,,todo
+0x48760,song_prepare,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x48780,song_start_wrapper,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x48790,song_stop_wait,cpp_lib,sound,REPLACE,wraps ISR busy-wait,,,todo
+0x487a0,song_stop_wrapper,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x487b0,song_set_volume_wrapper,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x487c0,song_get_volume_wrapper,cpp_lib,sound,OMIT,never called by the game: no caller,,,todo
+0x487d0,song_fade_volume,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/library.rs,fade_volume_steps_ramp_up,wip
+0x48850,sound_set_stereo,cpp_lib,sound,REPLACE,SB stereo register,,,todo
+0x488c0,sound_set_mono,cpp_lib,sound,REPLACE,SB mono register,,,todo
+0x48910,sound_set_channels,cpp_lib,sound,REPLACE,per-card voice/port config,,,todo
+0x489f0,sound_set_block_rate,cpp_lib,sound,REPLACE,SB/GUS DMA block-rate register,,,todo
+0x48aa0,sound_unload_all,cpp_lib,sound,REPLACE,card-callback clear + per-card silence,,,todo
+0x48b50,song_map_channel_wrapper,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/dispatch.rs,,wip
+0x48b70,sound_map_channel,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/dispatch.rs,,wip
+0x48bb0,sound_set_pan,cpp_lib,sound,REPLACE,GUS pan register,,,todo
+0x48bf0,sound_show_timing_on,cpp_lib,sound,REPLACE,VGA-border debug flag,,,todo
+0x48c00,sound_show_timing_off,cpp_lib,sound,REPLACE,VGA-border debug flag,,,todo
+0x48c10,sound_set_mixer_volume,cpp_lib,sound,REPLACE,GUS/SB mixer volume registers,,,todo
+0x48c40,sound_set_quality,cpp_lib,sound,REPLACE,per-card sample-rate config,,,todo
+0x48cb0,sound_start_timer,cpp_lib,sound,REPLACE,8253 program + IRQ0 hook,,,todo
+0x48d10,sound_set_timer_hook_1,cpp_lib,sound,REPLACE,PIT-ISR hook pointer,,,todo
+0x48d20,sound_set_timer_hook_2,cpp_lib,sound,REPLACE,PIT-ISR hook pointer,,,todo
+0x48d30,sound_stop_timer,cpp_lib,sound,REPLACE,PIT close / restore IRQ0,,,todo
+0x48d50,sound_add_sample_name,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/dispatch.rs,,wip
+0x48de0,sound_find_sample,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/dispatch.rs,,wip
+0x48e30,sound_add_song_name,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/dispatch.rs,,wip
+0x48ec0,sound_find_song,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/dispatch.rs::find_song,,wip
+0x48f10,sound_find_sample_number,cpp_lib,sound,OMIT,never called by the game: no caller found; song_start calls sound_find_sample directly,,,todo
+0x48f20,sound_next_sample,cpp_lib,sound,OMIT,"only used by two lists of all sounds and songs (0x300a8, 0x3010c) that the game never calls",,,todo
+0x48f90,sound_first_sample,cpp_lib,sound,OMIT,"only used by two lists of all sounds and songs (0x300a8, 0x3010c) that the game never calls",,,todo
+0x48fa0,sound_next_song,cpp_lib,sound,OMIT,"only used by two lists of all sounds and songs (0x300a8, 0x3010c) that the game never calls",,,todo
+0x49000,sound_first_song,cpp_lib,sound,OMIT,"only used by two lists of all sounds and songs (0x300a8, 0x3010c) that the game never calls",,,todo
+0x49010,sound_set_polled_time,cpp_lib,sound,REPLACE,polled-PIT timing,,,todo
+0x49020,sound_poll_tasks,cpp_lib,sound,REPLACE,polled PIT task list,,,todo
+0x49030,sound_set_fill_callback,cpp_lib,sound,REPLACE,card PCM-fill ISR callback,,,todo
+0x49060,sound_set_option,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/library.rs,,wip
+0x490a0,sound_query_option,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/library.rs,,wip
+0x49140,gus_set_mixer_volume,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x491a0,cd_is_playing_wrapper,cpp_lib,cd,REPLACE,MSCDEX CD audio status,,,todo
+0x491b0,cd_replay_wrapper,cpp_lib,cd,REPLACE,MSCDEX CD audio play,,,todo
+0x491c0,cd_set_subunit_wrapper,cpp_lib,cd,REPLACE,MSCDEX CD subunit select,,,todo
+0x491d0,cd_set_drive_wrapper,cpp_lib,cd,REPLACE,MSCDEX CD drive select,,,todo
+0x491f0,cd_get_volume_wrapper,cpp_lib,cd,REPLACE,MSCDEX CD volume query,,,todo
+0x491f8,sb_irq_entry_single,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49216,sb_irq_entry_auto,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49234,sb_irq_entry_block,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49260,sb_set_border_colour,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x49290,sb_delay,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x492d0,sb_read_dsp,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49310,sb_read_mixer,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49340,sb_write_mixer,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49380,sb_stereo_on,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x493c0,sb_stereo_off,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x493f0,sb_speaker_on,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49400,sb_speaker_off,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49410,sb_write_dsp,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49440,sb_set_filter,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x494a0,sb_read_version,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x495e0,sb_reset,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49680,sb_set_volumes,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x49750,sb_set_rate,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x497a0,sb_set_block_size,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x497d0,sb_start_single,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x49820,sb_start_auto_dma,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x49840,sb_dma_position,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49850,sb_halt,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x49870,sb_shutdown,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x49900,shift_right_16,cpp_lib,sound,REPLACE,page of a DMA buffer; only used by the sound card code,,,todo
+0x49910,sb_fill_silence,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x49940,sb_alloc_buffer,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x499a0,sb_prepare_buffer,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x499d0,sb_set_block_rate,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x499f0,sb_set_fill_callback,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x49a00,sb_fill_block,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x49a20,sb_start,cpp_lib,sound,REPLACE,sound-card hardware driver; one Web Audio PCM path replaces every card,,,todo
+0x49c70,sb_interrupt_single,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49d30,sb_interrupt_auto,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49de0,sb_test_irq_dma,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x49f60,sb_block_interrupt,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x4a000,sb_read_blaster,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x4a100,sb_detect,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x4a718,hang_white_border,cpp_lib,sound,REPLACE,VGA-border debug hang (asm loop),,,todo
+0x4a750,get_interrupt_vector,cpp_lib,timer,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x4a7a0,set_interrupt_vector,cpp_lib,timer,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x4a7e0,get_real_mode_vector,cpp_lib,sound,REPLACE,DPMI int31 realmode vector get,,,todo
+0x4a820,set_real_mode_vector,cpp_lib,sound,REPLACE,DPMI int31 realmode vector set,,,todo
+0x4a860,lock_memory,cpp_lib,sound,REPLACE,DPMI int31 page lock,,,todo
+0x4a8b0,alloc_dos_memory,cpp_lib,memory,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x4a900,shift_right_16_b,cpp_lib,sound,REPLACE,page of a DMA buffer; only used by the sound card code,,,todo
+0x4a910,alloc_dma_buffer,cpp_lib,sound,REPLACE,talks to DOS/BIOS/VGA/sound-card/timer/input hardware; browser API replaces the device layer,,,todo
+0x4a960,pic_read_mask,cpp_lib,sound,REPLACE,8259 PIC port I/O,,,todo
+0x4a980,pic_write_mask,cpp_lib,sound,REPLACE,8259 PIC port I/O,,,todo
+0x4a9a0,timer_divisor,cpp_lib,sound,REPLACE,timer chip values; only used by the timer and speaker code,,,todo
+0x4a9d0,timer_rate,cpp_lib,sound,REPLACE,timer chip values; only used by the timer and speaker code,,,todo
+0x4aa00,timer_set_divisor,cpp_lib,sound,REPLACE,8253 port I/O,,,todo
+0x4aa30,timer_set_nearest_rate,cpp_lib,sound,REPLACE,timer divisor->8253 I/O,,,todo
+0x4aa50,cmos_seconds,cpp_lib,sound,REPLACE,CMOS RTC port I/O,,,todo
+0x4aa90,timer_wait_tick,cpp_lib,timer,REPLACE,PIT/timer wait: host clock,,,todo
+0x4aab0,song_debug_print,cpp_lib,sound,REPLACE,debug printf of song state,,,todo
+0x4aaf0,song_set_border_colour,cpp_lib,sound,REPLACE,VGA DAC border debug,,,todo
+0x4ab20,song_map_channel,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs,,wip
+0x4ab50,song_prepare_do,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4acb0,song_read_event,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4af90,song_find_note,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4afd0,song_slide_to_note,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b040,song_tremolo,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b080,song_vibrato,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b0e0,song_volume_slide,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b170,song_channel_effects,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b3b0,song_tick,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b590,song_silence,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs::silence,,wip
+0x4b5d0,song_timer_callback,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/library.rs,song_tick_divisor_matches_idle_at_default_tempo,wip
+0x4b680,sound_load_song,cpp_lib,sound,REPLACE,DOS file I/O + pool alloc; fileio::music replaces it,,,todo
+0x4b780,song_set_volume,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b7a0,song_get_volume,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b7b0,song_reset_stack,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/game_sound.rs,,wip
+0x4b7d0,song_stop,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b7f0,song_stop_and_wait,cpp_lib,sound,REPLACE,sets stop flag then ISR busy-wait,,,todo
+0x4b820,song_start,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b8a0,song_push,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b8f0,song_pop,cpp_lib,sound,PORT,,crates/mm2_core/src/sound/song.rs,,wip
+0x4b940,song_get_depth,cpp_lib,sound,OMIT,"never called by the game: only through its wrapper, whose one caller (0x30288) has no caller",,,todo

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#14151a" />
+    <link rel="icon" href="data:," />
+    <title>Track Editor · Micro Machines 2</title>
+  </head>
+  <body>
+    <header>
+      <a id="brand" href="./viewer.html" title="Asset viewer"
+        ><i></i><strong>Track Editor</strong></a
+      >
+      <button id="browse" title="Browse tracks (O)" aria-label="Browse tracks" disabled>
+        <div id="cover"></div>
+        <span><b id="trackName">Open a track</b><small id="fileName">Micro Machines 2</small></span>
+      </button>
+      <div id="history"></div>
+      <div class="grow"></div>
+      <div id="actions"></div>
+    </header>
+    <main>
+      <section id="workspace">
+        <canvas id="board" aria-label="Track canvas" tabindex="0"></canvas>
+        <div id="toolbox" class="island"></div>
+        <div id="display" class="island"></div>
+        <div id="navigator" class="island">
+          <canvas id="mini" aria-label="Track overview"></canvas>
+        </div>
+        <div id="toast" role="status"></div>
+        <div id="mode" hidden></div>
+        <div id="intro">
+          <i></i>
+          <h1>Loading tracks…</h1>
+        </div>
+      </section>
+      <aside>
+        <section id="layers">
+          <div class="row">
+            <h2>Layers</h2>
+            <span class="grow"></span
+            ><button id="hide" class="mobile" title="Close palette"></button>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <section id="palette">
+          <div class="row">
+            <h2 id="paletteTitle">Tile palette</h2>
+            <small id="tileCount"></small><span class="grow"></span>
+            <div id="paletteButtons"></div>
+          </div>
+          <div id="filter"></div>
+          <div id="tiles"></div>
+        </section>
+        <section id="brush"></section>
+      </aside>
+    </main>
+    <footer>
+      <span id="position"></span><span id="inspect"></span><span class="grow"></span
+      ><span id="hint"></span><button id="diff"></button>
+    </footer>
+    <dialog id="modal"></dialog>
+    <input type="file" id="folder" webkitdirectory multiple hidden />
+    <input type="file" id="files" multiple hidden />
+    <script type="module" src="/src/editor/main.ts"></script>
+  </body>
+</html>

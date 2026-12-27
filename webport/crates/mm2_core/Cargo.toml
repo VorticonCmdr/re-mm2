@@ -1,0 +1,16 @@
+[package]
+name = "mm2_core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# mm2_core is the entire game + sound engine as pure, deterministic Rust.
+# It has NO rendering/audio/OS dependencies: all platform access goes through the
+# traits in `platform`. It must stay buildable for both native (tests) and wasm.
+[dependencies]
+
+[lints.clippy]
+# The simulation is integer-only; floats would break tick-for-tick parity with the
+# original. Deny float arithmetic in this crate (opt out locally only with a comment).
+float_arithmetic = "deny"
