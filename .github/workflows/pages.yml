@@ -1,0 +1,59 @@
+# Tests the project and puts the web pages on GitHub Pages. Game files are not in the repository, so
+# the tests that need them are skipped and the page asks the player for them.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  WASM_PACK: v0.15.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: webport/web/package-lock.json
+      - name: Install Rust and wasm-pack
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+          rustup default stable
+          mkdir -p "$HOME/.local/bin"
+          curl -sSfL "https://github.com/wasm-bindgen/wasm-pack/releases/download/$WASM_PACK/wasm-pack-$WASM_PACK-x86_64-unknown-linux-musl.tar.gz" \
+            | tar xz -C "$HOME/.local/bin" --strip-components=1 --wildcards '*/wasm-pack'
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Test the core
+        run: cargo test -p mm2_core
+        working-directory: webport
+      - name: Build and test the pages
+        run: npm ci && npm run build && npm run typecheck && npm test
+        working-directory: webport/web
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: webport/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
